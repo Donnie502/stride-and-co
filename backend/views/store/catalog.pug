@@ -1,0 +1,83 @@
+
+extends ../layouts/store
+include ../mixins/productCard
+
+block content
+  .container.py-5
+    h1.fw-bold.mb-2= __('store.catalog.title')
+
+    p.text-secondary.mb-4
+      = __('store.catalog.description')
+
+    .row.g-4
+      aside.col-12.col-lg-3
+        .store-panel
+          h2.h5.fw-bold.mb-4
+            = __('store.catalog.filters')
+
+          form(method='get', action='/products')
+            input(type='hidden', name='lang', value=locale)
+
+            .mb-3
+              label.form-label(for='q')
+                = __('store.catalog.search')
+
+              input#q.form-control(
+                type='search'
+                name='q'
+                value=q
+                maxlength='150'
+                placeholder=__('store.catalog.searchPlaceholder')
+              )
+
+            .mb-3
+              label.form-label(for='category')
+                = __('store.catalog.category')
+
+              select#category.form-select(name='category')
+                option(value='')
+                  = __('store.catalog.allCategories')
+
+                if category !== null && categories.indexOf(category) === -1
+                  option(value=category, selected=true)
+                    +categoryLabel(category)
+
+                each item in categories
+                  option(
+                    value=item
+                    selected=category === item
+                  )
+                    +categoryLabel(item)
+
+            button.btn.btn-dark.w-100(type='submit')
+              i.bi.bi-search.me-2
+              = __('store.catalog.apply')
+
+            a.btn.btn-outline-secondary.w-100.mt-2(href='/products?lang=' + locale)
+              = __('store.catalog.clear')
+
+      section.col-12.col-lg-9
+        .d-flex.justify-content-between.align-items-center.mb-4
+          p.text-secondary.mb-0
+            = __('store.catalog.results')
+            | : #{pagination.total}
+
+        .row.g-4
+          each product in products
+            +productCard(product)
+          else
+            .col-12
+              .store-panel.text-center.py-5
+                i.bi.bi-search.fs-1.text-secondary
+
+                h2.h5.fw-bold.mt-3
+                  = __('store.catalog.empty')
+
+                p.text-secondary
+                  = __('store.catalog.emptyDescription')
+
+                a.btn.btn-outline-dark(href='/products?lang=' + locale)
+                  = __('store.catalog.clear')
+
+        .mt-5
+          include ../partials/pagination
