@@ -7,16 +7,35 @@ const verifyToken = expressjwt({
   secret,
   algorithms: ['HS256'],
   issuer,
-  audience
-});
+  audience,
+  getToken: (req) => {
+    // 1. Prioridad a la cookie access_token para vistas Web
+    if (req.cookies && req.cookies.access_token) {
+      return req.cookies.access_token;
+    }
 
+    // 2. Validación estricta insensible a mayúsculas/minúsculas de "Bearer"
+    if (req.headers && req.headers.authorization) {
+      const parts = req.headers.authorization.split(' ');
+      if (parts.length === 2 && parts[0].toLowerCase() === 'bearer' && parts[1].trim() !== '') {
+        return parts[1].trim();
+      }
+      return null;
+    }
+
+    return null;
+  }
+});
 
 async function loadUser(req, res, next) {
   try {
+    if (req.user && req.user.id === Number(req.auth.sub)) {
+      return next();
+    }
+
     const user = await User.findByPk(req.auth.sub);
 
     if (!user || !user.active) {
-      // el mensaje lo traduce el manejador central de errores
       return next(createError(401));
     }
 
@@ -27,6 +46,6 @@ async function loadUser(req, res, next) {
   }
 }
 
-const authenticate = [verifyToken, loadUser]
+const authenticate = [verifyToken, loadUser];
 
-module.exports = {authenticate}
+module.exports = { authenticate };
