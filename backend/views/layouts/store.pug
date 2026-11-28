@@ -40,9 +40,10 @@ html(lang=locale || 'es')
             a.btn.btn-sm.btn-outline-secondary(href='?lang=en') EN
             
             if currentUser
-              a.btn.btn-sm.btn-outline-dark(href='/admin')
-                i.bi.bi-speedometer2.me-1
-                = __('nav.admin') || 'Panel Admin'
+              if can && (can('orders', 'read', 'any') || can('users', 'read', 'any'))
+                a.btn.btn-sm.btn-outline-dark(href='/admin')
+                  i.bi.bi-speedometer2.me-1
+                  = __('nav.admin') || 'Panel Admin'
               form.d-inline(method='post' action='/logout')
                 button.btn.btn-sm.btn-dark(type='submit')
                   i.bi.bi-box-arrow-right.me-1
