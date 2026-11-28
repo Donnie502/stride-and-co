@@ -85,10 +85,10 @@ function errorHandler(err, req, res, next) {
         });
     }
 
-    // Manejo genérico para cualquier error 4xx de cliente (400, 409, 422, etc.) evitando que caigan en la vista 500
+    // Manejo genérico para cualquier error 4xx de cliente (400, 409, 422, etc.)
     if (status >= 400 && status < 500) {
         return res.status(status).render('errors/400', {
-            title: `${status} - ${t(req, key) || 'Solicitud incorrecta'}`,
+            title: t(req, key) || 'Solicitud incorrecta',
             message
         });
     }
@@ -97,7 +97,7 @@ function errorHandler(err, req, res, next) {
     const isDev = req.app.get('env') === 'development' || process.env.NODE_ENV !== 'production';
     
     return res.status(status).render('errors/500', {
-        title: `500 - ${t(req, 'common.internal') || 'Error interno del servidor'}`,
+        title: t(req, 'common.internal') || 'Error interno del servidor',
         message,
         error: isDev ? err : {}
     });
