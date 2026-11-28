@@ -3,6 +3,7 @@ var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
+const viewLocals = require('./middlewares/viewLocals');
 
 const jwt = require('jsonwebtoken');
 const { secret, issuer, audience } = require('./config/jwt');
@@ -37,11 +38,12 @@ app.set('view engine', 'pug');
 app.use(logger('dev'));
 // i18n va antes de leer el body para que un json mal formado tambien se traduzca
 app.use(i18n.init);
+app.use(viewLocals);
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
-
+app.get('/dev/store', (req, res) => res.render('dev/preview-store', { title: 'Prueba' }));
 // Middleware global para detectar la cookie de sesión, inyectar currentUser y helper can() a Pug
 app.use(async (req, res, next) => {
   res.locals.currentUser = null;
