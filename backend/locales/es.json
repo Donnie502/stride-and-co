@@ -209,5 +209,35 @@
     "table": {
       "empty": "Sin registros"
     }
+  },
+  "store": {
+    "home": {
+      "title": "Inicio",
+      "metaDescription": "Descubre los tenis destacados de Stride-Co y encuentra tu próximo par.",
+      "eyebrow": "Nueva colección",
+      "heading": "Muévete a tu manera.",
+      "description": "Encuentra el par ideal para cada paso.",
+      "explore": "Ver catálogo",
+      "featured": "Productos destacados",
+      "viewAll": "Ver todos"
+    },
+    "catalog": {
+      "title": "Catálogo",
+      "metaDescription": "Explora el catálogo de Stride-Co y busca productos por nombre, marca o categoría.",
+      "description": "Encuentra tu próximo par de tenis.",
+      "filters": "Filtros",
+      "search": "Buscar",
+      "searchPlaceholder": "Nombre o marca...",
+      "category": "Categoría",
+      "allCategories": "Todas las categorías",
+      "apply": "Aplicar filtros",
+      "clear": "Limpiar filtros",
+      "results": "Resultados",
+      "empty": "No se encontraron productos",
+      "emptyDescription": "Intenta cambiar los filtros o realizar otra búsqueda.",
+      "viewDetail": "Ver detalle",
+      "running": "Running",
+      "urban": "Urbano"
+    }
   }
 }

@@ -5,6 +5,7 @@ const app = require('../app');
 const es = require('../locales/es.json');
 const en = require('../locales/en.json');
 const { USERS, loadPermissions, mockUsers, bearer } = require('./helpers/apiMocks');
+const productService = require('../services/product.service');
 
 // Convierte { a: { b: 'x' } } en ['a.b'] para comparar las claves
 function flatKeys(obj, prefix = '') {
@@ -178,7 +179,20 @@ describe('vistas', () => {
   });
 
   test('la página de inicio se traduce', async () => {
-    const res = await request(app).get('/').set('Accept-Language', 'es-MX');
-    expect(res.text).toContain('Bienvenido a');
+    const mock = jest
+      .spyOn(productService, 'listFeatured')
+      .mockResolvedValue([]);
+
+    try {
+      const res = await request(app)
+        .get('/')
+        .set('Accept-Language', 'es-MX');
+
+      expect(res.statusCode).toBe(200);
+      expect(res.text).toContain('<html lang="es">');
+      expect(res.text).toContain(es.store.home.heading);
+    } finally {
+      mock.mockRestore();
+    }
   });
 });
