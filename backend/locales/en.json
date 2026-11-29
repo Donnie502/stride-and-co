@@ -1,30 +1,36 @@
 {
   "common": {
-    "badRequest": "Bad request",
+    "badRequest": "Invalid request",
     "validation": "Invalid data",
-    "invalidId": "Invalid id",
-    "duplicate": "A record with that value already exists",
+    "invalidId": "Invalid ID",
+    "duplicate": "A record with this value already exists",
     "notFound": "Not found",
     "internal": "Internal server error",
-    "invalidBody": "The request body must be an object with data",
+    "invalidBody": "Request body must be an object with data",
+    "edit": "Edit",
+    "deactivate": "Deactivate",
+    "activate": "Activate",
+    "cancel": "Cancel",
+    "save": "Save product",
+    "update": "Update product",
     "backToStore": "Back to store"
   },
   "auth": {
-    "loginTitle": "Log In",
-    "loginSubtitle": "Access to administrative panel",
-    "loginDescription": "Sign in with your administrator account.",
+    "loginTitle": "Sign in",
+    "loginSubtitle": "Admin panel access",
+    "loginDescription": "Sign in with your admin account.",
     "email": "Email address",
     "password": "Password",
     "submit": "Sign in to admin",
     "credentialsRequired": "Email and password are required.",
     "invalidCredentials": "Invalid credentials or inactive user.",
     "loginSuccess": "Login successful",
-    "logout": "Log out",
+    "logout": "Sign out",
     "unauthorized": "Unauthorized",
     "forbidden": "Access denied"
   },
   "customers": {
-    "list": "Customers list",
+    "list": "Customer list",
     "found": "Customer found",
     "created": "Customer created",
     "updated": "Customer updated",
@@ -32,7 +38,7 @@
     "notFound": "Customer not found"
   },
   "orders": {
-    "list": "Orders list",
+    "list": "Order list",
     "found": "Order found",
     "created": "Order created",
     "updated": "Order updated",
@@ -49,95 +55,171 @@
     }
   },
   "users": {
-    "requiredFields": "Required fields are missing",
+    "requiredFields": "Required fields missing",
     "passwordRequired": "Password is required",
     "created": "User created",
-    "list": "Users list",
+    "list": "User list",
     "notFound": "User not found",
-    "found": "User by id",
-    "passwordInvalid": "Password must be a non-empty string",
+    "found": "User by ID",
+    "passwordInvalid": "Password must be a non-empty text",
     "updated": "User updated",
     "deleted": "User deleted"
   },
   "roles": {
-    "requiredFields": "Required fields are missing",
-    "nameNotString": "Name must be strings",
+    "requiredFields": "Required fields missing",
+    "nameNotString": "Name must be text",
     "created": "Role created",
-    "list": "Roles list",
+    "list": "Role list",
     "notFound": "Role not found",
-    "found": "Role by id",
-    "nameInvalid": "Name must be a non-empty string",
+    "found": "Role by ID",
+    "nameInvalid": "Name must be a non-empty text",
     "updated": "Role updated",
     "deleted": "Role deleted"
   },
   "permissions": {
-    "keyRequired": "key is required and must be a non-empty string",
+    "keyRequired": "key is required and must be a non-empty text",
     "created": "Permission created",
-    "list": "Permissions list",
+    "list": "Permission list",
     "notFound": "Permission not found",
-    "found": "Permission by id",
-    "keyInvalid": "The key is invalid",
+    "found": "Permission by ID",
+    "keyInvalid": "Key is invalid",
     "updated": "Permission updated",
     "deleted": "Permission deleted"
   },
   "products": {
-    "list": "Products list",
+    "list": "Product list",
+    "listSuccess": "Product list",
+    "detailSuccess": "Product detail",
+    "createSuccess": "Product created",
+    "updateSuccess": "Product updated",
+    "deleteSuccess": "Product deleted",
     "notFound": "Product not found",
     "found": "Product found {{{id}}}",
-    "nameRequired": "The product name is required and must be text",
-    "priceRequired": "The product price is required and must be a positive number",
+    "nameRequired": "Product name is required and must be text",
+    "priceRequired": "Product price is required and must be a positive number",
     "created": "Product created",
-    "nameInvalid": "The name is invalid",
-    "priceInvalid": "The price is invalid",
+    "nameInvalid": "Name is invalid",
+    "priceInvalid": "Price is invalid",
     "updated": "Product updated {{{id}}}",
     "deleted": "Product deleted {{{id}}}",
-    "name": "Name"
+    "name": "Name",
+    "errors": {
+      "nameRequired": "Product name is required and must be text",
+      "priceInvalid": "Price must be a non-negative number",
+      "brandInvalid": "Brand must be a string",
+      "descriptionInvalid": "Description must be a string",
+      "activeInvalid": "active must be a boolean"
+    }
   },
   "variants": {
-    "productIdRequired": "The product ID is required and must be a number",
-    "skuRequired": "The SKU is required",
-    "sizeRequired": "The size is required",
-    "colorRequired": "The color is required",
+    "productIdRequired": "Product ID is required and must be a number",
+    "skuRequired": "SKU is required",
+    "sizeRequired": "Size is required",
+    "colorRequired": "Color is required",
     "created": "Variant created",
-    "list": "Variants list",
+    "list": "Variant list",
     "notFound": "Variant not found",
-    "found": "Variant found by Id",
-    "skuInvalid": "The SKU is invalid",
-    "sizeInvalid": "The size is invalid",
-    "colorInvalid": "The color is invalid",
+    "found": "Variant found by ID",
+    "skuInvalid": "SKU is invalid",
+    "sizeInvalid": "Size is invalid",
+    "colorInvalid": "Color is invalid",
     "updated": "Variant updated",
     "deleted": "Variant deleted"
   },
   "inventory": {
-    "variantIdRequired": "variant_id is required and must be a number`",
+    "variantIdRequired": "variant_id is required and must be a number",
     "stockRequired": "stock is required and must be a non-negative number",
     "reservedRequired": "reserved is required and must be a non-negative number",
     "created": "Inventory created",
     "list": "Inventory list",
     "notFound": "Inventory not found",
-    "found": "Inventory by id",
+    "found": "Inventory by ID",
     "variantIdInvalid": "variant_id must be a number",
     "stockInvalid": "stock must be a non-negative number",
     "reservedInvalid": "reserved must be a non-negative number",
     "updated": "Inventory updated",
     "deleted": "Inventory deleted"
   },
+  "admin": {
+    "breadcrumb": "Administration",
+    "nav": {
+      "dashboard": "Dashboard",
+      "products": "Products",
+      "variants": "Variants",
+      "inventory": "Inventory",
+      "orders": "Orders",
+      "customers": "Customers",
+      "users": "Users",
+      "roles": "Roles & Permissions",
+      "backToStore": "Back to store",
+      "sidebarTag": "ADMIN PANEL"
+    },
+    "products": {
+      "title": "Product Administration",
+      "subtitle": "SQL · Product — name, brand, category, price and status.",
+      "newButton": "+ New product",
+      "newTitle": "New product",
+      "newMeta": "Create a new product",
+      "editTitle": "Edit product",
+      "notFound": "Product not found",
+      "empty": "No registered products.",
+      "table": {
+        "product": "Product",
+        "category": "Category",
+        "price": "Price",
+        "status": "Status",
+        "actions": "Action"
+      },
+      "status": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "categories": {
+        "none": "Uncategorized",
+        "1": "Running",
+        "2": "Urban",
+        "3": "Training",
+        "urbanos": "Urban"
+      },
+      "fields": {
+        "name": "Product name",
+        "brand": "Brand",
+        "category": "Category",
+        "price": "Price (MXN)",
+        "description": "Description",
+        "active": "Active product in catalog"
+      },
+      "errors": {
+        "nameRequired": "Product name is required and must be text",
+        "brandInvalid": "Brand must be a valid text.",
+        "priceInvalid": "Price must be a valid number greater than or equal to 0.",
+        "descriptionInvalid": "Description must be a valid text.",
+        "categoryInvalid": "Selected category is invalid.",
+        "forbiddenStatusChange": "You do not have permission to change the product active status."
+      },
+      "flash": {
+        "created": "Product created successfully.",
+        "updated": "Product updated successfully.",
+        "statusChanged": "Product status updated."
+      }
+    }
+  },
   "layout": {
     "meta": {
-      "default_description": "Stride-Co: urban, sport and everyday sneakers to move at your own pace."
+      "default_description": "Stride-Co: urban, athletic, and essential footwear to move your way."
     },
     "store": {
       "nav_label": "Store navigation",
       "toggle": "Toggle menu",
       "home": "Home",
       "products": "Products",
-      "cart": "Bag",
-      "myOrders": "My orders",
+      "cart": "Cart",
       "login": "Sign in",
       "logout": "Sign out",
       "admin_panel": "Admin",
       "footer_links": "Catalog · Orders · Support",
-      "rights": "© 2026 Stride-Co. All rights reserved."
+      "rights": "© 2026 Stride-Co. All rights reserved.",
+      "myOrders": "My orders"
     },
     "admin": {
       "panel": "Admin panel",
@@ -161,31 +243,20 @@
       "empty": "No records"
     }
   },
-  "errors": {
-    "400": {
-      "message": "The request could not be processed due to invalid data."
-    },
-    "403": {
-      "message": "You do not have the required permissions to perform this action or view this page."
-    },
-    "500": {
-      "message": "An unexpected problem occurred on the server."
-    }
-  },
   "store": {
     "home": {
       "title": "Home",
-      "metaDescription": "Discover featured Stride-Co sneakers and find your next pair.",
+      "metaDescription": "Discover featured Stride-Co footwear and find your next pair.",
       "eyebrow": "New collection",
       "heading": "Move your way.",
-      "description": "Find the perfect pair for every step.",
-      "explore": "Browse catalog",
+      "description": "Find the ideal pair for every step.",
+      "explore": "View catalog",
       "featured": "Featured products",
       "viewAll": "View all"
     },
     "catalog": {
       "title": "Catalog",
-      "metaDescription": "Explore the Stride-Co catalog and search products by name, brand or category.",
+      "metaDescription": "Explore the Stride-Co catalog and search products by name, brand, or category.",
       "description": "Find your next pair of sneakers.",
       "filters": "Filters",
       "search": "Search",
@@ -196,10 +267,21 @@
       "clear": "Clear filters",
       "results": "Results",
       "empty": "No products found",
-      "emptyDescription": "Try changing the filters or searching again.",
+      "emptyDescription": "Try changing filters or searching again.",
       "viewDetail": "View details",
       "running": "Running",
       "urban": "Urban"
+    }
+  },
+  "errors": {
+    "400": {
+      "message": "The request could not be processed due to invalid data."
+    },
+    "403": {
+      "message": "You do not have the required permissions to perform this action or view this page."
+    },
+    "500": {
+      "message": "An unexpected problem occurred on the server."
     }
   }
 }
