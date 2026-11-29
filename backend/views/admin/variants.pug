@@ -1,0 +1,12 @@
+extends ../layouts/admin
+include ../mixins/table
+
+block content
+  p.tiny= __('admin.variants.note')
+  +tableShell([__('admin.variants.col.sku'), __('admin.variants.col.product'), __('admin.variants.col.size'), __('admin.variants.col.color')], variants.length > 0)
+    each v in variants
+      tr
+        td: code= v.sku
+        td= v.product
+        td= v.size
+        td= v.color

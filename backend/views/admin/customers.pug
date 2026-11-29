@@ -1,0 +1,15 @@
+extends ../layouts/admin
+include ../mixins/table
+
+block content
+  p.tiny= __('admin.customers.note')
+  +tableShell([__('admin.customers.col.customer'), __('admin.customers.col.email'), __('admin.customers.col.phone'), __('admin.customers.col.addresses'), __('admin.customers.col.orders')], customers.length > 0)
+    each c in customers
+      tr
+        td
+          strong= c.name
+          .tiny= c.id
+        td= c.email
+        td= c.phone
+        td= c.addresses
+        td= c.orders

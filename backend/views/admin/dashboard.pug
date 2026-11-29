@@ -1,0 +1,63 @@
+extends ../layouts/admin
+include ../mixins/table
+
+block content
+  .row.g-3.mb-4
+    .col-md-6.col-xl-3
+      .stat
+        .tiny
+          i.bi.bi-box-seam.me-1
+          span= __('admin.dashboard.stats.products')
+        strong= totals.products
+
+    .col-md-6.col-xl-3
+      .stat
+        .tiny
+          i.bi.bi-tags.me-1
+          span= __('admin.dashboard.stats.variants')
+        strong= totals.variants
+
+    .col-md-6.col-xl-3
+      .stat
+        .tiny
+          i.bi.bi-stack.me-1
+          span= __('admin.dashboard.stats.units')
+        strong= totals.units
+
+    .col-md-6.col-xl-3
+      .stat
+        .tiny
+          i.bi.bi-receipt.me-1
+          span= __('admin.dashboard.stats.orders')
+        strong= totals.orders
+
+  .row.g-4
+    .col-lg-8
+      .card.p-3
+        h5.fw-bold= __('admin.dashboard.recent_orders')
+        -
+          const recentOrderColumns = [
+            {
+              label: __('admin.dashboard.col.order'),
+              render: (row) => row.code
+            },
+            {
+              label: __('admin.dashboard.col.total'),
+              render: (row) => row.formattedTotal
+            },
+            {
+              label: __('admin.dashboard.col.status'),
+              render: (row) => row.statusLabel
+            }
+          ];
+        +dataTable(recentOrderColumns, recentOrders, __('admin.dashboard.empty_orders'))
+
+    .col-lg-4
+      .card.p-3
+        h5.fw-bold= __('admin.dashboard.quick_actions')
+        if can && can('products', 'read', 'any')
+          a.btn.btn-outline-dark.mb-2(href='/admin/products')= __('admin.dashboard.manage_products')
+        if can && can('inventory', 'read', 'any')
+          a.btn.btn-outline-dark.mb-2(href='/admin/inventory')= __('admin.dashboard.check_inventory')
+        if can && can('orders', 'read', 'any')
+          a.btn.btn-outline-dark(href='/admin/orders')= __('admin.dashboard.manage_orders')

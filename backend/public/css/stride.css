@@ -20,7 +20,7 @@ body.stride-body {
   border-radius: 0.75rem;
 }
 
-.admin-shell { min-height: 100vh; }
+.admin-shell { min-height: 100vh; background: #f5f6f7; }
 
 /* ---------- Estilos del prototipo ---------- */
 :root {
@@ -154,7 +154,7 @@ button { transition: .15s; }
 /* ---------- Responsivo ---------- */
 @media (max-width: 850px) {
   .admin-sidebar { width: 75px; padding: 12px 5px; }
-  .admin-sidebar .nav-link { text-align: center; }
+  .admin-sidebar .nav-link { text-align: center; font-size: 0; }
   .admin-sidebar .nav-link i { font-size: 20px; margin-right: 0 !important; }
   .admin-sidebar .brand,
   .admin-sidebar .sidebar-label,

@@ -12,6 +12,7 @@ const { checkPermission } = require('./services/accessControl');
 
 const i18n = require('./config/i18n');
 const { errorHandler } = require('./middlewares/errorHandler');
+const adminWebRouter = require('./routes/web/admin');
 
 var indexRouter = require('./routes/api/index');
 var usersRouter = require('./routes/api/users');
@@ -98,6 +99,7 @@ app.use('/api/permissions', permissionsRouter);
 app.use('/api/products', productsRouter);
 app.use('/api/customers', customersRouter);
 app.use('/api/orders', ordersRouter);
+app.use('/admin', adminWebRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {

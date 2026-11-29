@@ -1,0 +1,13 @@
+extends ../layouts/admin
+include ../mixins/table
+
+block content
+  p.tiny= __('admin.users.note')
+  +tableShell([__('admin.users.col.id'), __('admin.users.col.user'), __('admin.users.col.email'), __('admin.users.col.role'), __('admin.users.col.status')], users.length > 0)
+    each u in users
+      tr
+        td= u.id
+        td= u.name
+        td= u.email
+        td= u.role
+        td= u.active ? __('admin.common.active') : __('admin.common.inactive')
