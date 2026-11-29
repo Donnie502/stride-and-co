@@ -6,7 +6,8 @@
     "duplicate": "Ya existe un registro con ese valor",
     "notFound": "No encontrado",
     "internal": "Error interno del servidor",
-    "invalidBody": "El cuerpo de la petición debe ser un objeto con datos"
+    "invalidBody": "El cuerpo de la petición debe ser un objeto con datos",
+    "backToStore": "Volver a la tienda"
   },
   "auth": {
     "loginTitle": "Iniciar sesión",
@@ -20,7 +21,8 @@
     "loginSuccess": "Inicio de sesión exitoso",
     "logout": "Cerrar sesión",
     "unauthorized": "No autorizado",
-    "forbidden": "Acceso denegado"
+    "forbidden": "Acceso denegado",
+    "passwordToggle": "Mostrar u ocultar contraseña"
   },
   "customers": {
     "list": "Lista de clientes",
@@ -135,7 +137,8 @@
       "logout": "Cerrar sesión",
       "admin_panel": "Administrador",
       "footer_links": "Catálogo · Pedidos · Soporte",
-      "rights": "© 2026 Stride-Co. Todos los derechos reservados."
+      "rights": "© 2026 Stride-Co. Todos los derechos reservados.",
+      "myOrders": "Mis pedidos"
     },
     "admin": {
       "panel": "Panel administrativo",

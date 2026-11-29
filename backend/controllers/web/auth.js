@@ -1,23 +1,31 @@
 const authService = require('../../services/auth.service');
+const {
+  getSafeRedirectUrl,
+  withLocale
+} = require('../../utils/webUrls');
 
-function getSafeRedirectUrl(url) {
-  if (typeof url !== 'string' || !url) return '/';
-  if (url.startsWith('/') && !url.startsWith('//')) {
-    return url;
+function redirectWithLocale(req, url) {
+  const safeUrl = getSafeRedirectUrl(url);
+
+  if (typeof req.query.lang === 'string') {
+    return withLocale(safeUrl, req.getLocale());
   }
-  return '/';
+
+  return safeUrl;
 }
 
 function showLoginForm(req, res) {
   if (res.locals.currentUser) {
-    return res.redirect('/');
+    return res.redirect(redirectWithLocale(req, '/'));
   }
 
   if (req.cookies && req.cookies.access_token) {
     res.clearCookie('access_token');
   }
 
-  const redirectTo = getSafeRedirectUrl(req.query.redirectTo || req.body?.redirectTo);
+  const redirectTo = getSafeRedirectUrl(
+    req.query.redirectTo || req.body?.redirectTo
+  );
 
   res.render('auth/login', {
     title: req.__('auth.loginTitle'),
@@ -29,10 +37,15 @@ function showLoginForm(req, res) {
 
 async function login(req, res, next) {
   const { email, password, redirectTo: bodyRedirect } = req.body;
-  const redirectTo = getSafeRedirectUrl(bodyRedirect || req.query.redirectTo);
+
+  const redirectTo = redirectWithLocale(
+    req,
+    bodyRedirect || req.query.redirectTo
+  );
 
   try {
-    const { token } = await authService.authenticateCredentials(email, password);
+    const { token } =
+      await authService.authenticateCredentials(email, password);
 
     res.cookie('access_token', token, {
       httpOnly: true,
@@ -55,13 +68,14 @@ async function login(req, res, next) {
         error: errorMsg
       });
     }
+
     next(err);
   }
 }
 
 function logout(req, res) {
   res.clearCookie('access_token');
-  res.redirect('/');
+  res.redirect(redirectWithLocale(req, '/'));
 }
 
 module.exports = {

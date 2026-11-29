@@ -6,7 +6,8 @@
     "duplicate": "A record with that value already exists",
     "notFound": "Not found",
     "internal": "Internal server error",
-    "invalidBody": "The request body must be an object with data"
+    "invalidBody": "The request body must be an object with data",
+    "backToStore": "Back to store"
   },
   "auth": {
     "loginTitle": "Log In",
@@ -20,7 +21,8 @@
     "loginSuccess": "Login successful",
     "logout": "Log out",
     "unauthorized": "Unauthorized",
-    "forbidden": "Access denied"
+    "forbidden": "Access denied",
+    "passwordToggle": "Show or hide password"
   },
   "customers": {
     "list": "Customers list",
@@ -135,7 +137,8 @@
       "logout": "Sign out",
       "admin_panel": "Admin",
       "footer_links": "Catalog · Orders · Support",
-      "rights": "© 2026 Stride-Co. All rights reserved."
+      "rights": "© 2026 Stride-Co. All rights reserved.",
+      "myOrders": "My orders"
     },
     "admin": {
       "panel": "Admin panel",

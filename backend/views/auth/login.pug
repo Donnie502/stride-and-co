@@ -23,7 +23,7 @@ html(lang=locale || 'es')
           if error
             .alert.alert-danger.py-2.small.mt-2(role='alert')= error
 
-          form(method='POST', action='/login')
+          form(method='POST', action=withLang('/login'))
             input(type='hidden', name='redirectTo', value=redirectTo)
 
             label.form-label.fw-semibold.small(for='loginEmail')= __('auth.email') || 'Correo electrónico'
@@ -39,12 +39,12 @@ html(lang=locale || 'es')
               input#loginPassword.form-control(
                 type='password',
                 name='password',
-                placeholder='Contraseña'
+                placeholder=__('auth.password')
               )
               button.btn.btn-outline-secondary(
                 type='button',
                 onclick="const p=document.getElementById('loginPassword'); p.type=p.type==='password'?'text':'password'; this.querySelector('i').classList.toggle('bi-eye'); this.querySelector('i').classList.toggle('bi-eye-slash');",
-                aria-label='Mostrar u ocultar contraseña'
+                aria-label=__('auth.passwordToggle')
               )
                 i.bi.bi-eye
 
@@ -61,6 +61,6 @@ html(lang=locale || 'es')
               div Contraseña: <code>DemoAdmin2026!</code>
               .text-secondary.mt-1 Autenticación real en el servidor.
 
-          a.btn.btn-link.text-dark.w-100.mt-3.text-decoration-none.text-center.d-block(href='/')
+          a.btn.btn-link.text-dark.w-100.mt-3.text-decoration-none.text-center.d-block(href=withLang('/'))
             i.bi.bi-arrow-left.me-1
             = __('common.backToStore') || 'Volver a la tienda'

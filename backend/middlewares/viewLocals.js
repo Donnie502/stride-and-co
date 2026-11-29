@@ -1,8 +1,18 @@
 'use strict';
+
+const { withLocale } = require('../utils/webUrls');
+
 function viewLocals(req, res, next) {
   res.locals.currentPath = req.originalUrl.split('?')[0];
   res.locals.currentQuery = req.query || {};
-  res.locals.locale = typeof req.getLocale === 'function' ? req.getLocale() : 'es';
+  res.locals.locale =
+    typeof req.getLocale === 'function' ? req.getLocale() : 'es';
+
+  res.locals.withLang = (url, lang = res.locals.locale) =>
+    withLocale(url, lang);
+
+  res.locals.switchLang = (lang) =>
+    withLocale(req.originalUrl, lang);
 
   if (res.locals.currentUser === undefined) res.locals.currentUser = null;
   if (res.locals.cartCount === undefined) res.locals.cartCount = 0;
