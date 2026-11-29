@@ -300,3 +300,92 @@ describe('Metadatos SEO', () => {
     }
   );
 });
+
+describe('Resiliencia de navegacion', () => {
+  test.each(['es', 'en'])(
+    'oculta enlaces a funciones pendientes: %s',
+    async (lang) => {
+      jest.spyOn(productService, 'listFeatured')
+        .mockResolvedValue([]);
+
+      const res = await request(app).get(`/?lang=${lang}`);
+
+      expect(res.status).toBe(200);
+
+      expect(res.text).not.toMatch(
+        /href="\/(?:cart|my\/orders|admin)(?:[/?"]|$)/
+      );
+
+      expect(res.text).toContain(
+        `href="/products?lang=${lang}"`
+      );
+
+      expect(res.text).toContain(
+        `href="/login?lang=${lang}"`
+      );
+    }
+  );
+
+  test.each(['es', 'en'])(
+    'la navegacion autenticada no tiene enlaces pendientes: %s',
+    async (lang) => {
+      const jwt = require('jsonwebtoken');
+      const { User } = require('../../models/sql');
+
+      const {
+        secret,
+        issuer,
+        audience
+      } = require('../../config/jwt');
+
+      jest.spyOn(User, 'findByPk').mockResolvedValue({
+        id: 1,
+        active: true,
+        role_id: 3,
+        email: 'test@example.com'
+      });
+
+      jest.spyOn(productService, 'listFeatured')
+        .mockResolvedValue([]);
+
+      const token = jwt.sign({ sub: '1' }, secret, {
+        algorithm: 'HS256',
+        issuer,
+        audience,
+        expiresIn: '1h'
+      });
+
+      const res = await request(app)
+        .get(`/?lang=${lang}`)
+        .set('Cookie', [`access_token=${token}`]);
+
+      expect(res.status).toBe(200);
+
+      expect(res.text).toContain(
+        `action="/logout?lang=${lang}"`
+      );
+
+      expect(res.text).not.toMatch(
+        /href="\/(?:cart|my\/orders|admin)(?:[/?"]|$)/
+      );
+    }
+  );
+
+  test.each(['test', 'production'])(
+    'la vista temporal no esta disponible en %s',
+    async (env) => {
+      const previousEnv = app.get('env');
+
+      try {
+        app.set('env', env);
+
+        const res = await request(app)
+          .get('/dev/store?lang=es');
+
+        expect(res.status).toBe(404);
+      } finally {
+        app.set('env', previousEnv);
+      }
+    }
+  );
+});

@@ -5,6 +5,13 @@ const { withLocale } = require('../utils/webUrls');
 function viewLocals(req, res, next) {
   res.locals.currentPath = req.originalUrl.split('?')[0];
   res.locals.currentQuery = req.query || {};
+
+  // Habilitar cada enlace cuando su funcionalidad se integre.
+  res.locals.webSections = {
+    cart: false,
+    orders: false,
+    admin: false
+  };
   res.locals.locale =
     typeof req.getLocale === 'function' ? req.getLocale() : 'es';
 

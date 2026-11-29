@@ -7,7 +7,10 @@ html(lang=locale || 'es')
   body.store-body
     - var path = typeof currentPath === 'string' ? currentPath : ''
     - var allow = typeof can === 'function' ? can : function () { return false }
-    - var storeNav = [{ href: '/', key: 'home' }, { href: '/products', key: 'products' }, { href: '/cart', key: 'cart', badge: true }]
+    - var sections = typeof webSections === 'object' && webSections ? webSections : {}
+    - var storeNav = [{ href: '/', key: 'home' }, { href: '/products', key: 'products' }]
+    if sections.cart
+      - storeNav.push({ href: '/cart', key: 'cart', badge: true })
 
     header.store-header
       nav.navbar.navbar-expand-lg.container.py-2(aria-label=__('layout.store.nav_label'))
@@ -28,7 +31,7 @@ html(lang=locale || 'es')
                     |
                     span.badge.text-bg-dark= cartCount
 
-            if currentUser
+            if currentUser && sections.orders && allow('orders', 'read', 'own')
               li.nav-item
                 a.nav-link(href=withLang('/my/orders'))= __('layout.store.myOrders')
 
@@ -41,7 +44,7 @@ html(lang=locale || 'es')
                 i.bi.bi-box-arrow-in-right.me-1
                 = __('layout.store.login')
             else
-              if allow('orders', 'read', 'any') || allow('users', 'read', 'any')
+              if sections.admin && allow('products', 'read', 'any') && allow('orders', 'read', 'any')
                 a.btn.btn-sm.btn-outline-dark(href=withLang('/admin'))
                   i.bi.bi-speedometer2.me-1
                   = __('layout.store.admin_panel')
