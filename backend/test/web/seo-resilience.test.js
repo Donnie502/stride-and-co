@@ -459,3 +459,42 @@ describe('Canonical y hreflang', () => {
     });
   });
 });
+
+describe('Correo demo por entorno', () => {
+  test.each(['development', 'test', 'production'])('GET login en %s', async (env) => {
+    const previousEnv = app.get('env');
+    try {
+      app.set('env', env);
+      const res = await request(app).get('/login?lang=en');
+      expect(res.status).toBe(200);
+      const input = res.text.match(/<input\b[^>]*id="loginEmail"[^>]*>/);
+      expect(input).not.toBeNull();
+      if (env === 'development') {
+        expect(input[0]).toContain('value="admin@demo.stride.example"');
+      } else {
+        expect(res.text).not.toContain('admin@demo.stride.example');
+        expect(res.text).not.toContain('DemoAdmin2026!');
+      }
+    } finally {
+      app.set('env', previousEnv);
+    }
+  });
+
+  test('login invalido en produccion conserva el correo enviado', async () => {
+    const previousEnv = app.get('env');
+    try {
+      app.set('env', 'production');
+      const error = new Error('invalidCredentials');
+      error.status = 401;
+      jest.spyOn(authService, 'authenticateCredentials').mockRejectedValue(error);
+      const res = await request(app).post('/login?lang=en').type('form')
+        .send({ email: 'test@example.com', password: 'invalid-password' });
+      expect(res.status).toBe(400);
+      expect(res.text).toContain('value="test@example.com"');
+      expect(res.text).not.toContain('admin@demo.stride.example');
+      expect(res.text).not.toContain('invalid-password');
+    } finally {
+      app.set('env', previousEnv);
+    }
+  });
+});

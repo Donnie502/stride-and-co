@@ -26,7 +26,7 @@ html(lang=locale || 'es')
               type='email',
               name='email',
               value=email,
-              placeholder='admin@demo.stride.example'
+              placeholder='usuario@example.com'
             )
 
             label.form-label.fw-semibold.small(for='loginPassword')= __('auth.password') || 'Contraseña'
@@ -47,7 +47,7 @@ html(lang=locale || 'es')
               | #{__('auth.submit') || 'Entrar al administrador'} 
               i.bi.bi-arrow-right.ms-1
 
-          if process.env.NODE_ENV !== 'production'
+          if typeof showDemo !== 'undefined' && showDemo
             .rounded-3.bg-light.border.p-3.small.mt-4
               .fw-bold.mb-1
                 i.bi.bi-info-circle.me-1

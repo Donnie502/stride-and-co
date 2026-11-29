@@ -30,7 +30,8 @@ function showLoginForm(req, res) {
   res.render('auth/login', {
     title: req.__('auth.loginTitle'),
     metaDescription: req.__('auth.loginMetaDescription'),
-    email: 'admin@demo.stride.example',
+    email: req.app.get('env') === 'development' ? 'admin@demo.stride.example' : '',
+    showDemo: req.app.get('env') === 'development',
     redirectTo,
     error: null
   });
@@ -66,6 +67,7 @@ async function login(req, res, next) {
         title: req.__('auth.loginTitle'),
         metaDescription: req.__('auth.loginMetaDescription'),
         email: email || '',
+        showDemo: req.app.get('env') === 'development',
         redirectTo,
         error: errorMsg
       });
