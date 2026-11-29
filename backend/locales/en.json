@@ -6,7 +6,13 @@
     "duplicate": "A record with that value already exists",
     "notFound": "Not found",
     "internal": "Internal server error",
-    "invalidBody": "The request body must be an object with data"
+    "invalidBody": "The request body must be an object with data",
+    "edit": "Edit",
+    "deactivate": "Deactivate",
+    "activate": "Activate",
+    "cancel": "Cancel",
+    "save": "Save product",
+    "update": "Update product"
   },
   "auth": {
     "loginTitle": "Log In",
@@ -108,7 +114,7 @@
     "deleted": "Variant deleted"
   },
   "inventory": {
-    "variantIdRequired": "variant_id is required and must be a number`",
+    "variantIdRequired": "variant_id is required and must be a number",
     "stockRequired": "stock is required and must be a non-negative number",
     "reservedRequired": "reserved is required and must be a non-negative number",
     "created": "Inventory created",
@@ -120,6 +126,51 @@
     "reservedInvalid": "reserved must be a non-negative number",
     "updated": "Inventory updated",
     "deleted": "Inventory deleted"
+  },
+  "admin": {
+    "nav": {
+    "dashboard": "Dashboard",
+    "products": "Products",
+    "orders": "Orders",
+    "backToStore": "Back to store"
+    },
+    "products": {
+      "title": "Product Administration",
+      "meta": "Product catalog management at Stride-Co",
+      "newButton": "New product",
+      "newTitle": "New product",
+      "newMeta": "Create a new product",
+      "editTitle": "Edit product",
+      "notFound": "Product not found",
+      "empty": "No products registered.",
+      "table": {
+        "product": "Product",
+        "category": "Category",
+        "price": "Price",
+        "status": "Status",
+        "actions": "Action"
+      },
+      "status": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "fields": {
+        "name": "Product name",
+        "brand": "Brand",
+        "price": "Price (MXN)",
+        "description": "Description",
+        "active": "Active product in catalog"
+      },
+      "errors": {
+        "nameRequired": "Product name is required.",
+        "priceInvalid": "Price must be a number greater than or equal to 0."
+      },
+      "flash": {
+        "created": "Product registered successfully.",
+        "updated": "Product updated successfully.",
+        "statusChanged": "Product status has been changed."
+      }
+    }
   },
   "layout": {
     "meta": {

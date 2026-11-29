@@ -1,0 +1,61 @@
+extends ../../layouts/admin
+include ../../mixins/formField
+
+block content
+  .container.py-3(style='max-width: 700px;')
+    .card.shadow-sm.border-0
+      .card-header.bg-dark.text-white.py-3
+        h5.card-title.mb-0.fw-bold= title
+      .card-body.p-4
+        form(method='POST', action=isNew ? '/admin/products' : `/admin/products/${product.id}`)
+          +formField({
+            name: 'name',
+            label: __('admin.products.fields.name') || 'Nombre del producto',
+            value: product.name || '',
+            placeholder: 'ej. Stride Runner X',
+            errors: errors
+          })
+
+          .row
+            .col-md-6
+              +formField({
+                name: 'brand',
+                label: __('admin.products.fields.brand') || 'Marca',
+                value: product.brand || 'Stride-Co',
+                errors: errors
+              })
+            .col-md-6
+              +formField({
+                name: 'price',
+                label: __('admin.products.fields.price') || 'Precio (MXN)',
+                type: 'number',
+                value: product.price || '',
+                placeholder: '1899.00',
+                errors: errors
+              })
+
+          +formField({
+            name: 'description',
+            label: __('admin.products.fields.description') || 'Descripción',
+            type: 'textarea',
+            value: product.description || '',
+            rows: 3,
+            errors: errors
+          })
+
+          .form-check.mb-4
+            input#active.form-check-input(
+              type='checkbox',
+              name='active',
+              checked=(product.active === true || product.active === 'on' || product.active === 'true')
+            )
+            label.form-check-label.fw-semibold(for='active')
+              = __('admin.products.fields.active') || 'Producto activo en catálogo'
+
+          .d-flex.justify-content-between.align-items-center.pt-2
+            a.btn.btn-outline-secondary(href='/admin/products')
+              i.bi.bi-arrow-left.me-1
+              = __('common.cancel') || 'Cancelar'
+            button.btn.btn-dark.px-4(type='submit')
+              i.bi.bi-check-lg.me-1
+              = isNew ? (__('common.save') || 'Guardar producto') : (__('common.update') || 'Actualizar producto')

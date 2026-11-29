@@ -6,7 +6,13 @@
     "duplicate": "Ya existe un registro con ese valor",
     "notFound": "No encontrado",
     "internal": "Error interno del servidor",
-    "invalidBody": "El cuerpo de la petición debe ser un objeto con datos"
+    "invalidBody": "El cuerpo de la petición debe ser un objeto con datos",
+    "edit": "Editar",
+    "deactivate": "Desactivar",
+    "activate": "Activar",
+    "cancel": "Cancelar",
+    "save": "Guardar producto",
+    "update": "Actualizar producto"
   },
   "auth": {
     "loginTitle": "Iniciar sesión",
@@ -120,6 +126,51 @@
     "reservedInvalid": "reserved debe ser un número no negativo",
     "updated": "Inventario actualizado",
     "deleted": "Inventario eliminado"
+  },
+  "admin": {
+    "nav": {
+    "dashboard": "Dashboard",
+    "products": "Productos",
+    "orders": "Pedidos",
+    "backToStore": "Ver tienda"
+    },
+    "products": {
+      "title": "Administración de productos",
+      "meta": "Gestión de catálogo de productos en Stride-Co",
+      "newButton": "Nuevo producto",
+      "newTitle": "Nuevo producto",
+      "newMeta": "Crear un nuevo producto",
+      "editTitle": "Editar producto",
+      "notFound": "Producto no encontrado",
+      "empty": "No hay productos registrados.",
+      "table": {
+        "product": "Producto",
+        "category": "Categoría",
+        "price": "Precio",
+        "status": "Estado",
+        "actions": "Acción"
+      },
+      "status": {
+        "active": "Activo",
+        "inactive": "Inactivo"
+      },
+      "fields": {
+        "name": "Nombre del producto",
+        "brand": "Marca",
+        "price": "Precio (MXN)",
+        "description": "Descripción",
+        "active": "Producto activo en catálogo"
+      },
+      "errors": {
+        "nameRequired": "El nombre del producto es obligatorio.",
+        "priceInvalid": "El precio debe ser un número mayor o igual a 0."
+      },
+      "flash": {
+        "created": "Producto registrado correctamente.",
+        "updated": "Producto actualizado correctamente.",
+        "statusChanged": "El estado del producto ha sido cambiado."
+      }
+    }
   },
   "layout": {
     "meta": {
