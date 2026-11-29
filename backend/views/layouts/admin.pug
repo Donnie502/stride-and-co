@@ -37,7 +37,7 @@ html(lang=locale || 'es')
     .admin-shell
       aside.admin-sidebar.p-3
         .px-2.mb-3.d-flex.align-items-center.justify-content-between
-          a.text-white.text-decoration-none.fw-bold.fs-4(href='/admin')
+          a.text-white.text-decoration-none.fw-bold.fs-4(href=(locals.withLang ? locals.withLang('/admin') : '/admin'))
             | STRIDE
             span(style='color: #dfff65') -CO
           button.btn.btn-sm.btn-outline-light.d-lg-none(
@@ -52,47 +52,47 @@ html(lang=locale || 'es')
         #adminMenu.collapse.show.d-lg-block
           ul.nav.flex-column.gap-1
             li.nav-item
-              a.nav-link(href='/admin' class=(currentPath === '/admin' ? 'active' : ''))
+              a.nav-link(href=(locals.withLang ? locals.withLang('/admin') : '/admin') class=(currentPath === '/admin' ? 'active' : ''))
                 i.bi.bi-grid.me-2
                 span= __('admin.nav.dashboard') || 'Dashboard'
             if can && can('products', 'read', 'any')
               li.nav-item
-                a.nav-link(href='/admin/products' class=(currentPath && currentPath.startsWith('/admin/products') ? 'active' : ''))
+                a.nav-link(href=(locals.withLang ? locals.withLang('/admin/products') : '/admin/products') class=(currentPath && currentPath.startsWith('/admin/products') ? 'active' : ''))
                   i.bi.bi-box-seam.me-2
                   span= __('admin.nav.products') || 'Productos'
             if can && can('variants', 'read', 'any')
               li.nav-item
-                a.nav-link(href='/admin/variants' class=(currentPath && currentPath.startsWith('/admin/variants') ? 'active' : ''))
+                a.nav-link(href=(locals.withLang ? locals.withLang('/admin/variants') : '/admin/variants') class=(currentPath && currentPath.startsWith('/admin/variants') ? 'active' : ''))
                   i.bi.bi-tags.me-2
                   span= __('admin.nav.variants') || 'Variantes'
             if can && can('inventory', 'read', 'any')
               li.nav-item
-                a.nav-link(href='/admin/inventory' class=(currentPath && currentPath.startsWith('/admin/inventory') ? 'active' : ''))
+                a.nav-link(href=(locals.withLang ? locals.withLang('/admin/inventory') : '/admin/inventory') class=(currentPath && currentPath.startsWith('/admin/inventory') ? 'active' : ''))
                   i.bi.bi-stack.me-2
                   span= __('admin.nav.inventory') || 'Inventario'
             if can && can('orders', 'read', 'any')
               li.nav-item
-                a.nav-link(href='/admin/orders' class=(currentPath && currentPath.startsWith('/admin/orders') ? 'active' : ''))
+                a.nav-link(href=(locals.withLang ? locals.withLang('/admin/orders') : '/admin/orders') class=(currentPath && currentPath.startsWith('/admin/orders') ? 'active' : ''))
                   i.bi.bi-receipt.me-2
                   span= __('admin.nav.orders') || 'Pedidos'
             if can && can('customers', 'read', 'any')
               li.nav-item
-                a.nav-link(href='/admin/customers' class=(currentPath && currentPath.startsWith('/admin/customers') ? 'active' : ''))
+                a.nav-link(href=(locals.withLang ? locals.withLang('/admin/customers') : '/admin/customers') class=(currentPath && currentPath.startsWith('/admin/customers') ? 'active' : ''))
                   i.bi.bi-people.me-2
                   span= __('admin.nav.customers') || 'Clientes'
             hr.border-secondary.my-2
             if can && can('users', 'read', 'any')
               li.nav-item
-                a.nav-link(href='/admin/users' class=(currentPath && currentPath.startsWith('/admin/users') ? 'active' : ''))
+                a.nav-link(href=(locals.withLang ? locals.withLang('/admin/users') : '/admin/users') class=(currentPath && currentPath.startsWith('/admin/users') ? 'active' : ''))
                   i.bi.bi-person-badge.me-2
                   span= __('admin.nav.users') || 'Usuarios'
             if can && can('roles', 'read', 'any')
               li.nav-item
-                a.nav-link(href='/admin/roles' class=(currentPath && currentPath.startsWith('/admin/roles') ? 'active' : ''))
+                a.nav-link(href=(locals.withLang ? locals.withLang('/admin/roles') : '/admin/roles') class=(currentPath && currentPath.startsWith('/admin/roles') ? 'active' : ''))
                   i.bi.bi-key.me-2
                   span= __('admin.nav.roles') || 'Roles y permisos'
           .mt-4.px-1
-            a.btn.btn-outline-light.w-100.btn-sm(href='/')
+            a.btn.btn-outline-light.w-100.btn-sm(href=(locals.withLang ? locals.withLang('/') : '/'))
               i.bi.bi-shop.me-1
               = __('admin.nav.backToStore') || 'Ver tienda'
 
@@ -108,7 +108,7 @@ html(lang=locale || 'es')
               span.badge.text-bg-light.border.py-2.px-3
                 i.bi.bi-person-circle.me-1
                 = currentUser.name || currentUser.email
-            form.d-inline(method='post', action='/logout')
+            form.d-inline(method='post', action=(locals.withLang ? locals.withLang('/logout') : '/logout'))
               button.btn.btn-sm.btn-outline-secondary(type='submit')
                 = __('auth.logout') || 'Cerrar sesión'
                 i.bi.bi-box-arrow-right.ms-1

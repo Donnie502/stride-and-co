@@ -99,6 +99,21 @@ describe('Pruebas SSR — F8: Administración de Productos', () => {
       expect(res.status).toBe(200);
       expect(res.text).toContain('Product Administration');
     });
+
+    it('debe conservar el idioma en la vista y renderizar enlaces y formularios', async () => {
+      productService.findAll.mockResolvedValue(sampleProducts);
+
+      const res = await request(app)
+        .get('/admin/products?lang=en')
+        .set('Cookie', [`access_token=${adminToken}`, 'lang=en']);
+
+      expect(res.status).toBe(200);
+      expect(res.text).toContain('lang="en"');
+      expect(res.text).toContain('Product Administration');
+      expect(res.text).toContain('/admin/products/new');
+      expect(res.text).toContain('/admin/products/1/edit');
+      expect(res.text).toContain('/admin/products/1/delete');
+    });
   });
 
   describe('GET /admin/products/new (Formulario de creación)', () => {
@@ -109,6 +124,8 @@ describe('Pruebas SSR — F8: Administración de Productos', () => {
 
       expect(res.status).toBe(200);
       expect(res.text).toMatch(/Nuevo producto|New product/);
+      expect(res.text).toContain('action="/admin/products');
+      expect(res.text).toContain('href="/admin/products');
     });
   });
 
@@ -124,16 +141,48 @@ describe('Pruebas SSR — F8: Administración de Productos', () => {
       expect(res.text).toContain('Stride-Co');
     });
 
-    it('debe crear el producto y redirigir con 302 PRG (?success=created)', async () => {
-      productService.create.mockResolvedValue({ id: 2, name: 'Velocity Pro' });
+    it('debe crear el producto con active=true cuando el checkbox está marcado (active: "on")', async () => {
+      productService.create.mockResolvedValue({ id: 2, name: 'Velocity Pro', active: true });
+
+      const res = await request(app)
+        .post('/admin/products?lang=en')
+        .set('Cookie', [`access_token=${adminToken}`, 'lang=en'])
+        .send({
+          name: 'Velocity Pro',
+          price: '2199.00',
+          category_id: '2',
+          brand: 'Stride-Co',
+          active: 'on'
+        });
+
+      expect(res.status).toBe(302);
+      expect(res.headers.location).toContain('/admin/products');
+      expect(res.headers.location).toContain('success=created');
+      expect(res.headers.location).toContain('lang=en');
+      expect(productService.create).toHaveBeenCalledWith(expect.objectContaining({
+        name: 'Velocity Pro',
+        active: true
+      }));
+    });
+
+    it('debe crear el producto con active=false cuando el checkbox está desmarcado (sin active)', async () => {
+      productService.create.mockResolvedValue({ id: 3, name: 'Inactive Shoe', active: false });
 
       const res = await request(app)
         .post('/admin/products')
         .set('Cookie', [`access_token=${adminToken}`])
-        .send({ name: 'Velocity Pro', price: '2199.00', category_id: 2, brand: 'Stride-Co', active: 'on' });
+        .send({
+          name: 'Inactive Shoe',
+          price: '1500.00',
+          category_id: '1',
+          brand: 'Stride-Co'
+        });
 
       expect(res.status).toBe(302);
-      expect(res.headers.location).toContain('/admin/products?success=created');
+      expect(productService.create).toHaveBeenCalledWith(expect.objectContaining({
+        name: 'Inactive Shoe',
+        active: false
+      }));
     });
   });
 
@@ -185,18 +234,46 @@ describe('Pruebas SSR — F8: Administración de Productos', () => {
       expect(res.text).toContain('is-invalid');
     });
 
-    it('debe responder 400 si un usuario sin permiso delete intenta modificar el estado de activación (active)', async () => {
-      productService.findById.mockResolvedValue(sampleProducts[0]); // active: true
+    it('debe responder 403 si un usuario sin permiso delete intenta modificar el estado de activación (active)', async () => {
+      productService.findById.mockResolvedValue({ ...sampleProducts[0], active: true });
 
       const res = await request(app)
         .post('/admin/products/1')
         .set('Cookie', [`access_token=${userVentasToken}`]) // Rol 2: tiene update pero NO delete
-        .send({ name: 'Stride Runner X', price: '1899.00', active: 'false' });
+        .send({ name: 'Stride Runner X', price: '1899.00' }); // checkbox desmarcado -> targetActive: false !== true
 
-      expect(res.status).toBe(400);
-      expect(res.text).toMatch(
-        /No tienes permiso para cambiar el estado|You do not have permission to change the product active status/i
-      );
+      expect(res.status).toBe(403);
+      expect(productService.update).not.toHaveBeenCalled();
+    });
+
+    it('debe permitir que un administrador active o desactive mediante el checkbox', async () => {
+      productService.findById.mockResolvedValue({ ...sampleProducts[0], active: false });
+      productService.update.mockResolvedValue({ ...sampleProducts[0], active: true });
+
+      const res = await request(app)
+        .post('/admin/products/1')
+        .set('Cookie', [`access_token=${adminToken}`])
+        .send({ name: 'Stride Runner X', price: '1899.00', category_id: '1', active: 'on' });
+
+      expect(res.status).toBe(302);
+      expect(productService.update).toHaveBeenCalledWith('1', expect.objectContaining({
+        active: true
+      }));
+    });
+
+    it('debe desactivar el producto si un administrador envía el formulario con checkbox desmarcado', async () => {
+      productService.findById.mockResolvedValue({ ...sampleProducts[0], active: true });
+      productService.update.mockResolvedValue({ ...sampleProducts[0], active: false });
+
+      const res = await request(app)
+        .post('/admin/products/1')
+        .set('Cookie', [`access_token=${adminToken}`])
+        .send({ name: 'Stride Runner X', price: '1899.00', category_id: '1' });
+
+      expect(res.status).toBe(302);
+      expect(productService.update).toHaveBeenCalledWith('1', expect.objectContaining({
+        active: false
+      }));
     });
 
     it('debe actualizar el producto correctamente y redirigir con 302 PRG (?success=updated)', async () => {
@@ -217,7 +294,7 @@ describe('Pruebas SSR — F8: Administración de Productos', () => {
   });
 
   describe('POST /admin/products/:id/delete (Desactivación/Activación)', () => {
-    it('debe actualizar el estado y redirigir con 302 PRG (?success=statusChanged)', async () => {
+    it('debe desactivar/activar vía SSR y redirigir con 302 PRG (?success=statusChanged)', async () => {
       productService.toggleActive.mockResolvedValue({ ...sampleProducts[0], active: false });
 
       const res = await request(app)
@@ -226,6 +303,7 @@ describe('Pruebas SSR — F8: Administración de Productos', () => {
 
       expect(res.status).toBe(302);
       expect(res.headers.location).toContain('/admin/products?success=statusChanged');
+      expect(productService.toggleActive).toHaveBeenCalledWith('1');
     });
   });
 });

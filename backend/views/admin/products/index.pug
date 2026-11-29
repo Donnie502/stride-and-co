@@ -21,7 +21,7 @@ block content
     div
       p.tiny.text-secondary.mb-0= __('admin.products.subtitle') || 'SQL · Product — nombre, marca, categoría, precio y estado.'
     if can && can('products', 'create', 'any')
-      a.btn.btn-dark(href='/admin/products/new')
+      a.btn.btn-dark(href=(locals.withLang ? locals.withLang('/admin/products/new') : '/admin/products/new'))
         i.bi.bi-plus.me-1
         = __('admin.products.newButton') || '+ Nuevo producto'
 
@@ -54,9 +54,9 @@ block content
                   td
                     .d-flex.gap-2
                       if can && can('products', 'update', 'any')
-                        a.btn.btn-sm.btn-outline-primary(href=`/admin/products/${p.id}/edit`)
+                        a.btn.btn-sm.btn-outline-primary(href=(locals.withLang ? locals.withLang(`/admin/products/${p.id}/edit`) : `/admin/products/${p.id}/edit`))
                           = __('common.edit') || 'Editar'
                       if can && can('products', 'delete', 'any')
-                        form.d-inline(method='POST', action=`/admin/products/${p.id}/delete`)
+                        form.d-inline(method='POST', action=(locals.withLang ? locals.withLang(`/admin/products/${p.id}/delete`) : `/admin/products/${p.id}/delete`))
                           button.btn.btn-sm(class=p.active ? 'btn-outline-danger' : 'btn-outline-success', type='submit')
                             = p.active ? (__('common.deactivate') || 'Desactivar') : (__('common.activate') || 'Activar')

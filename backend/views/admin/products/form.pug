@@ -2,12 +2,14 @@ extends ../../layouts/admin
 include ../../mixins/formField
 
 block content
+  - const canToggleActive = can && can('products', 'delete', 'any')
+
   .container.py-3(style='max-width: 700px;')
     .card.shadow-sm.border-0
       .card-header.bg-dark.text-white.py-3
         h5.card-title.mb-0.fw-bold= title
       .card-body.p-4
-        form(method='POST', action=isNew ? (withLang ? withLang('/admin/products') : '/admin/products') : (withLang ? withLang(`/admin/products/${product.id}`) : `/admin/products/${product.id}`))
+        form(method='POST', action=(locals.withLang ? locals.withLang(isNew ? '/admin/products' : `/admin/products/${product.id}`) : (isNew ? '/admin/products' : `/admin/products/${product.id}`)))
           +formField({
             name: 'name',
             label: __('admin.products.fields.name') || 'Nombre del producto',
@@ -43,6 +45,7 @@ block content
                 name: 'price',
                 label: __('admin.products.fields.price') || 'Precio (MXN)',
                 type: 'number',
+                step: '0.01',
                 value: (product.price !== undefined && product.price !== null) ? product.price : '',
                 placeholder: '1899.00',
                 errors: errors
@@ -57,19 +60,22 @@ block content
             errors: errors
           })
 
-          .form-check.mb-4
-            input#active.form-check-input(
-              type='checkbox',
-              name='active',
-              checked=(product.active === true || product.active === 'on' || product.active === 'true')
-            )
-            label.form-check-label.fw-semibold(for='active')
-              = __('admin.products.fields.active') || 'Producto activo en catálogo'
-            if errors && errors.active
-              .text-danger.small.mt-1= errors.active
+          if canToggleActive
+            .form-check.mb-4
+              input#active.form-check-input(
+                type='checkbox',
+                name='active',
+                checked=(product.active === true || product.active === 'on' || product.active === 'true')
+              )
+              label.form-check-label.fw-semibold(for='active')
+                = __('admin.products.fields.active') || 'Producto activo en catálogo'
+              if errors && errors.active
+                .text-danger.small.mt-1= errors.active
+          else if errors && errors.active
+            .mb-4.text-danger.small= errors.active
 
           .d-flex.justify-content-between.align-items-center.pt-2
-            a.btn.btn-outline-secondary(href=withLang ? withLang('/admin/products') : '/admin/products')
+            a.btn.btn-outline-secondary(href=(locals.withLang ? locals.withLang('/admin/products') : '/admin/products'))
               i.bi.bi-arrow-left.me-1
               = __('common.cancel') || 'Cancelar'
             button.btn.btn-dark.px-4(type='submit')

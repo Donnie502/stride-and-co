@@ -156,14 +156,14 @@ async function create(data) {
   return await Product.create({
     name: typeof data.name === 'string' ? data.name.trim() : '',
     brand: typeof data.brand === 'string' && data.brand.trim() ? data.brand.trim() : 'Stride-Co',
-    category_id: Number.isFinite(categoryId) ? categoryId : null,
+    category_id: Number.isInteger(categoryId) ? categoryId : null,
     price: Number.isFinite(priceNum) ? priceNum : 0,
     description: typeof data.description === 'string' ? data.description.trim() : '',
     active: data.active === 'on' || data.active === true || data.active === 'true'
   });
 }
 
-async function update(id, data) {
+async function update(id, data, options = {}) {
   const product = await Product.findByPk(id);
   if (!product) return null;
 
@@ -176,10 +176,14 @@ async function update(id, data) {
     updateFields.brand = typeof data.brand === 'string' ? data.brand.trim() : product.brand;
   }
   if (data.category_id !== undefined) {
-    const catNum = Number(data.category_id);
-    updateFields.category_id = (data.category_id !== '' && data.category_id !== null && Number.isFinite(catNum))
-      ? catNum
-      : null;
+    if (data.category_id === '' || data.category_id === null) {
+      updateFields.category_id = null;
+    } else {
+      const catNum = Number(data.category_id);
+      if (Number.isInteger(catNum)) {
+        updateFields.category_id = catNum;
+      }
+    }
   }
   if (data.price !== undefined) {
     const priceNum = Number(data.price);
@@ -194,13 +198,26 @@ async function update(id, data) {
     updateFields.active = data.active === 'on' || data.active === true || data.active === 'true';
   }
 
-  return await product.update(updateFields);
+  await product.update(updateFields);
+
+  if (options.includeVariants) {
+    return await findById(id, { includeVariants: true });
+  }
+
+  return product;
 }
 
 async function toggleActive(id) {
   const product = await Product.findByPk(id);
   if (!product) return null;
   return await product.update({ active: !product.active });
+}
+
+async function destroy(id) {
+  const product = await findById(id);
+  if (!product) return null;
+  await product.destroy();
+  return product;
 }
 
 module.exports = {
@@ -212,5 +229,6 @@ module.exports = {
   findById,
   create,
   update,
-  toggleActive
+  toggleActive,
+  destroy
 };

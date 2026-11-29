@@ -103,10 +103,11 @@
     "deleted": "Producto eliminado {{{id}}}",
     "name": "Nombre",
     "errors": {
-      "nameRequired": "El nombre es obligatorio y debe ser un texto válido",
+      "nameRequired": "El nombre del producto es obligatorio y debe ser texto",
       "priceInvalid": "El precio debe ser un número mayor o igual a 0",
       "brandInvalid": "La marca debe ser un texto válido",
-      "descriptionInvalid": "La descripción debe ser un texto válido"
+      "descriptionInvalid": "La descripción debe ser un texto válido",
+      "activeInvalid": "El campo active debe ser un valor booleano"
     }
   },
   "variants": {
@@ -188,7 +189,7 @@
         "active": "Producto activo en catálogo"
       },
       "errors": {
-        "nameRequired": "El nombre del producto es obligatorio.",
+        "nameRequired": "EEl nombre del producto es obligatorio y debe ser texto",
         "brandInvalid": "La marca debe ser un texto válido.",
         "priceInvalid": "El precio debe ser un número válido mayor o igual a 0.",
         "descriptionInvalid": "La descripción debe ser un texto válido.",

@@ -1,6 +1,8 @@
 const productService = require('../../services/product.service');
 const { checkPermission } = require('../../services/accessControl');
 
+const MAX_PRICE = 99999999.99;
+
 // Helper para preservar el parámetro de idioma en las redirecciones PRG
 function getLangQuery(req) {
   return req.query.lang ? `&lang=${encodeURIComponent(req.query.lang)}` : '';
@@ -31,17 +33,17 @@ function validateProductForm(body, req) {
     errors.description = req.__('admin.products.errors.descriptionInvalid') || 'La descripción debe ser un texto válido.';
   }
 
-  // 4. Precio: Debe ser un número finito válido >= 0
-  const priceRaw = body.price;
-  const priceNum = Number(priceRaw);
-  if (
-    priceRaw === undefined ||
-    priceRaw === null ||
-    (typeof priceRaw === 'string' && priceRaw.trim() === '') ||
-    !Number.isFinite(priceNum) ||
-    priceNum < 0
-  ) {
-    errors.price = req.__('admin.products.errors.priceInvalid') || 'El precio debe ser un número válido mayor o igual a 0.';
+  // 4. Precio (SSR): Validar primero la cadena recibida para formularios HTML
+  const raw = body.price;
+  const trimmedPrice = typeof raw === 'string' ? raw.trim() : '';
+  const validPrice =
+    typeof raw === 'string' &&
+    /^\d+(\.\d{1,2})?$/.test(trimmedPrice) &&
+    Number.isFinite(Number(trimmedPrice)) &&
+    Number(trimmedPrice) <= MAX_PRICE;
+
+  if (!validPrice) {
+    errors.price = req.__('admin.products.errors.priceInvalid');
   }
 
   // 5. Categoría: Si se envía, debe ser un número entero válido
@@ -97,7 +99,11 @@ async function createProduct(req, res, next) {
       });
     }
 
-    await productService.create(req.body);
+    await productService.create({
+      ...req.body,
+      price: Number(req.body.price.trim()),
+      active: req.body.active === 'on'
+    });
     res.redirect(`/admin/products?success=created${getLangQuery(req)}`);
   } catch (err) {
     next(err);
@@ -140,16 +146,28 @@ async function updateProduct(req, res, next) {
 
     // Validación de RBAC en servidor: Cambiar el estado activo requiere permiso 'delete'
     const targetActive = req.body.active === 'on' || req.body.active === true || req.body.active === 'true';
-    if (targetActive !== product.active) {
-      const userRoleId = req.currentUser ? (req.currentUser.role_id || req.currentUser.roleId) : null;
-      const permCheck = checkPermission({ roleId: userRoleId, resource: 'products', action: 'delete' });
+    const isStatusChangeAttempt = targetActive !== Boolean(product.active);
+    let forbiddenStatusChange = false;
+
+    if (isStatusChangeAttempt) {
+      const userRoleId = req.user ? req.user.role_id : null;
+      const permCheck = checkPermission({
+        roleId: userRoleId,
+        resource: 'products',
+        action: 'delete',
+        possession: 'any'
+      });
       if (!permCheck.granted) {
-        errors.active = req.__('admin.products.errors.forbiddenStatusChange') || 'No tienes permiso para cambiar el estado de activación del producto.';
+        forbiddenStatusChange = true;
+        errors.active =
+          req.__('admin.products.errors.forbiddenStatusChange') ||
+          'No tienes permiso para cambiar el estado de activación del producto.';
       }
     }
 
     if (Object.keys(errors).length > 0) {
-      return res.status(400).render('admin/products/form', {
+      const statusCode = forbiddenStatusChange ? 403 : 400;
+      return res.status(statusCode).render('admin/products/form', {
         title: `${req.__('admin.products.editTitle') || 'Editar producto'} #${product.id}`,
         metaDescription: `${req.__('admin.products.editTitle') || 'Editar producto'} ${product.name}`,
         product: { ...req.body, id: product.id },
@@ -158,7 +176,11 @@ async function updateProduct(req, res, next) {
       });
     }
 
-    await productService.update(req.params.id, req.body);
+    await productService.update(req.params.id, {
+      ...req.body,
+      price: Number(req.body.price.trim()),
+      active: targetActive
+    });
     res.redirect(`/admin/products?success=updated${getLangQuery(req)}`);
   } catch (err) {
     next(err);

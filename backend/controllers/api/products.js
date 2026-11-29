@@ -1,9 +1,20 @@
 const productService = require('../../services/product.service');
 
+const MAX_PRICE = 99999999.99;
+
+function isValidPrice(price) {
+  return (
+    typeof price === 'number' &&
+    Number.isFinite(price) &&
+    price >= 0 &&
+    price <= MAX_PRICE
+  );
+}
+
 async function list(req, res, next) {
   try {
     const products = await productService.findAll({ includeVariants: true });
-    const msg = req.__('products.listSuccess');
+    const msg = req.__('products.list');
     res.json({ message: msg, data: products });
   } catch (err) {
     next(err);
@@ -17,7 +28,7 @@ async function find(req, res, next) {
       const msg = req.__('products.notFound');
       return res.status(404).json({ message: msg });
     }
-    const msg = req.__('products.detailSuccess');
+    const msg = req.__('products.found', { id: req.params.id });
     res.json({ message: msg, data: product });
   } catch (err) {
     next(err);
@@ -36,11 +47,22 @@ async function create(req, res, next) {
       });
     }
 
-    // 2. Validación de precio numérico no negativo
-    const priceNum = Number(price);
-    if (price === undefined || price === null || price === '' || !Number.isFinite(priceNum) || priceNum < 0) {
+    // 2. Validación estricta de precio numérico dentro del rango DECIMAL(10,2)
+    if (
+      typeof price !== 'number' ||
+      !Number.isFinite(price) ||
+      price < 0 ||
+      price > MAX_PRICE
+    ) {
       return res.status(400).json({
-        message: req.__('products.errors.priceInvalid')
+        message: req.__('products.priceRequired')
+      });
+    }
+
+    // 3. Validación opcional de active
+    if (active !== undefined && typeof active !== 'boolean') {
+      return res.status(400).json({
+        message: req.__('products.errors.activeInvalid')
       });
     }
 
@@ -48,12 +70,12 @@ async function create(req, res, next) {
       name: nameStr,
       brand,
       category_id,
-      price: priceNum,
+      price,
       description,
-      active
+      active: active === undefined ? true : active
     });
 
-    const msg = req.__('products.createSuccess');
+    const msg = req.__('products.created');
     res.status(201).json({ message: msg, data: newProduct });
   } catch (err) {
     next(err);
@@ -92,13 +114,12 @@ async function update(req, res, next) {
     }
 
     if (price !== undefined) {
-      const priceNum = Number(price);
-      if (price === null || price === '' || !Number.isFinite(priceNum) || priceNum < 0) {
+      if (!isValidPrice(price)) {
         return res.status(400).json({
-          message: req.__('products.errors.priceInvalid')
+          message: req.__('products.priceInvalid')
         });
       }
-      updateData.price = priceNum;
+      updateData.price = price;
     }
 
     if (description !== undefined) {
@@ -110,19 +131,27 @@ async function update(req, res, next) {
       updateData.description = description;
     }
 
-    if (category_id !== undefined) updateData.category_id = category_id;
-    if (active !== undefined) updateData.active = active;
-
-    if (typeof existing.update === 'function') {
-      await existing.update(updateData);
-    } else {
-      await productService.update(req.params.id, updateData);
+    if (category_id !== undefined) {
+      updateData.category_id = category_id;
     }
 
-    const updatedProduct = await productService.findById(req.params.id, { includeVariants: true });
+    if (active !== undefined) {
+      if (typeof active !== 'boolean') {
+        return res.status(400).json({
+          message: req.__('products.errors.activeInvalid')
+        });
+      }
+      updateData.active = active;
+    }
+
+    const updatedProduct = await productService.update(
+      req.params.id,
+      updateData,
+      { includeVariants: true }
+    );
     const finalData = updatedProduct || existing;
 
-    const msg = req.__('products.updateSuccess');
+    const msg = req.__('products.updated', { id: req.params.id });
     res.json({ message: msg, data: finalData });
   } catch (err) {
     next(err);
@@ -137,17 +166,10 @@ async function destroy(req, res, next) {
       return res.status(404).json({ message: msg });
     }
 
-    if (typeof existing.destroy === 'function') {
-      await existing.destroy();
-    } else {
-      await productService.toggleActive(req.params.id);
-    }
+    await productService.destroy(req.params.id);
 
-    const updatedProduct = await productService.findById(req.params.id, { includeVariants: true });
-    const finalData = updatedProduct || existing;
-
-    const msg = req.__('products.deleteSuccess');
-    res.json({ message: msg, data: finalData });
+    const msg = req.__('products.deleted', { id: req.params.id });
+    res.json({ message: msg, data: existing });
   } catch (err) {
     next(err);
   }
