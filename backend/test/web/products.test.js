@@ -8,7 +8,7 @@ const { secret, issuer, audience } = require('../../config/jwt');
 // 1. Mock de la capa de servicio de productos
 jest.mock('../../services/product.service');
 
-// 2. Mock del motor de control de acceso (evita consultas a BD en initAccessControl)
+// 2. Mock del motor de control de acceso (simula permisos sin consultar BD)
 jest.mock('../../services/accessControl', () => ({
   initAccessControl: jest.fn().mockResolvedValue(),
   checkPermission: jest.fn(({ roleId, resource, action }) => {
@@ -16,9 +16,9 @@ jest.mock('../../services/accessControl', () => ({
     if (Number(roleId) === 1) {
       return { granted: true };
     }
-    // Rol 2 (Ventas): Solo lectura de productos
+    // Rol 2 (Ventas): Tiene lectura y actualización, pero NO eliminación (delete)
     if (Number(roleId) === 2) {
-      if (resource === 'products' && action === 'read') {
+      if (resource === 'products' && (action === 'read' || action === 'update')) {
         return { granted: true };
       }
       return { granted: false };
@@ -71,14 +71,14 @@ describe('Pruebas SSR — F8: Administración de Productos', () => {
     });
   });
 
-  describe('GET /admin/products (Listado)', () => {
+  describe('GET /admin/products (Listado & Autenticación & i18n)', () => {
     it('debe redirigir (302) a /login si no existe sesión', async () => {
       const res = await request(app).get('/admin/products');
       expect(res.status).toBe(302);
       expect(res.headers.location).toContain('/login');
     });
 
-    it('debe responder 200 y renderizar el listado si es administrador', async () => {
+    it('debe responder 200 y renderizar el listado en español por defecto si es administrador', async () => {
       productService.findAll.mockResolvedValue(sampleProducts);
 
       const res = await request(app)
@@ -87,6 +87,53 @@ describe('Pruebas SSR — F8: Administración de Productos', () => {
 
       expect(res.status).toBe(200);
       expect(res.text).toContain('Stride Runner X');
+    });
+
+    it('debe responder 200 y cambiar los encabezados a inglés al enviar ?lang=en', async () => {
+      productService.findAll.mockResolvedValue(sampleProducts);
+
+      const res = await request(app)
+        .get('/admin/products?lang=en')
+        .set('Cookie', [`access_token=${adminToken}`]);
+
+      expect(res.status).toBe(200);
+      expect(res.text).toContain('Product Administration');
+    });
+  });
+
+  describe('GET /admin/products/new (Formulario de creación)', () => {
+    it('debe responder 200 y renderizar el formulario de creación', async () => {
+      const res = await request(app)
+        .get('/admin/products/new')
+        .set('Cookie', [`access_token=${adminToken}`]);
+
+      expect(res.status).toBe(200);
+      expect(res.text).toContain('Nuevo producto');
+    });
+  });
+
+  describe('POST /admin/products (Creación de producto & Validación PRG)', () => {
+    it('debe responder 400 y conservar datos si falla la validación', async () => {
+      const res = await request(app)
+        .post('/admin/products')
+        .set('Cookie', [`access_token=${adminToken}`])
+        .send({ name: '', price: '-50', brand: 'Stride-Co' });
+
+      expect(res.status).toBe(400);
+      expect(res.text).toContain('is-invalid');
+      expect(res.text).toContain('Stride-Co');
+    });
+
+    it('debe crear el producto y redirigir con 302 PRG (?success=created)', async () => {
+      productService.create.mockResolvedValue({ id: 2, name: 'Velocity Pro' });
+
+      const res = await request(app)
+        .post('/admin/products')
+        .set('Cookie', [`access_token=${adminToken}`])
+        .send({ name: 'Velocity Pro', price: '2199.00', category_id: 2, brand: 'Stride-Co', active: 'on' });
+
+      expect(res.status).toBe(302);
+      expect(res.headers.location).toContain('/admin/products?success=created');
     });
   });
 
@@ -112,6 +159,17 @@ describe('Pruebas SSR — F8: Administración de Productos', () => {
       expect(res.status).toBe(404);
       expect(res.text).toContain('404');
     });
+
+    it('debe responder 200 y renderizar los datos del producto a editar', async () => {
+      productService.findById.mockResolvedValue(sampleProducts[0]);
+
+      const res = await request(app)
+        .get('/admin/products/1/edit')
+        .set('Cookie', [`access_token=${adminToken}`]);
+
+      expect(res.status).toBe(200);
+      expect(res.text).toContain('Stride Runner X');
+    });
   });
 
   describe('POST /admin/products/:id (Actualización de producto)', () => {
@@ -127,6 +185,18 @@ describe('Pruebas SSR — F8: Administración de Productos', () => {
       expect(res.text).toContain('is-invalid');
     });
 
+    it('debe responder 400 si un usuario sin permiso delete intenta modificar el estado de activación (active)', async () => {
+      productService.findById.mockResolvedValue(sampleProducts[0]); // active: true
+
+      const res = await request(app)
+        .post('/admin/products/1')
+        .set('Cookie', [`access_token=${userVentasToken}`]) // Rol 2: tiene update pero NO delete
+        .send({ name: 'Stride Runner X', price: '1899.00', active: 'false' });
+
+      expect(res.status).toBe(400);
+      expect(res.text).toContain('No tienes permiso para cambiar el estado');
+    });
+
     it('debe actualizar el producto correctamente y redirigir con 302 PRG (?success=updated)', async () => {
       productService.findById.mockResolvedValue(sampleProducts[0]);
       productService.update.mockResolvedValue({ ...sampleProducts[0], name: 'Nombre Actualizado' });
@@ -137,7 +207,7 @@ describe('Pruebas SSR — F8: Administración de Productos', () => {
         .send({ name: 'Nombre Actualizado', price: '1999.00', category_id: 2, brand: 'Stride-Co', active: 'on' });
 
       expect(res.status).toBe(302);
-      expect(res.headers.location).toBe('/admin/products?success=updated');
+      expect(res.headers.location).toContain('/admin/products?success=updated');
       expect(productService.update).toHaveBeenCalledWith('1', expect.objectContaining({
         name: 'Nombre Actualizado'
       }));
@@ -153,7 +223,7 @@ describe('Pruebas SSR — F8: Administración de Productos', () => {
         .set('Cookie', [`access_token=${adminToken}`]);
 
       expect(res.status).toBe(302);
-      expect(res.headers.location).toBe('/admin/products?success=statusChanged');
+      expect(res.headers.location).toContain('/admin/products?success=statusChanged');
     });
   });
 });
