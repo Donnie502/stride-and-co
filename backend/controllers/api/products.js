@@ -3,7 +3,7 @@ const productService = require('../../services/product.service');
 async function list(req, res, next) {
   try {
     const products = await productService.findAll({ includeVariants: true });
-    const msg = req.__('products.listSuccess') || 'Products list';
+    const msg = req.__('products.listSuccess');
     res.json({ message: msg, data: products });
   } catch (err) {
     next(err);
@@ -14,10 +14,10 @@ async function find(req, res, next) {
   try {
     const product = await productService.findById(req.params.id, { includeVariants: true });
     if (!product) {
-      const msg = req.__('products.notFound') || 'Product not found';
+      const msg = req.__('products.notFound');
       return res.status(404).json({ message: msg });
     }
-    const msg = req.__('products.detailSuccess') || 'Product detail';
+    const msg = req.__('products.detailSuccess');
     res.json({ message: msg, data: product });
   } catch (err) {
     next(err);
@@ -32,7 +32,7 @@ async function create(req, res, next) {
     const nameStr = typeof name === 'string' ? name.trim() : '';
     if (!nameStr) {
       return res.status(400).json({
-        message: req.__('products.errors.nameRequired') || 'Name is required and must be a non-empty string'
+        message: req.__('products.errors.nameRequired')
       });
     }
 
@@ -40,7 +40,7 @@ async function create(req, res, next) {
     const priceNum = Number(price);
     if (price === undefined || price === null || price === '' || !Number.isFinite(priceNum) || priceNum < 0) {
       return res.status(400).json({
-        message: req.__('products.errors.priceInvalid') || 'Price must be a non-negative number'
+        message: req.__('products.errors.priceInvalid')
       });
     }
 
@@ -53,7 +53,7 @@ async function create(req, res, next) {
       active
     });
 
-    const msg = req.__('products.createSuccess') || 'Product created';
+    const msg = req.__('products.createSuccess');
     res.status(201).json({ message: msg, data: newProduct });
   } catch (err) {
     next(err);
@@ -62,9 +62,9 @@ async function create(req, res, next) {
 
 async function update(req, res, next) {
   try {
-    const existing = await productService.findById(req.params.id);
+    const existing = await productService.findById(req.params.id, { includeVariants: true });
     if (!existing) {
-      const msg = req.__('products.notFound') || 'Product not found';
+      const msg = req.__('products.notFound');
       return res.status(404).json({ message: msg });
     }
 
@@ -76,7 +76,7 @@ async function update(req, res, next) {
       const nameStr = typeof name === 'string' ? name.trim() : '';
       if (!nameStr) {
         return res.status(400).json({
-          message: req.__('products.errors.nameRequired') || 'Name must be a non-empty string'
+          message: req.__('products.errors.nameRequired')
         });
       }
       updateData.name = nameStr;
@@ -85,7 +85,7 @@ async function update(req, res, next) {
     if (brand !== undefined) {
       if (typeof brand !== 'string') {
         return res.status(400).json({
-          message: req.__('products.errors.brandInvalid') || 'Brand must be a string'
+          message: req.__('products.errors.brandInvalid')
         });
       }
       updateData.brand = brand;
@@ -95,7 +95,7 @@ async function update(req, res, next) {
       const priceNum = Number(price);
       if (price === null || price === '' || !Number.isFinite(priceNum) || priceNum < 0) {
         return res.status(400).json({
-          message: req.__('products.errors.priceInvalid') || 'Price must be a non-negative number'
+          message: req.__('products.errors.priceInvalid')
         });
       }
       updateData.price = priceNum;
@@ -104,7 +104,7 @@ async function update(req, res, next) {
     if (description !== undefined) {
       if (typeof description !== 'string') {
         return res.status(400).json({
-          message: req.__('products.errors.descriptionInvalid') || 'Description must be a string'
+          message: req.__('products.errors.descriptionInvalid')
         });
       }
       updateData.description = description;
@@ -113,12 +113,17 @@ async function update(req, res, next) {
     if (category_id !== undefined) updateData.category_id = category_id;
     if (active !== undefined) updateData.active = active;
 
-    await productService.update(req.params.id, updateData);
-    const updatedProduct = await productService.findById(req.params.id, { includeVariants: true });
+    if (typeof existing.update === 'function') {
+      await existing.update(updateData);
+    } else {
+      await productService.update(req.params.id, updateData);
+    }
 
-    const idParam = req.params.id;
-    const msg = req.__('products.updateSuccess') || `Product updated ${idParam}`;
-    res.json({ message: msg, data: updatedProduct });
+    const updatedProduct = await productService.findById(req.params.id, { includeVariants: true });
+    const finalData = updatedProduct || existing;
+
+    const msg = req.__('products.updateSuccess');
+    res.json({ message: msg, data: finalData });
   } catch (err) {
     next(err);
   }
@@ -128,16 +133,21 @@ async function destroy(req, res, next) {
   try {
     const existing = await productService.findById(req.params.id, { includeVariants: true });
     if (!existing) {
-      const msg = req.__('products.notFound') || 'Product not found';
+      const msg = req.__('products.notFound');
       return res.status(404).json({ message: msg });
     }
 
-    await productService.toggleActive(req.params.id);
-    const updatedProduct = await productService.findById(req.params.id, { includeVariants: true });
+    if (typeof existing.destroy === 'function') {
+      await existing.destroy();
+    } else {
+      await productService.toggleActive(req.params.id);
+    }
 
-    const idParam = req.params.id;
-    const msg = req.__('products.deleteSuccess') || `Product deleted ${idParam}`;
-    res.json({ message: msg, data: updatedProduct });
+    const updatedProduct = await productService.findById(req.params.id, { includeVariants: true });
+    const finalData = updatedProduct || existing;
+
+    const msg = req.__('products.deleteSuccess');
+    res.json({ message: msg, data: finalData });
   } catch (err) {
     next(err);
   }
