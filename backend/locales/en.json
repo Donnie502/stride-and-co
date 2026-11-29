@@ -87,6 +87,11 @@
   },
   "products": {
     "list": "Product list",
+    "listSuccess": "Product list",
+    "detailSuccess": "Product detail",
+    "createSuccess": "Product created",
+    "updateSuccess": "Product updated",
+    "deleteSuccess": "Product deleted",
     "notFound": "Product not found",
     "found": "Product found {{{id}}}",
     "nameRequired": "Product name is required and must be text",
@@ -96,7 +101,13 @@
     "priceInvalid": "Price is invalid",
     "updated": "Product updated {{{id}}}",
     "deleted": "Product deleted {{{id}}}",
-    "name": "Name"
+    "name": "Name",
+    "errors": {
+      "nameRequired": "Name is required and must be a non-empty string",
+      "priceInvalid": "Price must be a non-negative number",
+      "brandInvalid": "Brand must be a string",
+      "descriptionInvalid": "Description must be a string"
+    }
   },
   "variants": {
     "productIdRequired": "Product ID is required and must be a number",
