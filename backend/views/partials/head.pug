@@ -1,0 +1,14 @@
+//- Contenido común del <head>. Se incluye desde layouts/store.pug y layouts/admin.pug.
+//- Cada controller envía `title` y, si aplica, `metaDescription` (SEO dinámico).
+- var pageTitle = title ? title + ' | Stride-Co' : 'Stride-Co'
+- var pageDescription = metaDescription || __('layout.meta.default_description')
+meta(charset='utf-8')
+meta(name='viewport', content='width=device-width, initial-scale=1')
+title= pageTitle
+meta(name='description', content=pageDescription)
+meta(property='og:type', content='website')
+meta(property='og:title', content=pageTitle)
+meta(property='og:description', content=pageDescription)
+link(href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css', rel='stylesheet')
+link(href='https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css', rel='stylesheet')
+link(href='/css/stride.css', rel='stylesheet')

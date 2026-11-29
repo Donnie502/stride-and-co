@@ -57,21 +57,21 @@ function errorHandler(err, req, res, next) {
 
   if (status === 403) {
     return res.status(403).render('errors/403', {
-      title: `403 - ${t(req, 'auth.forbidden')}`,
+      title: t(req, 'auth.forbidden') || 'Acceso Denegado',
       message
     });
   }
 
   if (status === 404) {
     return res.status(404).render('errors/404', {
-      title: `404 - ${t(req, 'common.notFound')}`,
+      title: t(req, 'common.notFound') || 'Página no encontrada',
       message
     });
   }
 
   if (status >= 400 && status < 500) {
     return res.status(status).render('errors/400', {
-      title: `${status} - ${message}`,
+      title: t(req, key) || 'Solicitud incorrecta',
       message
     });
   }
@@ -79,7 +79,7 @@ function errorHandler(err, req, res, next) {
   const isDev = req.app.get('env') === 'development' || process.env.NODE_ENV !== 'production';
 
   return res.status(status).render('errors/500', {
-    title: `${status} - ${t(req, 'common.internal')}`,
+    title: t(req, 'common.internal') || 'Error interno del servidor',
     message,
     error: isDev ? err : {}
   });
