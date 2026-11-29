@@ -6,6 +6,8 @@ meta(charset='utf-8')
 meta(name='viewport', content='width=device-width, initial-scale=1')
 title= pageTitle
 meta(name='description', content=pageDescription)
+if typeof currentPath === 'string' && /^\/(admin|login|my|cart|checkout|dev)(\/|$)/i.test(currentPath)
+  meta(name='robots', content='noindex, follow')
 meta(property='og:type', content='website')
 meta(property='og:title', content=pageTitle)
 meta(property='og:description', content=pageDescription)

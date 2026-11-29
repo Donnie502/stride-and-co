@@ -22,7 +22,8 @@
     "logout": "Cerrar sesión",
     "unauthorized": "No autorizado",
     "forbidden": "Acceso denegado",
-    "passwordToggle": "Mostrar u ocultar contraseña"
+    "passwordToggle": "Mostrar u ocultar contraseña",
+    "loginMetaDescription": "Inicia sesión en Stride-Co para acceder a tu cuenta y gestionar tus pedidos."
   },
   "customers": {
     "list": "Lista de clientes",

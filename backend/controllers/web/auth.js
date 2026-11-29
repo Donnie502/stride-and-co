@@ -29,6 +29,7 @@ function showLoginForm(req, res) {
 
   res.render('auth/login', {
     title: req.__('auth.loginTitle'),
+    metaDescription: req.__('auth.loginMetaDescription'),
     email: 'admin@demo.stride.example',
     redirectTo,
     error: null
@@ -63,6 +64,7 @@ async function login(req, res, next) {
 
       return res.status(400).render('auth/login', {
         title: req.__('auth.loginTitle'),
+        metaDescription: req.__('auth.loginMetaDescription'),
         email: email || '',
         redirectTo,
         error: errorMsg

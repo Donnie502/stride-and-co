@@ -158,3 +158,145 @@ describe('Navegacion sin JavaScript', () => {
     }
   );
 });
+
+describe('Metadatos SEO', () => {
+  function translations(lang) {
+    return lang === 'es'
+      ? require('../../locales/es.json')
+      : require('../../locales/en.json');
+  }
+
+  function checkMetadata(html, title, description) {
+    expect(html).toContain(
+      `<title>${title} | Stride-Co</title>`
+    );
+
+    expect(html).toContain(
+      `<meta name="description" content="${description}">`
+    );
+
+    expect(html).toContain(
+      `<meta property="og:title" content="${title} | Stride-Co">`
+    );
+
+    expect(html).toContain(
+      `<meta property="og:description" content="${description}">`
+    );
+
+    expect(
+      html.match(/<title>/g)
+    ).toHaveLength(1);
+
+    expect(
+      html.match(/<meta name="description"/g)
+    ).toHaveLength(1);
+  }
+
+  test.each(['es', 'en'])(
+    'inicio tiene metadatos propios: %s',
+    async (lang) => {
+      jest.spyOn(productService, 'listFeatured')
+        .mockResolvedValue([]);
+
+      const res = await request(app).get(`/?lang=${lang}`);
+      const messages = translations(lang);
+
+      expect(res.status).toBe(200);
+
+      checkMetadata(
+        res.text,
+        messages.store.home.title,
+        messages.store.home.metaDescription
+      );
+
+      expect(res.text).not.toContain('noindex');
+    }
+  );
+
+  test.each(['es', 'en'])(
+    'catalogo tiene metadatos propios: %s',
+    async (lang) => {
+      jest.spyOn(productService, 'listActive')
+        .mockResolvedValue({
+          products: [],
+          pagination: {
+            page: 1,
+            pageSize: 12,
+            total: 0,
+            totalPages: 0
+          }
+        });
+
+      jest.spyOn(productService, 'listCategories')
+        .mockResolvedValue([]);
+
+      const res = await request(app)
+        .get(`/products?lang=${lang}`);
+
+      const messages = translations(lang);
+
+      expect(res.status).toBe(200);
+
+      checkMetadata(
+        res.text,
+        messages.store.catalog.title,
+        messages.store.catalog.metaDescription
+      );
+
+      expect(res.text).not.toContain('noindex');
+    }
+  );
+
+  test.each(['es', 'en'])(
+    'login tiene metadatos traducidos y noindex: %s',
+    async (lang) => {
+      const res = await request(app)
+        .get(`/login?lang=${lang}`);
+
+      const messages = translations(lang);
+
+      expect(res.status).toBe(200);
+
+      checkMetadata(
+        res.text,
+        messages.auth.loginTitle,
+        messages.auth.loginMetaDescription
+      );
+
+      expect(res.text).toContain(
+        '<meta name="robots" content="noindex, follow">'
+      );
+    }
+  );
+
+  test.each(['es', 'en'])(
+    'login invalido conserva sus metadatos: %s',
+    async (lang) => {
+      const error = new Error('invalidCredentials');
+      error.status = 401;
+
+      jest.spyOn(authService, 'authenticateCredentials')
+        .mockRejectedValue(error);
+
+      const res = await request(app)
+        .post(`/login?lang=${lang}`)
+        .type('form')
+        .send({
+          email: 'test@example.com',
+          password: 'invalid-test-password'
+        });
+
+      const messages = translations(lang);
+
+      expect(res.status).toBe(400);
+
+      checkMetadata(
+        res.text,
+        messages.auth.loginTitle,
+        messages.auth.loginMetaDescription
+      );
+
+      expect(res.text).not.toContain('invalid-test-password');
+    }
+  );
+});
