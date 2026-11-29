@@ -56,7 +56,7 @@ describe('Inventory Controller - Unit Tests (Mocks)', () => {
 
     expect(res.status).toHaveBeenCalledWith(200);
     expect(res.json).toHaveBeenCalledWith({
-      message: 'Inventory by id',
+      message: 'Inventory by ID',
       data: mockInventory
     });
   });
