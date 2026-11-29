@@ -132,8 +132,14 @@
     "nav": {
       "dashboard": "Dashboard",
       "products": "Products",
+      "variants": "Variants",
+      "inventory": "Inventory",
       "orders": "Orders",
-      "backToStore": "Back to store"
+      "customers": "Customers",
+      "users": "Users",
+      "roles": "Roles & Permissions",
+      "backToStore": "Back to store",
+      "sidebarTag": "ADMIN PANEL"
     },
     "products": {
       "title": "Product Administration",
@@ -156,6 +162,7 @@
         "inactive": "Inactive"
       },
       "categories": {
+        "none": "Uncategorized",
         "1": "Running",
         "2": "Urban",
         "3": "Training",
@@ -172,7 +179,10 @@
       "errors": {
         "nameRequired": "Product name is required.",
         "brandInvalid": "Brand must be a valid text.",
-        "priceInvalid": "Price must be a number greater than or equal to 0."
+        "priceInvalid": "Price must be a valid number greater than or equal to 0.",
+        "descriptionInvalid": "Description must be a valid text.",
+        "categoryInvalid": "Selected category is invalid.",
+        "forbiddenStatusChange": "You do not have permission to change the product active status."
       },
       "flash": {
         "created": "Product created successfully.",

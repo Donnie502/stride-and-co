@@ -7,7 +7,7 @@ block content
       .card-header.bg-dark.text-white.py-3
         h5.card-title.mb-0.fw-bold= title
       .card-body.p-4
-        form(method='POST', action=isNew ? '/admin/products' : `/admin/products/${product.id}`)
+        form(method='POST', action=isNew ? (withLang ? withLang('/admin/products') : '/admin/products') : (withLang ? withLang(`/admin/products/${product.id}`) : `/admin/products/${product.id}`))
           +formField({
             name: 'name',
             label: __('admin.products.fields.name') || 'Nombre del producto',
@@ -29,8 +29,9 @@ block content
                 name: 'category_id',
                 label: __('admin.products.fields.category') || 'Categoría',
                 type: 'select',
-                value: product.category_id || 1,
+                value: (product.category_id !== null && product.category_id !== undefined) ? product.category_id : '',
                 options: [
+                  { value: '', label: __('admin.products.categories.none') || 'Sin categoría' },
                   { value: 1, label: __('admin.products.categories.1') || 'Running' },
                   { value: 2, label: __('admin.products.categories.2') || 'Urbanos' },
                   { value: 3, label: __('admin.products.categories.3') || 'Training' }
@@ -42,7 +43,7 @@ block content
                 name: 'price',
                 label: __('admin.products.fields.price') || 'Precio (MXN)',
                 type: 'number',
-                value: product.price || '',
+                value: (product.price !== undefined && product.price !== null) ? product.price : '',
                 placeholder: '1899.00',
                 errors: errors
               })
@@ -64,9 +65,11 @@ block content
             )
             label.form-check-label.fw-semibold(for='active')
               = __('admin.products.fields.active') || 'Producto activo en catálogo'
+            if errors && errors.active
+              .text-danger.small.mt-1= errors.active
 
           .d-flex.justify-content-between.align-items-center.pt-2
-            a.btn.btn-outline-secondary(href='/admin/products')
+            a.btn.btn-outline-secondary(href=withLang ? withLang('/admin/products') : '/admin/products')
               i.bi.bi-arrow-left.me-1
               = __('common.cancel') || 'Cancelar'
             button.btn.btn-dark.px-4(type='submit')

@@ -48,7 +48,7 @@ block content
                     strong= p.name
                     if p.brand
                       .tiny.text-secondary= p.brand
-                  td= __('admin.products.categories.' + (p.category_id || (p.category ? p.category.toLowerCase() : '1'))) || p.category || 'General'
+                  td= p.category_id ? (__('admin.products.categories.' + p.category_id) || p.category) : __('admin.products.categories.none')
                   td= new Intl.NumberFormat(locale === 'en' ? 'en-US' : 'es-MX', { style: 'currency', currency: 'MXN' }).format(p.price)
                   td= p.active ? (__('admin.products.status.active') || 'Activo') : (__('admin.products.status.inactive') || 'Inactivo')
                   td

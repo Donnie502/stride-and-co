@@ -132,8 +132,14 @@
     "nav": {
       "dashboard": "Dashboard",
       "products": "Productos",
+      "variants": "Variantes",
+      "inventory": "Inventario",
       "orders": "Pedidos",
-      "backToStore": "Ver tienda"
+      "customers": "Clientes",
+      "users": "Usuarios",
+      "roles": "Roles y permisos",
+      "backToStore": "Ver tienda",
+      "sidebarTag": "PANEL ADMINISTRATIVO"
     },
     "products": {
       "title": "Administración de productos",
@@ -156,6 +162,7 @@
         "inactive": "Inactivo"
       },
       "categories": {
+        "none": "Sin categoría",
         "1": "Running",
         "2": "Urbanos",
         "3": "Training",
@@ -172,7 +179,10 @@
       "errors": {
         "nameRequired": "El nombre del producto es obligatorio.",
         "brandInvalid": "La marca debe ser un texto válido.",
-        "priceInvalid": "El precio debe ser un número mayor o igual a 0."
+        "priceInvalid": "El precio debe ser un número válido mayor o igual a 0.",
+        "descriptionInvalid": "La descripción debe ser un texto válido.",
+        "categoryInvalid": "La categoría seleccionada no es válida.",
+        "forbiddenStatusChange": "No tienes permiso para cambiar el estado de activación del producto."
       },
       "flash": {
         "created": "Producto registrado correctamente.",
