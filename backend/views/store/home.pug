@@ -28,7 +28,7 @@ block content
 
     .row.g-4
       each product in products
-        +productCard(product)
+        +productCard(product, null, true)
       else
         .col-12
           .store-panel.text-center.py-5
