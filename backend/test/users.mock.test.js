@@ -39,7 +39,7 @@ describe('Users Controller - Unit Tests (Mocks)', () => {
 
     expect(User.findAll).toHaveBeenCalledTimes(1);
     expect(res.json).toHaveBeenCalledWith({
-      message: 'Users list',
+      message: 'User list',
       data: mockUsers
     });
   });
@@ -62,7 +62,7 @@ describe('Users Controller - Unit Tests (Mocks)', () => {
     await find(req, res, next);
 
     expect(res.json).toHaveBeenCalledWith({
-      message: 'User by id',
+      message: 'User by ID',
       data: mockUser
     });
   });
@@ -75,7 +75,7 @@ describe('Users Controller - Unit Tests (Mocks)', () => {
 
     expect(User.create).not.toHaveBeenCalled();
     expect(res.status).toHaveBeenCalledWith(400);
-    expect(res.json).toHaveBeenCalledWith({ message: 'Required fields are missing' });
+    expect(res.json).toHaveBeenCalledWith({ message: 'Required fields missing' });
   });
 
   test('create() - responde 201 y crea el registro si los datos son correctos', async () => {

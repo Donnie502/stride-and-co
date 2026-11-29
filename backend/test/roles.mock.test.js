@@ -32,7 +32,7 @@ describe('Roles Controller - Unit Tests (Mocks)', () => {
 
     expect(Role.findAll).toHaveBeenCalledTimes(1);
     expect(res.json).toHaveBeenCalledWith({
-      message: 'Roles list',
+      message: 'Role list',
       data: mockRoles
     });
   });
@@ -55,7 +55,7 @@ describe('Roles Controller - Unit Tests (Mocks)', () => {
     await find(req, res, next);
 
     expect(res.json).toHaveBeenCalledWith({
-      message: 'Role by id',
+      message: 'Role by ID',
       data: mockRole
     });
   });
@@ -67,7 +67,7 @@ describe('Roles Controller - Unit Tests (Mocks)', () => {
 
     expect(Role.create).not.toHaveBeenCalled();
     expect(res.status).toHaveBeenCalledWith(400);
-    expect(res.json).toHaveBeenCalledWith({ message: 'Required fields are missing' });
+    expect(res.json).toHaveBeenCalledWith({ message: 'Required fields missing' });
   });
 
   test('create() - responde 400 si name no es un string', async () => {
@@ -77,7 +77,7 @@ describe('Roles Controller - Unit Tests (Mocks)', () => {
 
     expect(Role.create).not.toHaveBeenCalled();
     expect(res.status).toHaveBeenCalledWith(400);
-    expect(res.json).toHaveBeenCalledWith({ message: 'Name must be strings' });
+    expect(res.json).toHaveBeenCalledWith({ message: 'Name must be text' });
   });
 
   test('create() - responde 201, crea el registro y asigna permisos', async () => {
@@ -119,7 +119,7 @@ describe('Roles Controller - Unit Tests (Mocks)', () => {
     await update(req, res, next);
 
     expect(res.status).toHaveBeenCalledWith(400);
-    expect(res.json).toHaveBeenCalledWith({ message: 'Name must be a non-empty string' });
+    expect(res.json).toHaveBeenCalledWith({ message: 'Name must be a non-empty text' });
   });
 
   test('update() - actualiza los datos y permisos, y responde 200', async () => {

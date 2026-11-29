@@ -6,7 +6,13 @@
     "duplicate": "Ya existe un registro con ese valor",
     "notFound": "No encontrado",
     "internal": "Error interno del servidor",
-    "invalidBody": "El cuerpo de la petición debe ser un objeto con datos"
+    "invalidBody": "El cuerpo de la petición debe ser un objeto con datos",
+    "edit": "Editar",
+    "deactivate": "Desactivar",
+    "activate": "Activar",
+    "cancel": "Cancelar",
+    "save": "Guardar producto",
+    "update": "Actualizar producto"
   },
   "auth": {
     "loginTitle": "Iniciar sesión",
@@ -81,6 +87,11 @@
   },
   "products": {
     "list": "Lista de productos",
+    "listSuccess": "Lista de productos",
+    "detailSuccess": "Detalle de producto",
+    "createSuccess": "Producto creado",
+    "updateSuccess": "Producto actualizado",
+    "deleteSuccess": "Producto eliminado",
     "notFound": "Producto no encontrado",
     "found": "Producto encontrado {{{id}}}",
     "nameRequired": "El nombre del producto es obligatorio y debe ser texto",
@@ -90,7 +101,14 @@
     "priceInvalid": "El precio no es válido",
     "updated": "Producto actualizado {{{id}}}",
     "deleted": "Producto eliminado {{{id}}}",
-    "name": "Nombre"
+    "name": "Nombre",
+    "errors": {
+      "nameRequired": "El nombre del producto es obligatorio y debe ser texto",
+      "priceInvalid": "El precio debe ser un número mayor o igual a 0",
+      "brandInvalid": "La marca debe ser un texto válido",
+      "descriptionInvalid": "La descripción debe ser un texto válido",
+      "activeInvalid": "El campo active debe ser un valor booleano"
+    }
   },
   "variants": {
     "productIdRequired": "El ID del producto es obligatorio y debe ser un número",
@@ -120,6 +138,70 @@
     "reservedInvalid": "reserved debe ser un número no negativo",
     "updated": "Inventario actualizado",
     "deleted": "Inventario eliminado"
+  },
+  "admin": {
+    "breadcrumb": "Administración",
+    "nav": {
+      "dashboard": "Dashboard",
+      "products": "Productos",
+      "variants": "Variantes",
+      "inventory": "Inventario",
+      "orders": "Pedidos",
+      "customers": "Clientes",
+      "users": "Usuarios",
+      "roles": "Roles y permisos",
+      "backToStore": "Ver tienda",
+      "sidebarTag": "PANEL ADMINISTRATIVO"
+    },
+    "products": {
+      "title": "Administración de productos",
+      "subtitle": "SQL · Product — nombre, marca, categoría, precio y estado.",
+      "newButton": "+ Nuevo producto",
+      "newTitle": "Nuevo producto",
+      "newMeta": "Crear un nuevo producto",
+      "editTitle": "Editar producto",
+      "notFound": "Producto no encontrado",
+      "empty": "No hay productos registrados.",
+      "table": {
+        "product": "Producto",
+        "category": "Categoría",
+        "price": "Precio",
+        "status": "Estado",
+        "actions": "Acción"
+      },
+      "status": {
+        "active": "Activo",
+        "inactive": "Inactivo"
+      },
+      "categories": {
+        "none": "Sin categoría",
+        "1": "Running",
+        "2": "Urbanos",
+        "3": "Training",
+        "urbanos": "Urbanos"
+      },
+      "fields": {
+        "name": "Nombre del producto",
+        "brand": "Marca",
+        "category": "Categoría",
+        "price": "Precio (MXN)",
+        "description": "Descripción",
+        "active": "Producto activo en catálogo"
+      },
+      "errors": {
+        "nameRequired": "EEl nombre del producto es obligatorio y debe ser texto",
+        "brandInvalid": "La marca debe ser un texto válido.",
+        "priceInvalid": "El precio debe ser un número válido mayor o igual a 0.",
+        "descriptionInvalid": "La descripción debe ser un texto válido.",
+        "categoryInvalid": "La categoría seleccionada no es válida.",
+        "forbiddenStatusChange": "No tienes permiso para cambiar el estado de activación del producto."
+      },
+      "flash": {
+        "created": "Producto registrado correctamente.",
+        "updated": "Producto actualizado correctamente.",
+        "statusChanged": "El estado del producto ha sido cambiado."
+      }
+    }
   },
   "layout": {
     "meta": {
