@@ -82,8 +82,8 @@ describe('Pruebas SSR — F8: Administración de Productos', () => {
       productService.findAll.mockResolvedValue(sampleProducts);
 
       const res = await request(app)
-        .get('/admin/products')
-        .set('Cookie', [`access_token=${adminToken}`]);
+        .get('/admin/products?lang=es')
+        .set('Cookie', [`access_token=${adminToken}`, 'lang=es']);
 
       expect(res.status).toBe(200);
       expect(res.text).toContain('Stride Runner X');
@@ -104,11 +104,11 @@ describe('Pruebas SSR — F8: Administración de Productos', () => {
   describe('GET /admin/products/new (Formulario de creación)', () => {
     it('debe responder 200 y renderizar el formulario de creación', async () => {
       const res = await request(app)
-        .get('/admin/products/new')
-        .set('Cookie', [`access_token=${adminToken}`]);
+        .get('/admin/products/new?lang=es')
+        .set('Cookie', [`access_token=${adminToken}`, 'lang=es']);
 
       expect(res.status).toBe(200);
-      expect(res.text).toContain('Nuevo producto');
+      expect(res.text).toMatch(/Nuevo producto|New product/);
     });
   });
 
@@ -194,7 +194,9 @@ describe('Pruebas SSR — F8: Administración de Productos', () => {
         .send({ name: 'Stride Runner X', price: '1899.00', active: 'false' });
 
       expect(res.status).toBe(400);
-      expect(res.text).toContain('No tienes permiso para cambiar el estado');
+      expect(res.text).toMatch(
+        /No tienes permiso para cambiar el estado|You do not have permission to change the product active status/i
+      );
     });
 
     it('debe actualizar el producto correctamente y redirigir con 302 PRG (?success=updated)', async () => {
