@@ -1,6 +1,6 @@
 // controllers/orders.js
 const createError = require('http-errors');
-const { Order } = require('../../models/mongo');
+const orderService = require('../../services/order.service');
 const { checkObjectId, checkBody, omitFields } = require('../../utils/validation');
 
 // campos que el cliente no puede cambiar con PUT
@@ -12,7 +12,7 @@ const notFound = () => createError(404, { messageKey: 'orders.notFound' });
 // list
 async function list(req, res, next) {
     try {
-        const orders = await Order.find().populate('customerId');
+        const orders = await orderService.listOrders();
         res.json({ message: req.__('orders.list'), data: orders });
     } catch (err) {
         next(err);
@@ -26,7 +26,7 @@ async function find(req, res, next) {
         if (idError) return next(idError);
 
         // traemos tambien los datos del cliente
-        const order = await Order.findById(req.params.id).populate('customerId');
+        const order = await orderService.findOrder(req.params.id);
 
         if (!order) {
             return next(notFound());
@@ -51,7 +51,7 @@ async function create(req, res, next) {
         };
 
         // si faltan campos mongoose lanza ValidationError y el manejador central responde 400
-        const order = await Order.create(data);
+        const order = await orderService.createOrder(data);
         res.status(201).json({ message: req.__('orders.created'), data: order });
     } catch (err) {
         next(err);
@@ -72,14 +72,13 @@ async function update(req, res, next) {
         const changesError = checkBody(changes);
         if (changesError) return next(changesError);
 
-        const order = await Order.findById(req.params.id);
-        
-        if (!order) {
+        // regresa null si la orden no existe
+        const updatedOrder = await orderService.updateOrder(req.params.id, changes);
+
+        if (!updatedOrder) {
             return next(notFound());
         }
 
-        // runValidators para que tambien se validen los datos al actualizar
-        const updatedOrder = await Order.findByIdAndUpdate(req.params.id, changes, { new: true, runValidators: true });
         res.json({ message: req.__('orders.updated'), data: updatedOrder });
     } catch (err) {
         next(err);
@@ -92,13 +91,13 @@ async function destroy(req, res, next) {
         const idError = checkObjectId(req.params.id);
         if (idError) return next(idError);
 
-        const order = await Order.findById(req.params.id);
-        
+        // regresa null si la orden no existe
+        const order = await orderService.deleteOrder(req.params.id);
+
         if (!order) {
             return next(notFound());
         }
 
-        await Order.findByIdAndDelete(req.params.id);
         res.json({ message: req.__('orders.deleted'), data: { id: req.params.id } });
     } catch (err) {
         next(err);
