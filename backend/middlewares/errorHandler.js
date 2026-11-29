@@ -71,6 +71,7 @@ function errorHandler(err, req, res, next) {
 
   if (status >= 400 && status < 500) {
     return res.status(status).render('errors/400', {
+      status,
       title: t(req, key) || 'Solicitud incorrecta',
       message
     });
