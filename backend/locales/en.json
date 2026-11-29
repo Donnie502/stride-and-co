@@ -158,5 +158,35 @@
     "table": {
       "empty": "No records"
     }
+  },
+  "store": {
+    "home": {
+      "title": "Home",
+      "metaDescription": "Discover featured Stride-Co sneakers and find your next pair.",
+      "eyebrow": "New collection",
+      "heading": "Move your way.",
+      "description": "Find the perfect pair for every step.",
+      "explore": "Browse catalog",
+      "featured": "Featured products",
+      "viewAll": "View all"
+    },
+    "catalog": {
+      "title": "Catalog",
+      "metaDescription": "Explore the Stride-Co catalog and search products by name, brand or category.",
+      "description": "Find your next pair of sneakers.",
+      "filters": "Filters",
+      "search": "Search",
+      "searchPlaceholder": "Name or brand...",
+      "category": "Category",
+      "allCategories": "All categories",
+      "apply": "Apply filters",
+      "clear": "Clear filters",
+      "results": "Results",
+      "empty": "No products found",
+      "emptyDescription": "Try changing the filters or searching again.",
+      "viewDetail": "View details",
+      "running": "Running",
+      "urban": "Urban"
+    }
   }
 }

@@ -1,12 +1,14 @@
 const { Product, ProductVariant } = require('../../models/sql');
-
+const productService = require('../../services/product.service');
 // READ
 async function list(req, res, next) {
   try {
-    const products = await Product.findAll({
-      include: { model: ProductVariant, as: 'variants' }
+    const products = await productService.listProducts();
+
+    res.json({
+      message: req.__('products.list'),
+      data: products
     });
-    res.json({ message: req.__('products.list'), data: products });
   } catch (err) {
     next(err);
   }

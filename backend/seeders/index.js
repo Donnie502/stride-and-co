@@ -4,6 +4,7 @@ const { Customer, Order } = require('../models/mongo');
 const connectMongo = require('../config/mongoose');
 const { hashPassword } = require('../utils/password');
 const { seedRbac } = require('./rbac');
+const { seedCatalog } = require('./catalog');
 
 // Contraseñas públicas exclusivas de las cuentas de demostración.
 const demoUsers = [
@@ -121,6 +122,8 @@ async function main() {
         await seedRbac();
         stage = 'datos de demostración';
         await seedDemoData();
+        stage = 'Catálogo de productos';
+        await seedCatalog();
         console.log('Seed completo: roles, permisos y datos de demostración disponibles.');
     } catch (err) {
         const codes = errorCodes(err);
