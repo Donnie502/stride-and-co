@@ -28,6 +28,7 @@ const ordersRouter = require('./routes/api/orders');
 const authRouter = require('./routes/api/auth');
 const indexWebRouter = require('./routes/web/index');
 const authWebRouter = require('./routes/web/auth');
+const adminWebRouter = require('./routes/web/admin'); 
 
 var app = express();
 
@@ -44,6 +45,7 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 app.get('/dev/store', (req, res) => res.render('dev/preview-store', { title: 'Prueba' }));
+
 // Middleware global para detectar la cookie de sesión, inyectar currentUser y helper can() a Pug
 app.use(async (req, res, next) => {
   res.locals.currentUser = null;
@@ -79,7 +81,6 @@ app.use(async (req, res, next) => {
         res.clearCookie('access_token');
       }
     } catch {
-     
       res.clearCookie('access_token');
     }
   }
@@ -88,6 +89,7 @@ app.use(async (req, res, next) => {
 
 app.use('/', indexWebRouter);
 app.use('/', authWebRouter);
+app.use('/', adminWebRouter);
 app.use('/health', indexRouter);
 app.use('/api/auth', authRouter);
 app.use('/api/users', usersRouter);
