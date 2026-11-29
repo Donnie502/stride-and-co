@@ -17,14 +17,27 @@ block content
           })
 
           .row
-            .col-md-6
+            .col-md-4
               +formField({
                 name: 'brand',
                 label: __('admin.products.fields.brand') || 'Marca',
                 value: product.brand || 'Stride-Co',
                 errors: errors
               })
-            .col-md-6
+            .col-md-4
+              +formField({
+                name: 'category_id',
+                label: __('admin.products.fields.category') || 'Categoría',
+                type: 'select',
+                value: product.category_id || 1,
+                options: [
+                  { value: 1, label: __('admin.products.categories.1') || 'Running' },
+                  { value: 2, label: __('admin.products.categories.2') || 'Urbanos' },
+                  { value: 3, label: __('admin.products.categories.3') || 'Training' }
+                ],
+                errors: errors
+              })
+            .col-md-4
               +formField({
                 name: 'price',
                 label: __('admin.products.fields.price') || 'Precio (MXN)',

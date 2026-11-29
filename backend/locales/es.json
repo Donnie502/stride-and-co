@@ -128,16 +128,17 @@
     "deleted": "Inventario eliminado"
   },
   "admin": {
+    "breadcrumb": "Administración",
     "nav": {
-    "dashboard": "Dashboard",
-    "products": "Productos",
-    "orders": "Pedidos",
-    "backToStore": "Ver tienda"
+      "dashboard": "Dashboard",
+      "products": "Productos",
+      "orders": "Pedidos",
+      "backToStore": "Ver tienda"
     },
     "products": {
       "title": "Administración de productos",
-      "meta": "Gestión de catálogo de productos en Stride-Co",
-      "newButton": "Nuevo producto",
+      "subtitle": "SQL · Product — nombre, marca, categoría, precio y estado.",
+      "newButton": "+ Nuevo producto",
       "newTitle": "Nuevo producto",
       "newMeta": "Crear un nuevo producto",
       "editTitle": "Editar producto",
@@ -154,15 +155,23 @@
         "active": "Activo",
         "inactive": "Inactivo"
       },
+      "categories": {
+        "1": "Running",
+        "2": "Urbanos",
+        "3": "Training",
+        "urbanos": "Urbanos"
+      },
       "fields": {
         "name": "Nombre del producto",
         "brand": "Marca",
+        "category": "Categoría",
         "price": "Precio (MXN)",
         "description": "Descripción",
         "active": "Producto activo en catálogo"
       },
       "errors": {
         "nameRequired": "El nombre del producto es obligatorio.",
+        "brandInvalid": "La marca debe ser un texto válido.",
         "priceInvalid": "El precio debe ser un número mayor o igual a 0."
       },
       "flash": {

@@ -31,49 +31,49 @@ html(lang=locale || 'es')
           a.text-white.text-decoration-none.fw-bold.fs-4(href='/admin')
             | STRIDE
             span(style='color: #dfff65') -CO
-          .tiny.text-uppercase.text-secondary.mt-1 PANEL ADMINISTRATIVO
+          .tiny.text-uppercase.text-secondary.mt-1= __('admin.nav.sidebarTag') || 'PANEL ADMINISTRATIVO'
         #adminMenu.collapse.show.d-lg-block
           ul.nav.flex-column.gap-1
             li.nav-item
-              a.nav-link(href='/admin')
+              a.nav-link(href='/admin' class=(currentPath === '/admin' ? 'active' : ''))
                 i.bi.bi-grid.me-2
                 span= __('admin.nav.dashboard') || 'Dashboard'
             if can && can('products', 'read', 'any')
               li.nav-item
-                a.nav-link.active(href='/admin/products')
+                a.nav-link(href='/admin/products' class=(currentPath && currentPath.startsWith('/admin/products') ? 'active' : ''))
                   i.bi.bi-box-seam.me-2
                   span= __('admin.nav.products') || 'Productos'
             if can && can('variants', 'read', 'any')
               li.nav-item
-                a.nav-link(href='/admin/variants')
+                a.nav-link(href='/admin/variants' class=(currentPath && currentPath.startsWith('/admin/variants') ? 'active' : ''))
                   i.bi.bi-tags.me-2
-                  span Variantes
+                  span= __('admin.nav.variants') || 'Variantes'
             if can && can('inventory', 'read', 'any')
               li.nav-item
-                a.nav-link(href='/admin/inventory')
+                a.nav-link(href='/admin/inventory' class=(currentPath && currentPath.startsWith('/admin/inventory') ? 'active' : ''))
                   i.bi.bi-stack.me-2
-                  span Inventario
+                  span= __('admin.nav.inventory') || 'Inventario'
             if can && can('orders', 'read', 'any')
               li.nav-item
-                a.nav-link(href='/admin/orders')
+                a.nav-link(href='/admin/orders' class=(currentPath && currentPath.startsWith('/admin/orders') ? 'active' : ''))
                   i.bi.bi-receipt.me-2
                   span= __('admin.nav.orders') || 'Pedidos'
             if can && can('customers', 'read', 'any')
               li.nav-item
-                a.nav-link(href='/admin/customers')
+                a.nav-link(href='/admin/customers' class=(currentPath && currentPath.startsWith('/admin/customers') ? 'active' : ''))
                   i.bi.bi-people.me-2
-                  span Clientes
+                  span= __('admin.nav.customers') || 'Clientes'
             hr.border-secondary.my-2
             if can && can('users', 'read', 'any')
               li.nav-item
-                a.nav-link(href='/admin/users')
+                a.nav-link(href='/admin/users' class=(currentPath && currentPath.startsWith('/admin/users') ? 'active' : ''))
                   i.bi.bi-person-badge.me-2
-                  span Usuarios
+                  span= __('admin.nav.users') || 'Usuarios'
             if can && can('roles', 'read', 'any')
               li.nav-item
-                a.nav-link(href='/admin/roles')
+                a.nav-link(href='/admin/roles' class=(currentPath && currentPath.startsWith('/admin/roles') ? 'active' : ''))
                   i.bi.bi-key.me-2
-                  span Roles y permisos
+                  span= __('admin.nav.roles') || 'Roles y permisos'
           .mt-4.px-1
             a.btn.btn-outline-light.w-100.btn-sm(href='/')
               i.bi.bi-shop.me-1
@@ -82,11 +82,11 @@ html(lang=locale || 'es')
       .admin-main-wrapper.d-flex.flex-column.min-vh-100
         header.bg-white.border-bottom.px-4.py-3.d-flex.flex-wrap.justify-content-between.align-items-center.gap-2
           div
-            .tiny.text-secondary Stride-Co / Administración
+            .tiny.text-secondary Stride-Co / #{__('admin.breadcrumb') || 'Administración'}
             h2.fw-bold.mb-0= title || __('admin.nav.dashboard') || 'Dashboard'
           .d-flex.align-items-center.gap-2
-            a.btn.btn-sm.btn-outline-secondary(href='?lang=es') ES
-            a.btn.btn-sm.btn-outline-secondary(href='?lang=en') EN
+            a.btn.btn-sm(class=(locale === 'es' ? 'btn-dark' : 'btn-outline-secondary') href='?lang=es') ES
+            a.btn.btn-sm(class=(locale === 'en' ? 'btn-dark' : 'btn-outline-secondary') href='?lang=en') EN
             if currentUser
               span.badge.text-bg-light.border.py-2.px-3
                 i.bi.bi-person-circle.me-1

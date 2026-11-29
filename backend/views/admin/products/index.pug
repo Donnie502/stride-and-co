@@ -1,9 +1,25 @@
 extends ../../layouts/admin
 
 block content
+  if success === 'created'
+    .alert.alert-success.alert-dismissible.fade.show(role='alert')
+      i.bi.bi-check-circle-fill.me-2
+      = __('admin.products.flash.created') || 'Producto creado exitosamente.'
+      button.btn-close(type='button', data-bs-dismiss='alert')
+  else if success === 'updated'
+    .alert.alert-success.alert-dismissible.fade.show(role='alert')
+      i.bi.bi-check-circle-fill.me-2
+      = __('admin.products.flash.updated') || 'Producto actualizado exitosamente.'
+      button.btn-close(type='button', data-bs-dismiss='alert')
+  else if success === 'statusChanged'
+    .alert.alert-info.alert-dismissible.fade.show(role='alert')
+      i.bi.bi-info-circle-fill.me-2
+      = __('admin.products.flash.statusChanged') || 'Estado del producto actualizado.'
+      button.btn-close(type='button', data-bs-dismiss='alert')
+
   .d-flex.justify-content-between.align-items-center.mb-3.flex-wrap.gap-2
     div
-      p.tiny.text-secondary.mb-0 SQL · Product — nombre, marca, categoría, precio y estado.
+      p.tiny.text-secondary.mb-0= __('admin.products.subtitle') || 'SQL · Product — nombre, marca, categoría, precio y estado.'
     if can && can('products', 'create', 'any')
       a.btn.btn-dark(href='/admin/products/new')
         i.bi.bi-plus.me-1
@@ -32,10 +48,15 @@ block content
                     strong= p.name
                     if p.brand
                       .tiny.text-secondary= p.brand
-                  td= p.category || (p.category_id === 1 ? 'Running' : p.category_id === 2 ? 'Urbanos' : p.category_id === 3 ? 'Training' : 'Urbanos')
-                  td= new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' }).format(p.price)
-                  td= p.active ? 'Activo' : 'Inactivo'
+                  td= __('admin.products.categories.' + (p.category_id || (p.category ? p.category.toLowerCase() : '1'))) || p.category || 'General'
+                  td= new Intl.NumberFormat(locale === 'en' ? 'en-US' : 'es-MX', { style: 'currency', currency: 'MXN' }).format(p.price)
+                  td= p.active ? (__('admin.products.status.active') || 'Activo') : (__('admin.products.status.inactive') || 'Inactivo')
                   td
-                    if can && can('products', 'update', 'any')
-                      a.btn.btn-sm.btn-outline-primary(href=`/admin/products/${p.id}/edit`)
-                        = __('common.edit') || 'Editar'
+                    .d-flex.gap-2
+                      if can && can('products', 'update', 'any')
+                        a.btn.btn-sm.btn-outline-primary(href=`/admin/products/${p.id}/edit`)
+                          = __('common.edit') || 'Editar'
+                      if can && can('products', 'delete', 'any')
+                        form.d-inline(method='POST', action=`/admin/products/${p.id}/delete`)
+                          button.btn.btn-sm(class=p.active ? 'btn-outline-danger' : 'btn-outline-success', type='submit')
+                            = p.active ? (__('common.deactivate') || 'Desactivar') : (__('common.activate') || 'Activar')
