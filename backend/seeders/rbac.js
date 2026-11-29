@@ -15,6 +15,7 @@ const permisos = [
   { key: 'orders:read:own', description: 'View own orders' },
   { key: 'orders:read:any', description: 'View any order' },
   { key: 'orders:update:own', description: 'Update own orders' },
+  { key: 'orders:update:any', description: 'Update any order' },
   { key: 'orders:delete:own', description: 'Delete own orders' },
   { key: 'users:read:any', description: 'View any user' },
   { key: 'users:create:any', description: 'Create users' },
