@@ -130,3 +130,31 @@ describe('Internacionalizacion SSR', () => {
     }
   );
 });
+
+describe('Navegacion sin JavaScript', () => {
+  test.each(['es', 'en'])(
+    'el menu permanece disponible: %s',
+    async (lang) => {
+      jest.spyOn(productService, 'listFeatured')
+        .mockResolvedValue([]);
+
+      const res = await request(app).get(`/?lang=${lang}`);
+
+      expect(res.status).toBe(200);
+      expect(res.text).toContain('id="storeNav"');
+      expect(res.text).not.toContain('data-bs-target="#storeNav"');
+
+      const menu = res.text.match(/<div\b[^>]*id="storeNav"[^>]*>/);
+
+      expect(menu).not.toBeNull();
+
+      const classes = menu[0].match(/class="([^"]*)"/);
+
+      expect(classes).not.toBeNull();
+      expect(classes[1].split(/\s+/)).not.toContain('collapse');
+
+      expect(res.text).toContain(`href="/products?lang=${lang}"`);
+      expect(res.text).toContain(`href="/login?lang=${lang}"`);
+    }
+  );
+});

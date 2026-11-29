@@ -10,17 +10,15 @@ html(lang=locale || 'es')
     - var storeNav = [{ href: '/', key: 'home' }, { href: '/products', key: 'products' }, { href: '/cart', key: 'cart', badge: true }]
 
     header.store-header
-      nav.navbar.navbar-expand-md.container.py-2(aria-label=__('layout.store.nav_label'))
+      nav.navbar.navbar-expand-lg.container.py-2(aria-label=__('layout.store.nav_label'))
         a.brand.navbar-brand.me-4(href=withLang('/'))
           | STRIDE
           span -CO
           small.brand-tagline.d-block.fw-normal.text-secondary MOVE YOUR WAY
 
-        button.navbar-toggler(type='button', data-bs-toggle='collapse', data-bs-target='#storeNav', aria-controls='storeNav', aria-expanded='false', aria-label=__('layout.store.toggle'))
-          span.navbar-toggler-icon
 
-        #storeNav.collapse.navbar-collapse
-          ul.navbar-nav.me-auto.mb-2.mb-md-0
+        #storeNav.navbar-collapse.d-flex.flex-column.flex-lg-row.align-items-start.align-items-lg-center.gap-2
+          ul.navbar-nav.flex-row.flex-wrap.gap-3.me-auto.mb-2.mb-lg-0
             each item in storeNav
               - var active = item.href === '/' ? path === '/' : path.indexOf(item.href) === 0
               li.nav-item
@@ -34,7 +32,7 @@ html(lang=locale || 'es')
               li.nav-item
                 a.nav-link(href=withLang('/my/orders'))= __('layout.store.myOrders')
 
-          .d-flex.align-items-center.gap-2
+          .d-flex.flex-wrap.align-items-center.gap-2
             a.btn.btn-sm.btn-outline-secondary(href=switchLang('es')) ES
             a.btn.btn-sm.btn-outline-secondary(href=switchLang('en')) EN
 
