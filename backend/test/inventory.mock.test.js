@@ -68,7 +68,7 @@ describe('Inventory Controller - Unit Tests (Mocks)', () => {
 
     expect(Inventory.create).not.toHaveBeenCalled();
     expect(res.status).toHaveBeenCalledWith(400);
-    expect(res.json).toHaveBeenCalledWith({ message: 'variant_id is required and must be a number`' });
+    expect(res.json).toHaveBeenCalledWith({ message: 'variant_id is required and must be a number' });
   });
 
   test('create() - responde 400 si stock es negativo', async () => {
