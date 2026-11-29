@@ -28,7 +28,7 @@ const ordersRouter = require('./routes/api/orders');
 const authRouter = require('./routes/api/auth');
 const indexWebRouter = require('./routes/web/index');
 const authWebRouter = require('./routes/web/auth');
-const adminWebRouter = require('./routes/web/admin'); 
+const adminWebRouter = require('./routes/web/admin');
 
 var app = express();
 
@@ -54,19 +54,19 @@ app.use(async (req, res, next) => {
   const token = req.cookies ? req.cookies.access_token : null;
   if (token) {
     try {
-      // 1. Verificación JWT unificada con los mismos parámetros de la API 
+      // 1. Verificación JWT unificada con los mismos parámetros de la API
       const decoded = jwt.verify(token, secret, {
         algorithms: ['HS256'],
         issuer,
         audience
       });
 
-      // 2. Consulta a BD para validar usuario activo e inyectar datos reales 
+      // 2. Consulta a BD para validar usuario activo e inyectar datos reales
       const user = await User.findByPk(decoded.sub);
       if (user && user.active) {
         req.user = user;
         res.locals.currentUser = user;
-        
+
         // 3. Helper de permisos para Pug
         res.locals.can = (resource, action, possession = 'any') => {
           const result = checkPermission({

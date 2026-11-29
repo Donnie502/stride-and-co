@@ -1,6 +1,9 @@
 const { Op } = require('sequelize');
 const { Product, ProductVariant } = require('../models/sql');
 
+// ==========================================
+// Métodos para la Tienda / Catálogo Público (F2)
+// ==========================================
 
 async function listProducts({
   activeOnly = false,
@@ -22,9 +25,9 @@ async function listProducts({
     const search = `%${escaped}%`;
 
     where[Op.or] = [
-      { name: { [Op.iLike]: search } },
-      { brand: { [Op.iLike]: search } },
-      { description: { [Op.iLike]: search } }
+      { name: { [Op.iLike || Op.like]: search } },
+      { brand: { [Op.iLike || Op.like]: search } },
+      { description: { [Op.iLike || Op.like]: search } }
     ];
   }
 
@@ -108,29 +111,54 @@ async function listCategories() {
   return categories.map(item => item.category_id);
 }
 
+// ==========================================
+// Métodos para Administración / Panel (F8) y API
+// ==========================================
 
 async function findAll(options = {}) {
   const where = {};
   if (options.activeOnly) {
     where.active = true;
   }
-  return await Product.findAll({
+
+  const queryOptions = {
     where,
     order: [['id', 'ASC']]
-  });
+  };
+
+  if (options.includeVariants) {
+    queryOptions.include = {
+      model: ProductVariant,
+      as: 'variants'
+    };
+  }
+
+  return await Product.findAll(queryOptions);
 }
 
-async function findById(id) {
-  return await Product.findByPk(id);
+async function findById(id, options = {}) {
+  const queryOptions = {};
+  if (options.includeVariants) {
+    queryOptions.include = {
+      model: ProductVariant,
+      as: 'variants'
+    };
+  }
+  return await Product.findByPk(id, queryOptions);
 }
 
 async function create(data) {
+  const priceNum = Number(data.price);
+  const categoryId = (data.category_id !== undefined && data.category_id !== '' && data.category_id !== null)
+    ? Number(data.category_id)
+    : null;
+
   return await Product.create({
-    name: data.name.trim(),
-    brand: data.brand ? data.brand.trim() : 'Stride-Co',
-    category_id: data.category_id ? Number(data.category_id) : null,
-    price: parseFloat(data.price),
-    description: data.description ? data.description.trim() : '',
+    name: typeof data.name === 'string' ? data.name.trim() : '',
+    brand: typeof data.brand === 'string' && data.brand.trim() ? data.brand.trim() : 'Stride-Co',
+    category_id: Number.isFinite(categoryId) ? categoryId : null,
+    price: Number.isFinite(priceNum) ? priceNum : 0,
+    description: typeof data.description === 'string' ? data.description.trim() : '',
     active: data.active === 'on' || data.active === true || data.active === 'true'
   });
 }
@@ -139,14 +167,34 @@ async function update(id, data) {
   const product = await Product.findByPk(id);
   if (!product) return null;
 
-  return await product.update({
-    name: data.name.trim(),
-    brand: data.brand ? data.brand.trim() : 'Stride-Co',
-    category_id: data.category_id ? Number(data.category_id) : null,
-    price: parseFloat(data.price),
-    description: data.description ? data.description.trim() : '',
-    active: data.active === 'on' || data.active === true || data.active === 'true'
-  });
+  const updateFields = {};
+
+  if (data.name !== undefined) {
+    updateFields.name = typeof data.name === 'string' ? data.name.trim() : product.name;
+  }
+  if (data.brand !== undefined) {
+    updateFields.brand = typeof data.brand === 'string' ? data.brand.trim() : product.brand;
+  }
+  if (data.category_id !== undefined) {
+    const catNum = Number(data.category_id);
+    updateFields.category_id = (data.category_id !== '' && data.category_id !== null && Number.isFinite(catNum))
+      ? catNum
+      : null;
+  }
+  if (data.price !== undefined) {
+    const priceNum = Number(data.price);
+    if (Number.isFinite(priceNum)) {
+      updateFields.price = priceNum;
+    }
+  }
+  if (data.description !== undefined) {
+    updateFields.description = typeof data.description === 'string' ? data.description.trim() : product.description;
+  }
+  if (data.active !== undefined) {
+    updateFields.active = data.active === 'on' || data.active === true || data.active === 'true';
+  }
+
+  return await product.update(updateFields);
 }
 
 async function toggleActive(id) {
