@@ -1,6 +1,6 @@
 'use strict';
 
-const { withLocale } = require('../utils/webUrls');
+const { withLocale, getSeoLinks } = require('../utils/webUrls');
 
 function viewLocals(req, res, next) {
   res.locals.currentPath = req.originalUrl.split('?')[0];
@@ -20,6 +20,11 @@ function viewLocals(req, res, next) {
 
   res.locals.switchLang = (lang) =>
     withLocale(req.originalUrl, lang);
+
+  // Se evalua al renderizar, cuando ya se conoce el estado HTTP.
+  res.locals.getSeoMetadata = () => res.statusCode === 200
+    ? getSeoLinks(req.originalUrl, res.locals.locale)
+    : null;
 
   if (res.locals.currentUser === undefined) res.locals.currentUser = null;
   if (res.locals.cartCount === undefined) res.locals.cartCount = 0;

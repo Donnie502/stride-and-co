@@ -5,7 +5,8 @@ const authService = require('../../services/auth.service');
 
 const {
   getSafeRedirectUrl,
-  withLocale
+  withLocale,
+  getSeoLinks
 } = require('../../utils/webUrls');
 
 afterEach(() => jest.restoreAllMocks());
@@ -388,4 +389,73 @@ describe('Resiliencia de navegacion', () => {
       }
     }
   );
+});
+
+
+describe('Canonical y hreflang', () => {
+  const site = 'https://stride.example.com';
+  let previousSite;
+
+  beforeEach(() => {
+    previousSite = process.env.PUBLIC_SITE_URL;
+    process.env.PUBLIC_SITE_URL = site;
+  });
+
+  afterEach(() => {
+    if (previousSite === undefined) delete process.env.PUBLIC_SITE_URL;
+    else process.env.PUBLIC_SITE_URL = previousSite;
+  });
+
+  test.each(['es', 'en'])('inicio emite enlaces para %s', async (lang) => {
+    jest.spyOn(productService, 'listFeatured').mockResolvedValue([]);
+    const res = await request(app).get(`/?lang=${lang}`).set('Host', 'untrusted.example');
+    expect(res.status).toBe(200);
+    expect(res.text).toContain(`<link rel="canonical" href="${site}/?lang=${lang}">`);
+    expect(res.text).toContain(`<link rel="alternate" hreflang="es" href="${site}/?lang=es">`);
+    expect(res.text).toContain(`<link rel="alternate" hreflang="en" href="${site}/?lang=en">`);
+    expect(res.text).toContain(`<link rel="alternate" hreflang="x-default" href="${site}/?lang=en">`);
+    expect(res.text.match(/rel="canonical"/g)).toHaveLength(1);
+    expect(res.text).not.toContain('untrusted.example');
+  });
+
+  test('catalogo conserva filtros y pagina sin parametros de rastreo', async () => {
+    jest.spyOn(productService, 'listActive').mockResolvedValue({
+      products: [], pagination: { page: 2, pageSize: 12, total: 24, totalPages: 2 }
+    });
+    jest.spyOn(productService, 'listCategories').mockResolvedValue([1]);
+    const res = await request(app)
+      .get('/products?q=Runner&category=1&page=2&lang=es&utm_source=test');
+    expect(res.status).toBe(200);
+    expect(res.text).toContain(`rel="canonical" href="${site}/products?lang=es&amp;q=Runner&amp;category=1&amp;page=2"`);
+    expect(res.text).toContain(`hreflang="en" href="${site}/products?lang=en&amp;q=Runner&amp;category=1&amp;page=2"`);
+  });
+
+  test.each(['/login?lang=es', '/no-existe', '/products?page=0'])(
+    'no publica enlaces SEO en %s', async (path) => {
+      const res = await request(app).get(path);
+      expect(res.text).not.toMatch(/rel="canonical"|hreflang=/);
+    }
+  );
+
+  test('omite etiquetas sin origen configurado', async () => {
+    delete process.env.PUBLIC_SITE_URL;
+    jest.spyOn(productService, 'listFeatured').mockResolvedValue([]);
+    const res = await request(app).get('/?lang=en');
+    expect(res.status).toBe(200);
+    expect(res.text).not.toMatch(/rel="canonical"|hreflang=/);
+  });
+
+  test.each(['javascript:alert(1)', 'https://user:pass@site.example', 'https://site.example/path'])(
+    'rechaza origen no valido: %s', (origin) => {
+      expect(getSeoLinks('/', 'en', origin)).toBeNull();
+    }
+  );
+
+  test('normaliza pagina inicial y elimina fragmentos y parametros ajenos', () => {
+    expect(getSeoLinks('/products?page=1&lang=es&ref=test#top', 'es', site)).toEqual({
+      canonical: `${site}/products?lang=es`,
+      es: `${site}/products?lang=es`,
+      en: `${site}/products?lang=en`
+    });
+  });
 });
