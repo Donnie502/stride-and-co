@@ -1,19 +1,43 @@
-//- views/mixins/productCard.pug
-mixin productCard(product, formattedPrice)
+mixin categoryLabel(id)
+  if id === 1
+    = __('store.catalog.running')
+  else if id === 2
+    = __('store.catalog.urban')
+  else
+    = __('store.catalog.category') + ' ' + id
+
+
+//- Tarjeta reutilizable de producto.
+mixin productCard(product, formattedPrice, showDetail = false)
   .col-12.col-sm-6.col-lg-3
-    .card.h-100.stride-card
-      if product.imageUrl
-        img.card-img-top.object-fit-cover(
-          src=product.imageUrl
-          alt=product.name
-          style='height: 200px;'
-        )
-      .card-body.d-flex.flex-column
-        if product.category
-          span.badge.text-bg-light.border.align-self-start.mb-2= product.category
-        h5.card-title.fw-semibold.mb-1= product.name
+    article.product-tile
+      .shoe-art
+        if product.imageUrl
+          img.img-fluid(
+            src=product.imageUrl
+            alt=product.name
+            loading='lazy'
+          )
+        else
+          span.shoe(aria-hidden='true') 👟
+
+        if product.category_id
+          span.pill.tag
+            +categoryLabel(product.category_id)
+
+      .p-3
+        if product.brand
+          p.tiny.mb-1= product.brand
+
+        h3.h5.fw-bold.mb-2= product.name
+
         if product.description
-          p.card-text.text-secondary.small.flex-grow-1= product.description
-        .d-flex.justify-content-between.align-items-center.mt-3
-          span.fw-bold= formattedPrice || product.price
-          a.btn.btn-sm.btn-dark(href=`/products/${product.id}`)= __('store.catalog.viewDetail')
+          p.text-secondary.small= product.description
+
+        .d-flex.justify-content-between.align-items-center
+          strong.fs-5
+            = formattedPrice || new Intl.NumberFormat(locale === 'es' ? 'es-MX' : 'en-US', { style: 'currency', currency: 'MXN' }).format(Number(product.price))
+
+          if showDetail
+            a.btn.btn-sm.btn-dark(href='/products/' + product.id)
+              = __('store.catalog.viewDetail')
