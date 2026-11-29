@@ -11,7 +11,8 @@ async function getSummary() {
     ProductVariant.count(),
     Inventory.sum('stock'),
     Order.countDocuments(),
-    Order.find().sort({ _id: -1 }).limit(RECENT_ORDERS_LIMIT).lean()
+    // los más recientes por fecha de creación; _id desempata si dos pedidos comparten createdAt
+    Order.find().sort({ createdAt: -1, _id: -1 }).limit(RECENT_ORDERS_LIMIT).lean()
   ]);
 
   return {

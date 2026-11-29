@@ -11,6 +11,7 @@
   },
   "auth": {
     "loginTitle": "Log In",
+    "login": "Log in",
     "loginSubtitle": "Access to administrative panel",
     "loginDescription": "Sign in with your administrator account.",
     "email": "Email address",
@@ -149,7 +150,9 @@
       "logout": "Sign out",
       "customers": "Customers",
       "users": "Users",
-      "roles": "Roles & permissions"
+      "roles": "Roles & permissions",
+      "variants": "Variants",
+      "inventory": "Inventory"
     },
     "flash": {
       "close": "Close"
@@ -201,7 +204,26 @@
         "SHIPPED": "Shipped",
         "DELIVERED": "Delivered",
         "CANCELLED": "Cancelled"
-      }
+      },
+      "title": "Dashboard",
+      "meta_description": "Stride-Co admin overview: products, variants, units and recent orders.",
+      "stats": {
+        "products": "Products",
+        "variants": "Variants",
+        "units": "Units in stock",
+        "orders": "Orders"
+      },
+      "recent_orders": "Recent orders",
+      "col": {
+        "order": "Order",
+        "total": "Total",
+        "status": "Status"
+      },
+      "empty_orders": "No orders yet.",
+      "quick_actions": "Quick actions",
+      "manage_products": "Manage products",
+      "check_inventory": "Check inventory",
+      "manage_orders": "Manage orders"
     },
     "common": {
       "active": "Active",

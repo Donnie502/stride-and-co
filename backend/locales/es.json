@@ -11,6 +11,7 @@
   },
   "auth": {
     "loginTitle": "Iniciar sesión",
+    "login": "Iniciar sesión",
     "loginSubtitle": "Acceso al panel administrativo",
     "loginDescription": "Ingresa con tu cuenta de administrador.",
     "email": "Correo electrónico",
@@ -149,7 +150,9 @@
       "logout": "Cerrar sesión",
       "customers": "Clientes",
       "users": "Usuarios",
-      "roles": "Roles y permisos"
+      "roles": "Roles y permisos",
+      "variants": "Variantes",
+      "inventory": "Inventario"
     },
     "flash": {
       "close": "Cerrar"
@@ -201,7 +204,26 @@
         "SHIPPED": "Enviado",
         "DELIVERED": "Entregado",
         "CANCELLED": "Cancelado"
-      }
+      },
+      "title": "Dashboard",
+      "meta_description": "Resumen del panel administrativo de Stride-Co: productos, variantes, unidades y pedidos recientes.",
+      "stats": {
+        "products": "Productos",
+        "variants": "Variantes",
+        "units": "Unidades en stock",
+        "orders": "Pedidos"
+      },
+      "recent_orders": "Pedidos recientes",
+      "col": {
+        "order": "Pedido",
+        "total": "Total",
+        "status": "Estado"
+      },
+      "empty_orders": "Aún no hay pedidos.",
+      "quick_actions": "Acciones rápidas",
+      "manage_products": "Gestionar productos",
+      "check_inventory": "Revisar inventario",
+      "manage_orders": "Gestionar pedidos"
     },
     "common": {
       "active": "Activo",
