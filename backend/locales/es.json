@@ -12,7 +12,8 @@
     "activate": "Activar",
     "cancel": "Cancelar",
     "save": "Guardar producto",
-    "update": "Actualizar producto"
+    "update": "Actualizar producto",
+    "backToStore": "Volver a la tienda"
   },
   "auth": {
     "loginTitle": "Iniciar sesión",
@@ -217,7 +218,8 @@
       "logout": "Cerrar sesión",
       "admin_panel": "Administrador",
       "footer_links": "Catálogo · Pedidos · Soporte",
-      "rights": "© 2026 Stride-Co. Todos los derechos reservados."
+      "rights": "© 2026 Stride-Co. Todos los derechos reservados.",
+      "myOrders": "Mis pedidos"
     },
     "admin": {
       "panel": "Panel administrativo",
@@ -269,6 +271,17 @@
       "viewDetail": "Ver detalle",
       "running": "Running",
       "urban": "Urbano"
+    }
+  },
+  "errors": {
+    "400": {
+      "message": "La solicitud no se pudo procesar debido a datos inválidos."
+    },
+    "403": {
+      "message": "No tienes los permisos necesarios para realizar esta acción o ver esta página."
+    },
+    "500": {
+      "message": "Ocurrió un inconveniente inesperado en el servidor."
     }
   }
 }

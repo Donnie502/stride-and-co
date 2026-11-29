@@ -12,7 +12,8 @@
     "activate": "Activate",
     "cancel": "Cancel",
     "save": "Save product",
-    "update": "Update product"
+    "update": "Update product",
+    "backToStore": "Back to store"
   },
   "auth": {
     "loginTitle": "Sign in",
@@ -217,7 +218,8 @@
       "logout": "Sign out",
       "admin_panel": "Admin",
       "footer_links": "Catalog · Orders · Support",
-      "rights": "© 2026 Stride-Co. All rights reserved."
+      "rights": "© 2026 Stride-Co. All rights reserved.",
+      "myOrders": "My orders"
     },
     "admin": {
       "panel": "Admin panel",
@@ -269,6 +271,17 @@
       "viewDetail": "View details",
       "running": "Running",
       "urban": "Urban"
+    }
+  },
+  "errors": {
+    "400": {
+      "message": "The request could not be processed due to invalid data."
+    },
+    "403": {
+      "message": "You do not have the required permissions to perform this action or view this page."
+    },
+    "500": {
+      "message": "An unexpected problem occurred on the server."
     }
   }
 }
