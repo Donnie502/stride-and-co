@@ -117,9 +117,30 @@ async function listCategories() {
   return categories.map(item => item.category_id);
 }
 
+// Detalle publico de un producto activo con sus variantes activas e inventario
+async function getProductDetail(id) {
+  return Product.findOne({
+    where: {
+      id,
+      active: true
+    },
+    include: {
+      association: 'variants',
+      where: { active: true },
+      // si no tiene variantes activas igual se regresa el producto
+      required: false,
+      include: {
+        association: 'inventory'
+      }
+    },
+    order: [['variants', 'id', 'ASC']]
+  });
+}
+
 module.exports = {
   listProducts,
   listActive,
   listFeatured,
-  listCategories
+  listCategories,
+  getProductDetail
 };
