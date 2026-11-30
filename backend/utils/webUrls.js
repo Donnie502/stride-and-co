@@ -58,7 +58,13 @@ function getSeoLinks(value, locale, siteUrl = process.env.PUBLIC_SITE_URL) {
     const source = new URL(value, BASE_URL);
     if (source.origin !== BASE_URL) return null;
     const path = source.pathname.toLowerCase().replace(/\/$/, '') || '/';
-    if (!['/', '/products'].includes(path)) return null;
+    const detailMatch = /^\/products\/([1-9]\d*)$/.exec(path);
+    const isProductDetail = detailMatch &&
+      Number(detailMatch[1]) <= 2147483647;
+
+    if (!['/', '/products'].includes(path) && !isProductDetail) {
+      return null;
+    }
 
     function localized(lang) {
       const url = new URL(path, site.origin);

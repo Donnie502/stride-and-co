@@ -54,7 +54,7 @@ block content
           p.text-secondary.py-3= product.description
 
         if cartEnabled
-          form(method='post', action='/cart/items')
+          form(method='post', action=withLang('/cart/items'))
             +variantSelect()
 
             input(type='hidden', name='quantity', value='1')

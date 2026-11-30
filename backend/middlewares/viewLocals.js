@@ -10,7 +10,7 @@ function viewLocals(req, res, next) {
   res.locals.webSections = {
     cart: false,
     orders: false,
-    admin: false
+    admin: true
   };
   res.locals.locale =
     typeof req.getLocale === 'function' ? req.getLocale() : 'es';
