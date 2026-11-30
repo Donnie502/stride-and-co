@@ -1,15 +1,16 @@
 # Stride & Co. - Sistema de Gestión y Ventas
 
-**Proyecto Integrador — Entregable 2 | Desarrollo de Aplicaciones Web | UACH, Facultad de Ingeniería**
+**Proyecto Integrador — Entregable 3 | Desarrollo de Aplicaciones Web | UACH, Facultad de Ingeniería**
 
 ## Descripción del proyecto
 
-Stride & Co. busca digitalizar el catálogo de productos, inventario, clientes y órdenes de compra. El backend implementa una API REST con Node.js y Express, PostgreSQL mediante Sequelize y MongoDB mediante Mongoose. El segundo entregable incorpora CRUD de los ocho recursos, autenticación JWT, autorización RBAC, internacionalización en español e inglés, configuración por entornos, despliegue en Render y pruebas automatizadas con Jest y Supertest.
+Stride & Co. busca digitalizar el catálogo de productos, inventario, clientes y órdenes de compra. El backend implementa una API REST con Node.js y Express, PostgreSQL mediante Sequelize y MongoDB mediante Mongoose. El segundo entregable incorpora CRUD de los ocho recursos, autenticación JWT, autorización RBAC, internacionalización en español e inglés, configuración por entornos, despliegue en Render y pruebas automatizadas con Jest y Supertest. El tercer entregable incorpora vistas SSR con Pug, navegación de tienda y administración, sesión web por cookie, autorización, traducciones y formularios HTML.
 
 - Rama de entrega: [`staging`](https://github.com/Donnie502/stride-and-co/tree/staging).
 - API pública: <https://stride-and-co-o8i1.onrender.com/>.
 - Health check: <https://stride-and-co-o8i1.onrender.com/health>.
-- Verificación del 15 de noviembre de 2026: 319 pruebas con mocks y 112 E2E aprobadas tanto localmente como en Render.
+- Entregable 3: [funcionalidades y evidencias SSR](#funcionalidades-ssr), 681 pruebas normales y 113 E2E aprobadas localmente el 29 de noviembre de 2026.
+- Antecedente del entregable 2 (15 de noviembre de 2026): 319 pruebas normales locales y 112 E2E aprobadas tanto localmente como en Render.
 
 ## Integrantes del Equipo (Scrum)
 
@@ -18,13 +19,58 @@ Stride & Co. busca digitalizar el catálogo de productos, inventario, clientes y
 * **Edgar Alejandro Gutierrez Carrillo** (385655) - Developer
 * **Diego Ivan Ibarra Lozoya** (373781) - Developer
 
+## Funcionalidades SSR
+
+La tienda y el panel se renderizan en el servidor mediante Express y Pug. Los controladores web reutilizan los servicios de negocio y la persistencia de la API. El navegador recibe HTML con los datos y utiliza formularios GET o POST para las operaciones principales.
+
+- [Tienda pública](https://stride-and-co-o8i1.onrender.com/)
+- [Catálogo](https://stride-and-co-o8i1.onrender.com/products)
+- [Inicio de sesión](https://stride-and-co-o8i1.onrender.com/login)
+- [Panel administrativo](https://stride-and-co-o8i1.onrender.com/admin)
+- [Índice de evidencias: comparaciones y HTML SSR](docs/ssr/README.md)
+
+Las cuentas de acceso por rol son las indicadas en [Datos de demostración](#datos-de-demostración). El panel exige los permisos RBAC de cada pantalla.
+
+| ID | Funcionalidad | Rutas web | Permisos | Responsable / colaboración | Evidencia |
+|---|---|---|---|---|---|
+| F1 | Inicio y cierre de sesión | GET/POST `/login`, POST `/logout` | Login público; sesión web | Edgar | [F1](docs/ssr/F01-login/) |
+| F2 | Inicio y catálogo con búsqueda, filtros y paginación | GET `/`, `/products` | Público | Ezequiel | [F2](docs/ssr/F02-catalogo/) |
+| F3 | Detalle de producto y variantes | GET `/products/:id` | Público | Diego | [F3](docs/ssr/F03-detalle-producto/) |
+| F4 | Bolsa de compras: agregar, actualizar y retirar | GET `/cart`; POST `/cart/items`, `/cart/items/:variantId`, `/cart/items/:variantId/delete` | Público; cookie de bolsa | Diego (servicio), Ezequiel (SSR) | [F4](docs/ssr/F04-carrito/) |
+| F7 | Dashboard y pedidos recientes | GET `/admin` | `products:read:any` y `orders:read:any` | Carlos | [F7](docs/ssr/F07-dashboard/) |
+| F8 | Administración de productos | GET `/admin/products`, `/admin/products/new`, `/admin/products/:id/edit`; POST `/admin/products`, `/admin/products/:id`, `/admin/products/:id/delete` | `products:read:any`, `create:any`, `update:any`, `delete:any` según ruta | Edgar | [F8](docs/ssr/F08-productos/) |
+| F11 | Administración de pedidos, detalle e historial | GET `/admin/orders`, `/admin/orders/:id`; POST `/admin/orders/:id/status` | `orders:read:any`; POST requiere además `orders:update:any` | Diego (servicio), Ezequiel (SSR) | [F11](docs/ssr/F11-pedidos/) |
+
+F8 y F11 escriben en las bases de datos; F4 guarda identificadores de variantes y cantidades en la cookie `cart`, sin reservar inventario ni confiar en precios enviados por el cliente. Los precios y existencias se calculan en el servidor. F5 (checkout) y F6 (pedidos del comprador) no forman parte de las siete funcionalidades documentadas. Las pantallas administrativas adicionales de lectura no se contabilizan como funcionalidades completas.
+
+### Sesión web y renderizado
+
+El formulario de login valida las credenciales en el servidor y guarda el JWT en la cookie `access_token`, con `HttpOnly`, `SameSite=Lax` y `Secure` en producción. El middleware valida la sesión y el usuario activo, expone `currentUser` y el helper `can()` a las vistas y aplica RBAC en las rutas. El logout elimina la cookie; la API conserva la autenticación Bearer. Las escrituras web correctas redirigen al GET correspondiente (Post/Redirect/Get).
+
+Para incorporar una pantalla: definir su ruta en `backend/routes/web/`, implementar el controlador en `backend/controllers/web/`, reutilizar o agregar lógica en `backend/services/`, crear la vista Pug bajo `backend/views/` usando el layout correspondiente, agregar las claves a `backend/locales/es.json` y `en.json`, aplicar autenticación y permisos en las rutas protegidas e incluir pruebas en `backend/test/web/`. Las páginas públicas incorporan metadatos SEO, canonical y enlaces alternos por idioma; configurar `PUBLIC_SITE_URL` con la URL pública del servicio. Las páginas privadas emplean `noindex`. Los errores HTML mantienen el código HTTP correspondiente y las traducciones.
+
+### Resultados del entregable 3 — pruebas locales
+
+Fecha: 29 de noviembre de 2026. Base de código `7260db6` (merge del PR #46), con la nueva prueba E2E web en el árbol de trabajo local.
+
+| Comando | Suites | Pruebas | Tiempo | Resultado |
+|---|---:|---:|---:|---|
+| `npm run lint` | — | — | — | Código de salida 0 |
+| `npm test` | 27/27 | 681/681 | 11.084 s | Aprobado |
+| `npm run test:e2e` | 13/13 | 113/113 | 4.92 s | Aprobado |
+| Total | 40/40 | 794/794 | — | Aprobado |
+
+La nueva suite `backend/test/e2e/web.e2e.test.js` utiliza Supertest contra el servidor local en ejecución con PostgreSQL y MongoDB. Comprueba el acceso sin sesión, login con cookie HttpOnly, acceso al dashboard, logout y redirección al volver a solicitar la ruta protegida. El registro íntegro de la ejecución, sin códigos ANSI de terminal, se encuentra en [pruebas-finales-ssr.txt](docs/ssr/pruebas-finales-ssr.txt).
+
+Las evidencias visuales son de localhost y las pruebas finales anteriores son locales. Los resultados históricos del segundo entregable contra Render se conservan más adelante; no acreditan una corrida E2E del tercer entregable en producción. Queda confirmar el merge de la prueba E2E web, la versión pública desplegada y el estado de GitHub Project antes de la entrega.
+
 ## Arquitectura y persistencia
 
 ```text
 Cliente HTTP -> Express -> i18n -> authenticate (JWT) -> authorize (RBAC)
                                       -> Controller -> Sequelize -> PostgreSQL
                                                     -> Mongoose  -> MongoDB
-                                      -> Respuesta JSON / manejador de errores
+                                      -> Respuesta JSON o HTML (Pug) / manejador de errores
 ```
 
 | Recurso | Base de datos | Modelo |
@@ -275,7 +321,7 @@ El middleware `authenticate` verifica el JWT. Después `authorize(recurso, accio
 - `orders:read:own`: user solo puede consultar una orden que le pertenece. El middleware resuelve Order.customerId → Customer.userId y compara con el ID autenticado.
 - `orders:read:any`: admin y seller pueden consultar cualquier orden y listar todas las órdenes.
 - `customers:read:own`: el dueño se obtiene de Customer.userId. Los permisos any equivalentes permiten consultar cualquier cliente.
-- Actualizar y eliminar clientes u órdenes requiere own; el seed no concede sus variantes update:any o delete:any, incluso al administrador.
+- Actualizar y eliminar clientes requiere own. Para órdenes, admin también tiene `orders:update:any`; la edición administrativa SSR exige además `orders:read:any`. La eliminación de órdenes conserva el alcance own.
 
 ```javascript
 router.delete('/:id', authenticate,
@@ -366,7 +412,7 @@ Estas credenciales son ficticias, públicas y exclusivas de las cuentas de demos
 
 El seed puede repetirse secuencialmente sin duplicar los datos ni restablecer contraseñas, inventario o historial existentes. Las asociaciones RBAC se actualizan conforme a la matriz. Si una cuenta demo existe con otro rol o está inactiva, se reporta el conflicto. No hay una transacción conjunta entre las dos bases; ante un fallo, corregir la causa y repetir el seed. El comando `node seeders/rbac.js` permite cargar únicamente roles y permisos sobre tablas existentes.
 
-La ejecución local del 15 de noviembre de 2026 confirmó 10 permisos para user, 13 para seller y 34 para admin (57 asignaciones en total). Reiniciar la API tras cargar permisos.
+La ejecución local del 15 de noviembre de 2026 confirmó 57 asignaciones de permisos. El arranque local del 29 de noviembre de 2026 reportó 58 permisos cargados para 3 roles. Reiniciar la API tras cargar permisos.
 
 ## Internacionalización (i18n)
 
@@ -392,7 +438,7 @@ npm run lint
 npm test
 ```
 
-`npm test` ejecuta las pruebas unitarias y con mocks sin requerir PostgreSQL ni MongoDB en ejecución y excluye `test/e2e/`. Las 13 suites incluyen ocho archivos `*.mock.test.js` (users, roles, permissions, products, variants, inventory, customers, orders), más `rbac.middleware.test.js`, `order.model.test.js`, `seed.test.js`, `i18n.test.js` y `errorHandler.test.js`.
+`npm test` ejecuta las pruebas unitarias y con mocks sin requerir PostgreSQL ni MongoDB en ejecución y excluye `test/e2e/`. En el entregable 2, las 13 suites incluían ocho archivos `*.mock.test.js` (users, roles, permissions, products, variants, inventory, customers, orders), más `rbac.middleware.test.js`, `order.model.test.js`, `seed.test.js`, `i18n.test.js` y `errorHandler.test.js`.
 
 ### Pruebas E2E
 
@@ -412,6 +458,7 @@ Las E2E usan Jest y Supertest contra una API en ejecución, sin importar `app.js
 | inventory.e2e.test.js | CRUD de registros de inventario, errores y permisos. |
 | customers.e2e.test.js | CRUD de clientes, errores y permisos. |
 | orders.e2e.test.js | CRUD de órdenes, errores y permisos. |
+| web.e2e.test.js | Flujo de sesión SSR con `request.agent()`: login, acceso protegido, logout y redirección. |
 
 **Ejecución local.** Encender las bases de datos, ejecutar el seed e iniciar la API según la guía de instalación. En otra terminal, desde backend/:
 
@@ -433,7 +480,7 @@ E2E_BASE_URL=https://stride-and-co-o8i1.onrender.com npm run test:e2e
 
 Las E2E fueron generadas con Google Antigravity desde la terminal utilizando una cuenta institucional UACH y revisadas por el equipo. Los prompts, correcciones, capturas y evidencias de limpieza se documentan en [docs/e2e-antigravity.md](docs/e2e-antigravity.md). Los commits identifican las suites generadas y revisadas.
 
-### Resultados finales verificados
+### Resultados históricos del entregable 2
 
 Fecha: **15 de noviembre de 2026**. Versión local revisada: `edbb753` de staging.
 
@@ -455,8 +502,8 @@ La ejecución contra Render fue repetida con éxito. La siguiente captura corres
 | URL pública | https://stride-and-co-o8i1.onrender.com/ |
 | Rama de entrega | staging |
 | Health Check | GET /health — HTTP 200 |
-| Fecha de verificación | 15 de noviembre de 2026 |
-| E2E contra Render | 12 suites, 112 pruebas aprobadas |
+| Fecha de verificación anterior (entregable 2) | 15 de noviembre de 2026 |
+| E2E contra Render (entregable 2) | 12 suites, 112 pruebas aprobadas |
 
 ### Infraestructura
 
