@@ -12,7 +12,6 @@ const { checkPermission } = require('./services/accessControl');
 
 const i18n = require('./config/i18n');
 const { errorHandler } = require('./middlewares/errorHandler');
-const adminWebRouter = require('./routes/web/admin');
 
 var indexRouter = require('./routes/api/index');
 var usersRouter = require('./routes/api/users');
@@ -90,7 +89,6 @@ app.use(async (req, res, next) => {
 
 app.use('/', indexWebRouter);
 app.use('/', authWebRouter);
-app.use('/', adminWebRouter);
 app.use('/health', indexRouter);
 app.use('/api/auth', authRouter);
 app.use('/api/users', usersRouter);

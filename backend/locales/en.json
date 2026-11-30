@@ -312,6 +312,7 @@
       "myOrders": "My orders"
     },
     "admin": {
+      "defaultTitle": "Admin panel",
       "panel": "Admin panel",
       "nav_label": "Panel navigation",
       "breadcrumb": "Stride-Co / Administration",

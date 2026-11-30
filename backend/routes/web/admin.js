@@ -13,7 +13,7 @@ const authorize = authorizeModule.authorize || authorizeModule;
 
 const router = express.Router();
 
-// F7 Dashboard: lectura de productos y pedidos
+// F7 Dashboard: GET /admin
 router.get(
   '/',
   authenticate,
@@ -22,54 +22,54 @@ router.get(
   adminController.dashboard
 );
 
-// F8: Administración de productos (SSR)
+// F8: Administración de productos (SSR) -> /admin/products...
 router.get(
-  ['/products', '/admin/products'],
+  '/products',
   authenticate,
   authorize('products', 'read', 'any'),
   productsWebController.listProducts
 );
 
 router.get(
-  ['/products/new', '/admin/products/new'],
+  '/products/new',
   authenticate,
   authorize('products', 'create', 'any'),
   productsWebController.showCreateForm
 );
 
 router.post(
-  ['/products', '/admin/products'],
+  '/products',
   authenticate,
   authorize('products', 'create', 'any'),
   productsWebController.createProduct
 );
 
 router.get(
-  ['/products/:id/edit', '/admin/products/:id/edit'],
+  '/products/:id/edit',
   authenticate,
   authorize('products', 'update', 'any'),
   productsWebController.showEditForm
 );
 
 router.post(
-  ['/products/:id', '/admin/products/:id'],
+  '/products/:id',
   authenticate,
   authorize('products', 'update', 'any'),
   productsWebController.updateProduct
 );
 
 router.post(
-  ['/products/:id/delete', '/admin/products/:id/delete'],
+  '/products/:id/delete',
   authenticate,
   authorize('products', 'delete', 'any'),
   productsWebController.deleteProduct
 );
 
-// Pantallas de lectura secundarias del panel
-router.get(['/variants', '/admin/variants'], authenticate, authorize('variants', 'read', 'any'), sections.variants);
-router.get(['/inventory', '/admin/inventory'], authenticate, authorize('inventory', 'read', 'any'), sections.inventory);
-router.get(['/customers', '/admin/customers'], authenticate, authorize('customers', 'read', 'any'), sections.customers);
-router.get(['/users', '/admin/users'], authenticate, authorize('users', 'read', 'any'), sections.users);
-router.get(['/roles', '/admin/roles'], authenticate, authorize('roles', 'read', 'any'), sections.roles);
+// Pantallas de lectura secundarias del panel -> /admin/...
+router.get('/variants', authenticate, authorize('variants', 'read', 'any'), sections.variants);
+router.get('/inventory', authenticate, authorize('inventory', 'read', 'any'), sections.inventory);
+router.get('/customers', authenticate, authorize('customers', 'read', 'any'), sections.customers);
+router.get('/users', authenticate, authorize('users', 'read', 'any'), sections.users);
+router.get('/roles', authenticate, authorize('roles', 'read', 'any'), sections.roles);
 
 module.exports = router;
