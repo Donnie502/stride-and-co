@@ -587,3 +587,78 @@ describe('Integracion final SSR', () => {
     }
   );
 });
+
+describe('Internacionalizacion final SSR', () => {
+  test.each(['es', 'en'])(
+    'redireccion al login conserva idioma: %s',
+    async (lang) => {
+      const res = await request(app)
+        .get(`/admin?lang=${lang}`);
+
+      expect(res.status).toBe(302);
+
+      const url = new URL(
+        res.headers.location,
+        'http://localhost'
+      );
+
+      expect(url.pathname).toBe('/login');
+      expect(url.searchParams.get('lang')).toBe(lang);
+      expect(url.searchParams.get('redirectTo'))
+        .toBe(`/admin?lang=${lang}`);
+    }
+  );
+
+  test.each([
+    [400, '/products?page=0&lang=es', 'es'],
+    [400, '/products?page=0&lang=en', 'en'],
+    [404, '/pagina-inexistente?lang=es', 'es'],
+    [404, '/pagina-inexistente?lang=en', 'en']
+  ])(
+    'error %s conserva idioma en boton de regreso: %s',
+    async (status, url, lang) => {
+      const res = await request(app).get(url);
+
+      expect(res.status).toBe(status);
+
+      const button = res.text.match(
+        /<a\b[^>]*class="btn btn-dark mt-2"[^>]*>/
+      );
+
+      expect(button).not.toBeNull();
+      expect(button[0])
+        .toContain(`href="/?lang=${lang}"`);
+    }
+  );
+
+  test.each(['es', 'en'])(
+    'funciones de formato disponibles en Pug: %s',
+    (lang) => {
+      const viewLocals = require('../../middlewares/viewLocals');
+      const format = require('../../utils/format');
+
+      const req = {
+        originalUrl: '/',
+        query: {},
+        getLocale: () => lang
+      };
+
+      const res = { locals: {} };
+      const date = '2026-11-29T18:00:00Z';
+
+      viewLocals(req, res, () => {});
+
+      expect(res.locals.formatMoney('1299.99'))
+        .toBe(format.formatMoney('1299.99', lang));
+
+      expect(res.locals.formatCents(129999))
+        .toBe(format.formatCents(129999, lang));
+
+      expect(res.locals.formatDate(date))
+        .toBe(format.formatDate(date, lang));
+
+      expect(res.locals.formatDateTime(date))
+        .toBe(format.formatDateTime(date, lang));
+    }
+  );
+});

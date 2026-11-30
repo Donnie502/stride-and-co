@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 const { ValidationError: SequelizeValidationError, UniqueConstraintError, DatabaseError } = require('sequelize');
 const { t } = require('../utils/translate');
+const { withLocale } = require('../utils/webUrls');
 
 const KEYS_BY_STATUS = {
   400: 'common.badRequest',
@@ -52,7 +53,14 @@ function errorHandler(err, req, res, next) {
   }
 
   if (status === 401) {
-    return res.redirect(`/login?redirectTo=${encodeURIComponent(req.originalUrl)}`);
+    const loginUrl = `/login?redirectTo=${encodeURIComponent(req.originalUrl)}`;
+
+    if (typeof req.query?.lang === 'string' &&
+        typeof req.getLocale === 'function') {
+      return res.redirect(withLocale(loginUrl, req.getLocale()));
+    }
+
+    return res.redirect(loginUrl);
   }
 
   if (status === 403) {
