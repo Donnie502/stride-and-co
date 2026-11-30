@@ -73,7 +73,7 @@ describe('F4 - Bolsa SSR', () => {
     expect(bag.text).toContain(`action="/cart/items/10/delete?lang=${lang}"`);
     const home = await agent.get(`/?lang=${lang}`);
     expect(home.status).toBe(200);
-    expect(home.text).toContain('<span class="badge text-bg-dark">2</span>');
+    expect(home.text).toContain('<span class="badge text-bg-dark ms-1">2</span>');
   });
 
   test('actualiza, agrega repetido y elimina con PRG', async () => {
