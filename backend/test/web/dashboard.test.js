@@ -181,9 +181,9 @@ describe('Pruebas SSR — F7: Dashboard Administrativo (Apartado 4.11)', () => {
         'Estado',
         'Pagado',
         'Gestionar productos',
-        'Revisar inventario',
-        'Gestionar pedidos'
+        'Revisar inventario'
       ].forEach((text) => expect(res.text).toContain(text));
+      expect(res.text).not.toContain('/admin/orders');
     });
 
     it('muestra el dashboard en inglés', async () => {
@@ -199,9 +199,9 @@ describe('Pruebas SSR — F7: Dashboard Administrativo (Apartado 4.11)', () => {
         'Status',
         'Paid',
         'Manage products',
-        'Check inventory',
-        'Manage orders'
+        'Check inventory'
       ].forEach((text) => expect(res.text).toContain(text));
+      expect(res.text).not.toContain('/admin/orders');
       expect(res.text).not.toContain('Pagado');
       expect(res.text).not.toContain('Pedidos recientes');
     });
