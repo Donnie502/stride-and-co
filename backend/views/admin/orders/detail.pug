@@ -1,0 +1,93 @@
+extends ../../layouts/admin
+include ../../mixins/table
+
+block content
+  - const id = String(order._id)
+  - const address = order.shippingAddress || {}
+  - const totals = order.totals || {}
+  - const history = order.statusHistory || []
+  a.btn.btn-outline-secondary.mb-3(href=withLang('/admin/orders'))= __('admin.orders.back')
+  if success
+    .alert.alert-success(role='status')= __('admin.orders.updated')
+  .d-flex.flex-wrap.align-items-center.justify-content-between.gap-2.mb-3
+    h3.mb-0= order.code || '#' + id.slice(-6).toUpperCase()
+    span.badge.text-bg-dark= status ? __('admin.dashboard.status.' + status) : '—'
+  p.text-secondary.small.text-break= id
+  .row.g-3.mb-3
+    .col-12.col-lg-6
+      .card.card-body.h-100
+        h5= __('admin.orders.customer')
+        if customer
+          strong= [customer.first_name, customer.last_name].filter(Boolean).join(' ')
+          p.text-break.mb-2= customer.email
+        else
+          p.text-secondary= __('admin.orders.unknownCustomer')
+        if order.customerId && order.customerId.phone
+          p.mb-2= order.customerId.phone
+        p.mb-0
+          strong= __('admin.orders.date') + ': '
+          = formatDateTime(order.createdAt) || '—'
+        p.mb-0
+          strong= __('admin.orders.payment') + ': '
+          = order.paymentMethod ? __('admin.orders.paymentMethods.' + order.paymentMethod) : '—'
+    .col-12.col-lg-6
+      .card.card-body.h-100
+        h5= __('admin.orders.address')
+        if address.street || address.number || address.city || address.state || address.postalCode || address.country
+          p.mb-1.text-break= [address.street, address.number].filter(Boolean).join(' ')
+          p.mb-1= [address.city, address.state, address.postalCode].filter(Boolean).join(', ')
+          p.mb-0= address.country
+        else
+          p.text-secondary.mb-0= __('admin.orders.noAddress')
+  .row.g-3.mb-3
+    .col-12.col-xl-8
+      .card.card-body.h-100
+        h5= __('admin.orders.items')
+        - const headers = ['product', 'quantity', 'unitPrice'].map(key => __('admin.orders.' + key))
+        +tableShell(headers, items.length > 0, __('admin.orders.noItems'))
+          each item in items
+            tr
+              td
+                strong= item.productName || __('admin.orders.unknownProduct')
+                .small.text-secondary= 'ID: ' + item.productId
+              td= item.quantity
+              td= formatMoney(item.unitPrice) || '—'
+    .col-12.col-xl-4
+      .card.card-body.h-100
+        h5= __('admin.orders.summary')
+        each key in ['subtotal', 'shipping', 'discount', 'total']
+          .d-flex.justify-content-between.gap-2.mb-2
+            span= __('admin.orders.' + key)
+            strong= formatMoney(totals[key]) || '—'
+  .row.g-3
+    .col-12.col-xl-7
+      .card.card-body
+        h5= __('admin.orders.history')
+        if history.length
+          each entry in history
+            .border-bottom.py-2
+              strong= __('admin.dashboard.status.' + entry.status)
+              .small.text-secondary= formatDateTime(entry.changedAt) || '—'
+              .small= __('admin.orders.changedBy') + ': ' + (entry.changedById || '—')
+              if entry.note
+                p.text-break.mb-0= entry.note
+        else
+          p.text-secondary.mb-0= __('admin.orders.noHistory')
+    if can && can('orders', 'update', 'any')
+      .col-12.col-xl-5
+        .card.card-body
+          h5= __('admin.orders.changeStatus')
+          if formError
+            .alert.alert-danger(role='alert')= formError
+          form(method='post', action=withLang('/admin/orders/' + id + '/status'))
+            label.form-label(for='status')= __('admin.orders.newStatus')
+            select#status.form-select.mb-3(name='status', required)
+              if !statuses.includes(values.status)
+                option(value='', selected=!values.status)= __('admin.orders.selectStatus')
+                if values.status
+                  option(value=values.status, disabled, selected)= values.status
+              each state in statuses
+                option(value=state, selected=values.status === state)= __('admin.dashboard.status.' + state)
+            label.form-label(for='note')= __('admin.orders.note')
+            textarea#note.form-control.mb-3(name='note', rows='3', maxlength=noteMaxLength)= values.note
+            button.btn.btn-dark(type='submit')= __('admin.orders.update')

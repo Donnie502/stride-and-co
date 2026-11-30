@@ -6,6 +6,7 @@ const authorizeModule = require('../../middlewares/authorize');
 const adminController = require('../../controllers/web/admin');
 const sections = require('../../controllers/web/adminSections');
 const productsWebController = require('../../controllers/web/products');
+const ordersWebController = require('../../controllers/web/orders');
 
 // Acepta tanto `module.exports = fn` como `module.exports = { fn }`.
 const authenticate = authenticateModule.authenticate || authenticateModule;
@@ -63,6 +64,17 @@ router.post(
   authenticate,
   authorize('products', 'delete', 'any'),
   productsWebController.deleteProduct
+);
+
+// F11: Administración de pedidos.
+router.get('/orders', authenticate, authorize('orders', 'read', 'any'), ordersWebController.list);
+router.get('/orders/:id', authenticate, authorize('orders', 'read', 'any'), ordersWebController.detail);
+router.post(
+  '/orders/:id/status',
+  authenticate,
+  authorize('orders', 'read', 'any'),
+  authorize('orders', 'update', 'any'),
+  ordersWebController.changeStatus
 );
 
 // Pantallas de lectura secundarias del panel -> /admin/...
