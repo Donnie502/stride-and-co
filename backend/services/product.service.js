@@ -1,6 +1,9 @@
-
 const { Op } = require('sequelize');
 const { Product, ProductVariant } = require('../models/sql');
+
+// ==========================================
+// Métodos para la Tienda / Catálogo Público (F2)
+// ==========================================
 
 async function listProducts({
   activeOnly = false,
@@ -13,24 +16,21 @@ async function listProducts({
   const where = {};
   const options = {};
 
-  // Mostrar unicamente productos activos en la tienda
   if (activeOnly) {
     where.active = true;
   }
 
-  // Busqueda por nombre, marca o descripcion
   if (q) {
     const escaped = q.replace(/[\\%_]/g, '\\$&');
     const search = `%${escaped}%`;
 
     where[Op.or] = [
-      { name: { [Op.iLike]: search } },
-      { brand: { [Op.iLike]: search } },
-      { description: { [Op.iLike]: search } }
+      { name: { [Op.iLike || Op.like]: search } },
+      { brand: { [Op.iLike || Op.like]: search } },
+      { description: { [Op.iLike || Op.like]: search } }
     ];
   }
 
-  // Filtrar por categoria
   if (category !== null) {
     where.category_id = category;
   }
@@ -39,7 +39,6 @@ async function listProducts({
     options.where = where;
   }
 
-  // Conservar las variantes en las consultas de la API
   if (includeVariants) {
     options.include = {
       model: ProductVariant,
@@ -47,12 +46,10 @@ async function listProducts({
     };
   }
 
-  // Mantener el comportamiento anterior de la API
   if (page === null) {
     return Product.findAll(options);
   }
 
-  // Paginacion del catalogo
   const { count, rows } = await Product.findAndCountAll({
     ...options,
     distinct: true,
@@ -72,7 +69,6 @@ async function listProducts({
   };
 }
 
-// Catalogo publico
 async function listActive({
   q = '',
   category = null,
@@ -89,7 +85,6 @@ async function listActive({
   });
 }
 
-// Productos destacados de la pagina de inicio
 async function listFeatured(limit = 4) {
   const result = await listActive({
     page: 1,
@@ -99,7 +94,6 @@ async function listFeatured(limit = 4) {
   return result.products;
 }
 
-// Categorias que tienen productos activos
 async function listCategories() {
   const categories = await Product.findAll({
     attributes: ['category_id'],
@@ -117,7 +111,7 @@ async function listCategories() {
   return categories.map(item => item.category_id);
 }
 
-// Detalle publico de un producto activo con sus variantes activas e inventario
+// Detalle público de un producto activo con sus variantes activas e inventario
 async function getProductDetail(id) {
   return Product.findOne({
     where: {
@@ -137,10 +131,125 @@ async function getProductDetail(id) {
   });
 }
 
+// ==========================================
+// Métodos para Administración / Panel (F8) y API
+// ==========================================
+
+async function findAll(options = {}) {
+  const where = {};
+  if (options.activeOnly) {
+    where.active = true;
+  }
+
+  const queryOptions = {
+    where,
+    order: [['id', 'ASC']]
+  };
+
+  if (options.includeVariants) {
+    queryOptions.include = {
+      model: ProductVariant,
+      as: 'variants'
+    };
+  }
+
+  return await Product.findAll(queryOptions);
+}
+
+async function findById(id, options = {}) {
+  const queryOptions = {};
+  if (options.includeVariants) {
+    queryOptions.include = {
+      model: ProductVariant,
+      as: 'variants'
+    };
+  }
+  return await Product.findByPk(id, queryOptions);
+}
+
+async function create(data) {
+  const priceNum = Number(data.price);
+  const categoryId = (data.category_id !== undefined && data.category_id !== '' && data.category_id !== null)
+    ? Number(data.category_id)
+    : null;
+
+  return await Product.create({
+    name: typeof data.name === 'string' ? data.name.trim() : '',
+    brand: typeof data.brand === 'string' && data.brand.trim() ? data.brand.trim() : 'Stride-Co',
+    category_id: Number.isInteger(categoryId) ? categoryId : null,
+    price: Number.isFinite(priceNum) ? priceNum : 0,
+    description: typeof data.description === 'string' ? data.description.trim() : '',
+    active: data.active === 'on' || data.active === true || data.active === 'true'
+  });
+}
+
+async function update(id, data, options = {}) {
+  const product = await Product.findByPk(id);
+  if (!product) return null;
+
+  const updateFields = {};
+
+  if (data.name !== undefined) {
+    updateFields.name = typeof data.name === 'string' ? data.name.trim() : product.name;
+  }
+  if (data.brand !== undefined) {
+    updateFields.brand = typeof data.brand === 'string' ? data.brand.trim() : product.brand;
+  }
+  if (data.category_id !== undefined) {
+    if (data.category_id === '' || data.category_id === null) {
+      updateFields.category_id = null;
+    } else {
+      const catNum = Number(data.category_id);
+      if (Number.isInteger(catNum)) {
+        updateFields.category_id = catNum;
+      }
+    }
+  }
+  if (data.price !== undefined) {
+    const priceNum = Number(data.price);
+    if (Number.isFinite(priceNum)) {
+      updateFields.price = priceNum;
+    }
+  }
+  if (data.description !== undefined) {
+    updateFields.description = typeof data.description === 'string' ? data.description.trim() : product.description;
+  }
+  if (data.active !== undefined) {
+    updateFields.active = data.active === 'on' || data.active === true || data.active === 'true';
+  }
+
+  await product.update(updateFields);
+
+  if (options.includeVariants) {
+    return await findById(id, { includeVariants: true });
+  }
+
+  return product;
+}
+
+async function toggleActive(id) {
+  const product = await Product.findByPk(id);
+  if (!product) return null;
+  return await product.update({ active: !product.active });
+}
+
+async function destroy(id) {
+  const product = await findById(id);
+  if (!product) return null;
+  await product.destroy();
+  return product;
+}
+
 module.exports = {
   listProducts,
   listActive,
   listFeatured,
   listCategories,
-  getProductDetail
+  getProductDetail,
+  findAll,
+  findById,
+  create,
+  update,
+  toggleActive,
+  destroy
 };
