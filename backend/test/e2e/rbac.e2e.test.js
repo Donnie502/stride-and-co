@@ -196,13 +196,13 @@ describe('RBAC E2E', () => {
       expect(delRes.body).toEqual({ message: en.auth.forbidden });
     });
 
-    test('admin recibe 403 al intentar actualizar o borrar una order de otro usuario', async () => {
+    test('admin puede actualizar la order de otro usuario (:update:any) pero recibe 403 al borrarla', async () => {
       const putRes = await api
         .put(`/api/orders/${userOrder._id}`)
         .set(auth(tokens.admin))
         .send({ paymentMethod: 'CASH' });
-      expect(putRes.statusCode).toBe(403);
-      expect(putRes.body).toEqual({ message: en.auth.forbidden });
+      expect(putRes.statusCode).toBe(200);
+      expect(putRes.body.data.paymentMethod).toBe('CASH');
 
       const delRes = await api
         .delete(`/api/orders/${userOrder._id}`)

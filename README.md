@@ -229,7 +229,7 @@ El middleware `authenticate` verifica el JWT. Después `authorize(recurso, accio
 
 ### Matriz RBAC
 
-✓ = permiso concedido; — = no concedido. La matriz corresponde a `backend/seeders/rbac.js` (34 permisos distintos, 57 asignaciones).
+✓ = permiso concedido; — = no concedido. La matriz corresponde a `backend/seeders/rbac.js` (35 permisos distintos, 58 asignaciones).
 
 | Permission.key | admin | seller | user |
 |---|:---:|:---:|:---:|
@@ -241,6 +241,7 @@ El middleware `authenticate` verifica el JWT. Después `authorize(recurso, accio
 | `orders:read:own` | ✓ | ✓ | ✓ |
 | `orders:read:any` | ✓ | ✓ | — |
 | `orders:update:own` | ✓ | ✓ | ✓ |
+| `orders:update:any` | ✓ | — | — |
 | `orders:delete:own` | ✓ | ✓ | ✓ |
 | `users:read:any` | ✓ | — | — |
 | `users:create:any` | ✓ | — | — |
@@ -334,7 +335,7 @@ Todas las rutas de los ocho recursos requieren JWT y el permiso indicado. Las ex
 | GET | `/api/orders` | `orders:read:any` | Listar órdenes. |
 | GET | `/api/orders/:id` | `orders:read:own` / `orders:read:any` | Consultar una orden por ID según alcance. |
 | POST | `/api/orders` | `orders:create:any` | Crear una orden. |
-| PUT | `/api/orders/:id` | `orders:update:own` | Actualizar una orden propio/a. |
+| PUT | `/api/orders/:id` | `orders:update:own` / `orders:update:any` | Actualizar una orden por ID según alcance. |
 | DELETE | `/api/orders/:id` | `orders:delete:own` | Eliminar una orden propio/a. |
 
 ### Códigos HTTP
