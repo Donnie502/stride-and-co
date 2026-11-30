@@ -6,7 +6,7 @@
     "duplicate": "A record with this value already exists",
     "notFound": "Not found",
     "internal": "Internal server error",
-    "invalidBody": "Request body must be an object with data",
+    "invalidBody": "The request body must be an object with data",
     "edit": "Edit",
     "deactivate": "Deactivate",
     "activate": "Activate",
@@ -16,9 +16,10 @@
     "backToStore": "Back to store"
   },
   "auth": {
-    "loginTitle": "Sign in",
-    "loginSubtitle": "Admin panel access",
-    "loginDescription": "Sign in with your admin account.",
+    "loginTitle": "Log In",
+    "login": "Log in",
+    "loginSubtitle": "Access to administrative panel",
+    "loginDescription": "Sign in with your administrator account.",
     "email": "Email address",
     "password": "Password",
     "submit": "Sign in to admin",
@@ -202,6 +203,95 @@
         "updated": "Product updated successfully.",
         "statusChanged": "Product status updated."
       }
+    },
+    "dashboard": {
+      "status": {
+        "PENDING": "Pending",
+        "PAID": "Paid",
+        "SHIPPED": "Shipped",
+        "DELIVERED": "Delivered",
+        "CANCELLED": "Cancelled"
+      },
+      "title": "Dashboard",
+      "meta_description": "Stride-Co admin overview: products, variants, units and recent orders.",
+      "stats": {
+        "products": "Products",
+        "variants": "Variants",
+        "units": "Units in stock",
+        "orders": "Orders"
+      },
+      "recent_orders": "Recent orders",
+      "col": {
+        "order": "Order",
+        "total": "Total",
+        "status": "Status"
+      },
+      "empty_orders": "No orders yet.",
+      "quick_actions": "Quick actions",
+      "manage_products": "Manage products",
+      "check_inventory": "Check inventory",
+      "manage_orders": "Manage orders"
+    },
+    "common": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "variants": {
+      "title": "Variants",
+      "meta_description": "Stride-Co product variants: SKU, size, color and related product.",
+      "note": "SQL · ProductVariant — SKU, color, size and related product.",
+      "col": {
+        "sku": "SKU",
+        "product": "Product",
+        "size": "Size",
+        "color": "Color"
+      }
+    },
+    "inventory": {
+      "title": "Inventory",
+      "meta_description": "Stride-Co inventory: stock, reserved and available units per variant.",
+      "note": "SQL · Inventory — stock and reserved units per variant.",
+      "col": {
+        "sku": "SKU",
+        "product": "Product",
+        "stock": "Stock",
+        "reserved": "Reserved",
+        "available": "Available"
+      }
+    },
+    "customers": {
+      "title": "Customers",
+      "meta_description": "Stride-Co customers with their addresses and orders.",
+      "note": "MongoDB · customers — customer and embedded addresses; numeric reference to the SQL user.",
+      "col": {
+        "customer": "Customer",
+        "email": "Email",
+        "phone": "Phone",
+        "addresses": "Addresses",
+        "orders": "Orders"
+      }
+    },
+    "users": {
+      "title": "Users",
+      "meta_description": "Stride-Co internal users with their assigned role.",
+      "note": "SQL · User — internal users, authentication and assigned role.",
+      "col": {
+        "id": "ID",
+        "user": "User",
+        "email": "Email",
+        "role": "Role",
+        "status": "Status"
+      }
+    },
+    "roles": {
+      "title": "Roles & permissions",
+      "meta_description": "Stride-Co roles and permissions (many-to-many).",
+      "note": "SQL · Role / Permission / Role_Permission — many-to-many relationship.",
+      "col": {
+        "role": "Role",
+        "description": "Description",
+        "permissions": "Permissions"
+      }
     }
   },
   "layout": {
@@ -222,6 +312,7 @@
       "myOrders": "My orders"
     },
     "admin": {
+      "defaultTitle": "Admin panel",
       "panel": "Admin panel",
       "nav_label": "Panel navigation",
       "breadcrumb": "Stride-Co / Administration",
@@ -229,7 +320,12 @@
       "products": "Products",
       "orders": "Orders",
       "view_store": "View store",
-      "logout": "Sign out"
+      "logout": "Sign out",
+      "customers": "Customers",
+      "users": "Users",
+      "roles": "Roles & permissions",
+      "variants": "Variants",
+      "inventory": "Inventory"
     },
     "flash": {
       "close": "Close"
@@ -272,6 +368,10 @@
       "running": "Running",
       "urban": "Urban"
     }
+  },
+  "nav": {
+    "myOrders": "My orders",
+    "admin": "Admin"
   },
   "errors": {
     "400": {

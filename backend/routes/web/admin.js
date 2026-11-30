@@ -1,50 +1,75 @@
+'use strict';
+
 const express = require('express');
-const router = express.Router();
-const { authenticate } = require('../../middlewares/authenticate');
-const { authorize } = require('../../middlewares/authorize');
+const authenticateModule = require('../../middlewares/authenticate');
+const authorizeModule = require('../../middlewares/authorize');
+const adminController = require('../../controllers/web/admin');
+const sections = require('../../controllers/web/adminSections');
 const productsWebController = require('../../controllers/web/products');
 
-// F8: Administración de productos
+// Acepta tanto `module.exports = fn` como `module.exports = { fn }`.
+const authenticate = authenticateModule.authenticate || authenticateModule;
+const authorize = authorizeModule.authorize || authorizeModule;
+
+const router = express.Router();
+
+// F7 Dashboard: GET /admin
 router.get(
-  '/admin/products',
+  '/',
+  authenticate,
+  authorize('products', 'read', 'any'),
+  authorize('orders', 'read', 'any'),
+  adminController.dashboard
+);
+
+// F8: Administración de productos (SSR) -> /admin/products...
+router.get(
+  '/products',
   authenticate,
   authorize('products', 'read', 'any'),
   productsWebController.listProducts
 );
 
 router.get(
-  '/admin/products/new',
+  '/products/new',
   authenticate,
   authorize('products', 'create', 'any'),
   productsWebController.showCreateForm
 );
 
 router.post(
-  '/admin/products',
+  '/products',
   authenticate,
   authorize('products', 'create', 'any'),
   productsWebController.createProduct
 );
 
 router.get(
-  '/admin/products/:id/edit',
+  '/products/:id/edit',
   authenticate,
   authorize('products', 'update', 'any'),
   productsWebController.showEditForm
 );
 
 router.post(
-  '/admin/products/:id',
+  '/products/:id',
   authenticate,
   authorize('products', 'update', 'any'),
   productsWebController.updateProduct
 );
 
 router.post(
-  '/admin/products/:id/delete',
+  '/products/:id/delete',
   authenticate,
   authorize('products', 'delete', 'any'),
   productsWebController.deleteProduct
 );
+
+// Pantallas de lectura secundarias del panel -> /admin/...
+router.get('/variants', authenticate, authorize('variants', 'read', 'any'), sections.variants);
+router.get('/inventory', authenticate, authorize('inventory', 'read', 'any'), sections.inventory);
+router.get('/customers', authenticate, authorize('customers', 'read', 'any'), sections.customers);
+router.get('/users', authenticate, authorize('users', 'read', 'any'), sections.users);
+router.get('/roles', authenticate, authorize('roles', 'read', 'any'), sections.roles);
 
 module.exports = router;

@@ -89,7 +89,6 @@ app.use(async (req, res, next) => {
 
 app.use('/', indexWebRouter);
 app.use('/', authWebRouter);
-app.use('/', adminWebRouter);
 app.use('/health', indexRouter);
 app.use('/api/auth', authRouter);
 app.use('/api/users', usersRouter);
@@ -100,6 +99,7 @@ app.use('/api/permissions', permissionsRouter);
 app.use('/api/products', productsRouter);
 app.use('/api/customers', customersRouter);
 app.use('/api/orders', ordersRouter);
+app.use('/admin', adminWebRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {

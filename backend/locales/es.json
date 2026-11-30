@@ -17,6 +17,7 @@
   },
   "auth": {
     "loginTitle": "Iniciar sesión",
+    "login": "Iniciar sesión",
     "loginSubtitle": "Acceso al panel administrativo",
     "loginDescription": "Ingresa con tu cuenta de administrador.",
     "email": "Correo electrónico",
@@ -190,7 +191,7 @@
         "active": "Producto activo en catálogo"
       },
       "errors": {
-        "nameRequired": "EEl nombre del producto es obligatorio y debe ser texto",
+        "nameRequired": "El nombre del producto es obligatorio y debe ser texto",
         "brandInvalid": "La marca debe ser un texto válido.",
         "priceInvalid": "El precio debe ser un número válido mayor o igual a 0.",
         "descriptionInvalid": "La descripción debe ser un texto válido.",
@@ -201,6 +202,95 @@
         "created": "Producto registrado correctamente.",
         "updated": "Producto actualizado correctamente.",
         "statusChanged": "El estado del producto ha sido cambiado."
+      }
+    },
+    "dashboard": {
+      "status": {
+        "PENDING": "Pendiente",
+        "PAID": "Pagado",
+        "SHIPPED": "Enviado",
+        "DELIVERED": "Entregado",
+        "CANCELLED": "Cancelado"
+      },
+      "title": "Dashboard",
+      "meta_description": "Resumen del panel administrativo de Stride-Co: productos, variantes, unidades y pedidos recientes.",
+      "stats": {
+        "products": "Productos",
+        "variants": "Variantes",
+        "units": "Unidades en stock",
+        "orders": "Pedidos"
+      },
+      "recent_orders": "Pedidos recientes",
+      "col": {
+        "order": "Pedido",
+        "total": "Total",
+        "status": "Estado"
+      },
+      "empty_orders": "Aún no hay pedidos.",
+      "quick_actions": "Acciones rápidas",
+      "manage_products": "Gestionar productos",
+      "check_inventory": "Revisar inventario",
+      "manage_orders": "Gestionar pedidos"
+    },
+    "common": {
+      "active": "Activo",
+      "inactive": "Inactivo"
+    },
+    "variants": {
+      "title": "Variantes",
+      "meta_description": "Variantes de producto de Stride-Co: SKU, talla, color y producto relacionado.",
+      "note": "SQL · ProductVariant — SKU, color, talla y producto relacionado.",
+      "col": {
+        "sku": "SKU",
+        "product": "Producto",
+        "size": "Talla",
+        "color": "Color"
+      }
+    },
+    "inventory": {
+      "title": "Inventario",
+      "meta_description": "Inventario de Stride-Co: existencias, unidades reservadas y disponibles por variante.",
+      "note": "SQL · Inventory — existencias y unidades reservadas por variante.",
+      "col": {
+        "sku": "SKU",
+        "product": "Producto",
+        "stock": "Stock",
+        "reserved": "Reservado",
+        "available": "Disponible"
+      }
+    },
+    "customers": {
+      "title": "Clientes",
+      "meta_description": "Clientes de Stride-Co con sus direcciones y pedidos.",
+      "note": "MongoDB · customers — cliente y direcciones embebidas; referencia numérica al usuario SQL.",
+      "col": {
+        "customer": "Cliente",
+        "email": "Correo",
+        "phone": "Teléfono",
+        "addresses": "Direcciones",
+        "orders": "Pedidos"
+      }
+    },
+    "users": {
+      "title": "Usuarios",
+      "meta_description": "Usuarios internos de Stride-Co con su rol asociado.",
+      "note": "SQL · User — usuarios internos, autenticación y rol asociado.",
+      "col": {
+        "id": "ID",
+        "user": "Usuario",
+        "email": "Correo",
+        "role": "Rol",
+        "status": "Estado"
+      }
+    },
+    "roles": {
+      "title": "Roles y permisos",
+      "meta_description": "Roles y permisos de Stride-Co (relación muchos a muchos).",
+      "note": "SQL · Role / Permission / Role_Permission — relación muchos a muchos.",
+      "col": {
+        "role": "Rol",
+        "description": "Descripción",
+        "permissions": "Permisos"
       }
     }
   },
@@ -222,6 +312,7 @@
       "myOrders": "Mis pedidos"
     },
     "admin": {
+      "defaultTitle": "Panel administrativo",
       "panel": "Panel administrativo",
       "nav_label": "Navegación del panel",
       "breadcrumb": "Stride-Co / Administración",
@@ -229,7 +320,12 @@
       "products": "Productos",
       "orders": "Pedidos",
       "view_store": "Ver tienda",
-      "logout": "Cerrar sesión"
+      "logout": "Cerrar sesión",
+      "customers": "Clientes",
+      "users": "Usuarios",
+      "roles": "Roles y permisos",
+      "variants": "Variantes",
+      "inventory": "Inventario"
     },
     "flash": {
       "close": "Cerrar"
@@ -272,6 +368,10 @@
       "running": "Running",
       "urban": "Urbano"
     }
+  },
+  "nav": {
+    "myOrders": "Mis pedidos",
+    "admin": "Administrador"
   },
   "errors": {
     "400": {

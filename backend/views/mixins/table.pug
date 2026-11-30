@@ -1,14 +1,15 @@
 mixin dataTable(columns, rows, emptyMessage)
-  if !rows || rows.length === 0
-    p.text-secondary.mb-0= emptyMessage || __('common.empty')
-  else
-    .table-responsive
-      table.table.table-hover.align-middle.mb-0
-        thead.table-light
+  .table-responsive
+    table.table.table-hover.align-middle.mb-0
+      thead.table-light
+        tr
+          each col in columns
+            th(scope='col' class=col.class || '')= col.label
+      tbody
+        if !rows || rows.length === 0
           tr
-            each col in columns
-              th(scope='col' class=col.class || '')= col.label
-        tbody
+            td.text-center.text-secondary.py-4(colspan=columns.length)= emptyMessage || __('layout.table.empty')
+        else
           each row in rows
             tr
               each col in columns
@@ -17,3 +18,19 @@ mixin dataTable(columns, rows, emptyMessage)
                     = col.render(row)
                   else
                     = row[col.key]
+
+//- Tabla con filas escritas en la vista (permite <code>, <strong>, badges...).
+//- Uso: +tableShell(['A','B'], rows.length > 0, 'Sin registros') y las <tr> como bloque.
+mixin tableShell(headers, hasRows, emptyMessage)
+  .table-responsive
+    table.table.table-hover.align-middle.mb-0
+      thead.table-light
+        tr
+          each h in headers
+            th(scope='col')= h
+      tbody
+        if hasRows
+          block
+        else
+          tr
+            td.text-center.text-secondary.py-4(colspan=headers.length)= emptyMessage || __('layout.table.empty')

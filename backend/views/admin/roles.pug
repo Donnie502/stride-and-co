@@ -1,0 +1,13 @@
+extends ../layouts/admin
+include ../mixins/table
+
+block content
+  p.tiny= __('admin.roles.note')
+  +tableShell([__('admin.roles.col.role'), __('admin.roles.col.description'), __('admin.roles.col.permissions')], roles.length > 0)
+    each r in roles
+      tr
+        td: strong= r.name
+        td= r.description
+        td
+          each perm in r.permissions
+            span.badge.text-bg-light.border.me-1= perm

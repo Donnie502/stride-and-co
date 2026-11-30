@@ -70,11 +70,12 @@ html(lang=locale || 'es')
                 a.nav-link(href=(locals.withLang ? locals.withLang('/admin/inventory') : '/admin/inventory') class=(currentPath && currentPath.startsWith('/admin/inventory') ? 'active' : ''))
                   i.bi.bi-stack.me-2
                   span= __('admin.nav.inventory') || 'Inventario'
-            if can && can('orders', 'read', 'any')
-              li.nav-item
-                a.nav-link(href=(locals.withLang ? locals.withLang('/admin/orders') : '/admin/orders') class=(currentPath && currentPath.startsWith('/admin/orders') ? 'active' : ''))
-                  i.bi.bi-receipt.me-2
-                  span= __('admin.nav.orders') || 'Pedidos'
+            //- Oculto hasta integrar F11
+            //- if can && can('orders', 'read', 'any')
+            //-   li.nav-item
+            //-     a.nav-link(href=(locals.withLang ? locals.withLang('/admin/orders') : '/admin/orders') class=(currentPath && currentPath.startsWith('/admin/orders') ? 'active' : ''))
+            //-       i.bi.bi-receipt.me-2
+            //-       span= __('admin.nav.orders') || 'Pedidos'
             if can && can('customers', 'read', 'any')
               li.nav-item
                 a.nav-link(href=(locals.withLang ? locals.withLang('/admin/customers') : '/admin/customers') class=(currentPath && currentPath.startsWith('/admin/customers') ? 'active' : ''))

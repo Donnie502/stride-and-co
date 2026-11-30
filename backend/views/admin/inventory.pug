@@ -1,0 +1,13 @@
+extends ../layouts/admin
+include ../mixins/table
+
+block content
+  p.tiny= __('admin.inventory.note')
+  +tableShell([__('admin.inventory.col.sku'), __('admin.inventory.col.product'), __('admin.inventory.col.stock'), __('admin.inventory.col.reserved'), __('admin.inventory.col.available')], items.length > 0)
+    each i in items
+      tr
+        td: code= i.sku
+        td= i.product
+        td= i.stock
+        td= i.reserved
+        td= i.available
