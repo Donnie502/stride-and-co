@@ -4,6 +4,7 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 const viewLocals = require('./middlewares/viewLocals');
+const { cartLocals } = require('./utils/cartCookie');
 
 const jwt = require('jsonwebtoken');
 const { secret, issuer, audience } = require('./config/jwt');
@@ -29,6 +30,7 @@ const authRouter = require('./routes/api/auth');
 const indexWebRouter = require('./routes/web/index');
 const authWebRouter = require('./routes/web/auth');
 const adminWebRouter = require('./routes/web/admin');
+const cartWebRouter = require('./routes/web/cart');
 
 var app = express();
 
@@ -44,6 +46,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
+app.use(cartLocals);
 app.get('/dev/store', (req, res, next) => {
   if (req.app.get('env') !== 'development') return next();
 
@@ -93,6 +96,7 @@ app.use(async (req, res, next) => {
 
 app.use('/', indexWebRouter);
 app.use('/', authWebRouter);
+app.use('/cart', cartWebRouter);
 app.use('/health', indexRouter);
 app.use('/api/auth', authRouter);
 app.use('/api/users', usersRouter);
