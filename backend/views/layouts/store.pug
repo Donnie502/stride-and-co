@@ -29,7 +29,7 @@ html(lang=locale || 'es')
                   = __('layout.store.' + item.key)
                   if item.badge
                     |
-                    span.badge.text-bg-dark= cartCount
+                    span.badge.text-bg-dark.ms-1= cartCount
 
             if currentUser && sections.orders && allow('orders', 'read', 'own')
               li.nav-item

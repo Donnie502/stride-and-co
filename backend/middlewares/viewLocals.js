@@ -9,7 +9,7 @@ function viewLocals(req, res, next) {
 
   // Habilitar cada enlace cuando su funcionalidad se integre.
   res.locals.webSections = {
-    cart: false,
+    cart: true,
     orders: false,
     admin: true
   };

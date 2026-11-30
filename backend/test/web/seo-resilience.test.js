@@ -323,8 +323,10 @@ describe('Resiliencia de navegacion', () => {
 
       expect(res.status).toBe(200);
 
+      expect(res.text).toContain(`href="/cart?lang=${lang}"`);
+
       expect(res.text).not.toMatch(
-        /href="\/(?:cart|my\/orders|admin)(?:[/?"]|$)/
+        /href="\/(?:my\/orders|admin)(?:[/?"]|$)/
       );
 
       expect(res.text).toContain(
@@ -380,8 +382,10 @@ describe('Resiliencia de navegacion', () => {
         `action="/logout?lang=${lang}"`
       );
 
+      expect(res.text).toContain(`href="/cart?lang=${lang}"`);
+
       expect(res.text).not.toMatch(
-        /href="\/(?:cart|my\/orders)(?:[/?"]|$)/
+        /href="\/(?:my\/orders)(?:[/?"]|$)/
       );
     }
   );
@@ -582,7 +586,7 @@ describe('Integracion final SSR', () => {
       );
 
       expect(html.includes('href="/admin?lang=es"')).toBe(visible);
-      expect(html).not.toContain('href="/cart?');
+      expect(html).toContain('href="/cart?lang=es"');
       expect(html).not.toContain('href="/my/orders?');
     }
   );

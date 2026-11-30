@@ -1,0 +1,89 @@
+extends ../layouts/store
+
+block content
+  .container.py-4.py-lg-5
+    .d-flex.flex-wrap.justify-content-between.align-items-center.gap-3.mb-4
+      h1.fw-bold.mb-0= __('store.cart.title')
+      a.btn.btn-outline-dark(href=withLang('/products'))
+        i.bi.bi-arrow-left.me-2(aria-hidden='true')
+        = __('store.cart.continueShopping')
+
+    if notice
+      .alert.alert-success(role='status')= __('store.cart.' + notice)
+    if formError
+      .alert.alert-danger(role='alert')= formError
+    if detail.removed.length
+      .alert.alert-warning(role='status')= __('store.cart.unavailableRemoved')
+    if detail.items.some(item => item.adjusted)
+      .alert.alert-warning(role='status')= __('store.cart.stockAdjusted')
+
+    if attempt && attempt.kind === 'add'
+      .card.p-3.mb-4
+        h2.h5= __('store.cart.retryAdd')
+        form(method='post', action=withLang('/cart/items'))
+          .row.g-3.align-items-end
+            .col-sm-4
+              label.form-label(for='retryVariant')= __('store.cart.variantId')
+              input#retryVariant.form-control(type='text', inputmode='numeric', name='variantId', value=attempt.variantId, required)
+            .col-sm-4
+              label.form-label(for='retryQuantity')= __('store.cart.quantity')
+              input#retryQuantity.form-control(type='text', inputmode='numeric', name='quantity', value=attempt.quantity, required)
+            .col-sm-4
+              button.btn.btn-dark.w-100(type='submit')= __('store.detail.addToCart')
+
+    if !detail.items.length
+      .card.text-center.p-4.p-md-5
+        i.bi.bi-bag.display-5.text-secondary.mb-3(aria-hidden='true')
+        h2.h4= __('store.cart.empty')
+        p.text-secondary= __('store.cart.emptyDescription')
+        a.btn.btn-dark.align-self-center(href=withLang('/products'))= __('store.cart.continueShopping')
+    else
+      .row.g-4
+        .col-lg-8
+          each item in detail.items
+            - var failed = attempt && attempt.kind === 'update' && Number(attempt.variantId) === item.variantId
+            article.card.p-3.mb-3
+              .d-flex.flex-wrap.justify-content-between.gap-2.mb-3
+                div
+                  h2.h5.fw-bold.mb-1= item.name
+                  p.small.text-secondary.mb-1= __('store.cart.sku') + ': ' + item.sku
+                  p.small.text-secondary.mb-1= __('store.cart.size') + ': ' + item.size + ' · ' + __('store.cart.color') + ': ' + item.color
+                  p.small.mb-0= __('store.cart.available') + ': ' + item.available
+                .text-end
+                  p.small.text-secondary.mb-1= __('store.cart.unitPrice')
+                  strong= formatCents(item.unitPriceCents)
+              if item.adjusted
+                p.text-warning-emphasis.small= __('store.cart.stockAdjusted')
+              .d-flex.flex-wrap.align-items-end.justify-content-between.gap-3
+                form(method='post', action=withLang('/cart/items/' + item.variantId))
+                  label.form-label(for='quantity-' + item.variantId)= __('store.cart.quantity')
+                  .d-flex.flex-wrap.gap-2
+                    if failed
+                      input.form-control(type='text', inputmode='numeric', id='quantity-' + item.variantId, name='quantity', value=attempt.quantity, aria-invalid='true', style='width: 95px', required)
+                    else
+                      input.form-control(type='number', id='quantity-' + item.variantId, name='quantity', min='0', max=item.available, step='1', value=item.quantity, style='width: 95px', required)
+                    button.btn.btn-outline-dark(type='submit')= __('store.cart.update')
+                form(method='post', action=withLang('/cart/items/' + item.variantId + '/delete'))
+                  button.btn.btn-outline-danger(type='submit')
+                    i.bi.bi-trash.me-1(aria-hidden='true')
+                    = __('store.cart.remove')
+                .ms-auto.text-end
+                  p.small.text-secondary.mb-0= __('store.cart.lineTotal')
+                  strong.fs-5= formatCents(item.lineTotalCents)
+        .col-lg-4
+          aside.card.p-4
+            h2.h5.fw-bold.mb-3= __('store.cart.summary')
+            .d-flex.justify-content-between.gap-2.mb-2
+              span= __('store.cart.totalItems')
+              strong= detail.totalItems
+            .d-flex.justify-content-between.gap-2.mb-2
+              span= __('store.cart.subtotal')
+              strong= formatCents(detail.subtotalCents)
+            .d-flex.justify-content-between.gap-2.mb-2
+              span= __('store.cart.shipping')
+              strong= formatCents(detail.shippingCents)
+            hr
+            .d-flex.justify-content-between.gap-2.fs-5.fw-bold
+              span= __('store.cart.total')
+              strong= formatCents(detail.totalCents)
+            p.small.text-secondary.mt-3.mb-0= __('store.cart.demoNote')
