@@ -1,4 +1,14 @@
 const request = require('supertest');
+jest.mock('../../services/accessControl', () => ({
+  ...jest.requireActual('../../services/accessControl'),
+  checkPermission: jest.fn(({ roleId, resource, action, possession }) => ({
+    granted: roleId === 3 &&
+      action === 'read' &&
+      possession === 'any' &&
+      ['products', 'orders'].includes(resource)
+  }))
+}));
+
 const app = require('../../app');
 const productService = require('../../services/product.service');
 const authService = require('../../services/auth.service');
@@ -363,11 +373,15 @@ describe('Resiliencia de navegacion', () => {
       expect(res.status).toBe(200);
 
       expect(res.text).toContain(
+        `href="/admin?lang=${lang}"`
+      );
+
+      expect(res.text).toContain(
         `action="/logout?lang=${lang}"`
       );
 
       expect(res.text).not.toMatch(
-        /href="\/(?:cart|my\/orders|admin)(?:[/?"]|$)/
+        /href="\/(?:cart|my\/orders)(?:[/?"]|$)/
       );
     }
   );
@@ -497,4 +511,79 @@ describe('Correo demo por entorno', () => {
       app.set('env', previousEnv);
     }
   });
+});
+
+describe('Integracion final SSR', () => {
+  const site = 'https://stride.example.com';
+
+  test.each(['es', 'en'])(
+    'SEO del detalle de producto: %s',
+    (lang) => {
+      expect(
+        getSeoLinks('/products/12?utm_source=test', lang, site)
+      ).toEqual({
+        canonical: `${site}/products/12?lang=${lang}`,
+        es: `${site}/products/12?lang=es`,
+        en: `${site}/products/12?lang=en`
+      });
+    }
+  );
+
+  test.each([
+    '/products/0',
+    '/products/-1',
+    '/products/abc',
+    '/products/01',
+    '/products/2147483648',
+    '/admin/products/1',
+    '/cart',
+    '/my/orders'
+  ])('no genera SEO para %s', (url) => {
+    expect(getSeoLinks(url, 'es', site)).toBeNull();
+  });
+
+  test.each([
+    [true, true, true],
+    [true, false, false],
+    [false, true, false],
+    [false, false, false]
+  ])(
+    'navegacion administrativa: productos=%s pedidos=%s',
+    (products, orders, visible) => {
+      const pug = require('pug');
+      const path = require('path');
+      const viewLocals = require('../../middlewares/viewLocals');
+
+      const req = {
+        originalUrl: '/?lang=es',
+        query: { lang: 'es' },
+        getLocale: () => 'es'
+      };
+
+      const res = {
+        statusCode: 200,
+        locals: {
+          currentUser: { id: 1 },
+          can: (resource, action, possession) =>
+            action === 'read' && possession === 'any' &&
+            ((resource === 'products' && products) ||
+             (resource === 'orders' && orders))
+        }
+      };
+
+      viewLocals(req, res, () => {});
+
+      const html = pug.renderFile(
+        path.join(__dirname, '../../views/layouts/store.pug'),
+        {
+          ...res.locals,
+          __: (key) => key
+        }
+      );
+
+      expect(html.includes('href="/admin?lang=es"')).toBe(visible);
+      expect(html).not.toContain('href="/cart?');
+      expect(html).not.toContain('href="/my/orders?');
+    }
+  );
 });

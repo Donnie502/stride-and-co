@@ -234,7 +234,7 @@ describe('F3 - Detalle de producto SSR', () => {
 
     const res = await request(app).get('/products/1?lang=es');
 
-    expect(res.text).toContain('<form method="post" action="/cart/items">');
+    expect(res.text).toContain('<form method="post" action="/cart/items?lang=es">');
     expect(res.text).toContain('name="variantId"');
     expect(res.text).toContain('<input type="hidden" name="quantity" value="1">');
     expect(res.text).toContain('Agregar a la bolsa');
