@@ -44,7 +44,11 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
-app.get('/dev/store', (req, res) => res.render('dev/preview-store', { title: 'Prueba' }));
+app.get('/dev/store', (req, res, next) => {
+  if (req.app.get('env') !== 'development') return next();
+
+  return res.render('dev/preview-store', { title: 'Prueba' });
+});
 
 // Middleware global para detectar la cookie de sesión, inyectar currentUser y helper can() a Pug
 app.use(async (req, res, next) => {

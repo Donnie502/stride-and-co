@@ -28,7 +28,9 @@
     "loginSuccess": "Login successful",
     "logout": "Sign out",
     "unauthorized": "Unauthorized",
-    "forbidden": "Access denied"
+    "forbidden": "Access denied",
+    "passwordToggle": "Show or hide password",
+    "loginMetaDescription": "Sign in to Stride-Co to access your account and manage your orders."
   },
   "customers": {
     "list": "Customer list",

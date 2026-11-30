@@ -7,48 +7,49 @@ html(lang=locale || 'es')
   body.store-body
     - var path = typeof currentPath === 'string' ? currentPath : ''
     - var allow = typeof can === 'function' ? can : function () { return false }
-    - var storeNav = [{ href: '/', key: 'home' }, { href: '/products', key: 'products' }, { href: '/cart', key: 'cart', badge: true }]
+    - var sections = typeof webSections === 'object' && webSections ? webSections : {}
+    - var storeNav = [{ href: '/', key: 'home' }, { href: '/products', key: 'products' }]
+    if sections.cart
+      - storeNav.push({ href: '/cart', key: 'cart', badge: true })
 
     header.store-header
-      nav.navbar.navbar-expand-md.container.py-2(aria-label=__('layout.store.nav_label'))
-        a.brand.navbar-brand.me-4(href='/')
+      nav.navbar.navbar-expand-lg.container.py-2.px-3.px-lg-0(aria-label=__('layout.store.nav_label'))
+        a.brand.navbar-brand.me-4(href=withLang('/'))
           | STRIDE
           span -CO
           small.brand-tagline.d-block.fw-normal.text-secondary MOVE YOUR WAY
 
-        button.navbar-toggler(type='button', data-bs-toggle='collapse', data-bs-target='#storeNav', aria-controls='storeNav', aria-expanded='false', aria-label=__('layout.store.toggle'))
-          span.navbar-toggler-icon
 
-        #storeNav.collapse.navbar-collapse
-          ul.navbar-nav.me-auto.mb-2.mb-md-0
+        #storeNav.navbar-collapse.d-flex.flex-column.flex-lg-row.align-items-start.align-items-lg-center.gap-2
+          ul.navbar-nav.flex-row.flex-wrap.gap-3.me-auto.mb-2.mb-lg-0
             each item in storeNav
               - var active = item.href === '/' ? path === '/' : path.indexOf(item.href) === 0
               li.nav-item
-                a.nav-link.fw-semibold(href=item.href, class=active ? 'active' : '', aria-current=active ? 'page' : false)
+                a.nav-link.fw-semibold(href=withLang(item.href), class=active ? 'active' : '', aria-current=active ? 'page' : false)
                   = __('layout.store.' + item.key)
                   if item.badge
                     |
                     span.badge.text-bg-dark= cartCount
 
-            if currentUser
+            if currentUser && sections.orders && allow('orders', 'read', 'own')
               li.nav-item
-                a.nav-link(href='/my/orders')= __('layout.store.myOrders')
+                a.nav-link(href=withLang('/my/orders'))= __('layout.store.myOrders')
 
-          .d-flex.align-items-center.gap-2
-            a.btn.btn-sm.btn-outline-secondary(href='?lang=es') ES
-            a.btn.btn-sm.btn-outline-secondary(href='?lang=en') EN
+          .d-flex.flex-wrap.align-items-center.gap-2
+            a.btn.btn-sm.btn-outline-secondary(href=switchLang('es')) ES
+            a.btn.btn-sm.btn-outline-secondary(href=switchLang('en')) EN
 
             if !currentUser
-              a.btn.btn-sm.btn-outline-dark(href='/login')
+              a.btn.btn-sm.btn-outline-dark(href=withLang('/login'))
                 i.bi.bi-box-arrow-in-right.me-1
-                = __('auth.login') || 'Iniciar sesión'
+                = __('layout.store.login')
             else
-              if allow('orders', 'read', 'any') || allow('users', 'read', 'any')
-                a.btn.btn-sm.btn-outline-dark(href='/admin')
+              if sections.admin && allow('products', 'read', 'any') && allow('orders', 'read', 'any')
+                a.btn.btn-sm.btn-outline-dark(href=withLang('/admin'))
                   i.bi.bi-speedometer2.me-1
-                  = __('nav.admin') || 'Panel Admin'
+                  = __('layout.store.admin_panel')
 
-              form.d-inline(method='post', action='/logout')
+              form.d-inline(method='post', action=withLang('/logout'))
                 button.btn.btn-sm.btn-dark(type='submit')
                   i.bi.bi-box-arrow-right.me-1
                   = __('auth.logout')
