@@ -7,4 +7,4 @@ block content
         i.bi.bi-exclamation-triangle-fill.text-warning.display-1.mb-3
         h2.fw-bold 404 - #{title || __('common.notFound') || 'Página no encontrada'}
         p.text-secondary.my-3= __('common.notFound') || 'La página que buscas no existe o fue movida.'
-        a.btn.btn-dark.mt-2(href='/') ← #{__('common.backToStore') || 'Volver a la tienda'}
+        a.btn.btn-dark.mt-2(href=(locals.withLang ? locals.withLang('/') : '/')) ← #{__('common.backToStore') || 'Volver a la tienda'}

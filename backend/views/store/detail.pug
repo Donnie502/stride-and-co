@@ -48,7 +48,7 @@ block content
         h1.fw-bold.mt-2= product.name
 
         h3.fw-bold
-          = new Intl.NumberFormat(locale === 'es' ? 'es-MX' : 'en-US', { style: 'currency', currency: 'MXN' }).format(Number(product.price))
+          = formatMoney(product.price)
 
         if product.description
           p.text-secondary.py-3= product.description

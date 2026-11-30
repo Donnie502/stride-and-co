@@ -31,6 +31,16 @@ html(lang=locale || 'es')
         .admin-sidebar {
           position: relative !important;
           width: 100% !important;
+          overflow: visible;
+        }
+        .admin-sidebar #adminMenu .nav-link {
+          font-size: .85rem;
+          text-align: left;
+          padding: 6px 10px;
+        }
+        .admin-sidebar #adminMenu .nav-link i {
+          font-size: 1rem;
+          margin-right: .4rem !important;
         }
       }
     block head
@@ -41,17 +51,9 @@ html(lang=locale || 'es')
           a.text-white.text-decoration-none.fw-bold.fs-4(href=(locals.withLang ? locals.withLang('/admin') : '/admin'))
             | STRIDE
             span(style='color: #dfff65') -CO
-          button.btn.btn-sm.btn-outline-light.d-lg-none(
-            type='button'
-            data-bs-toggle='collapse'
-            data-bs-target='#adminMenu'
-            aria-expanded='true'
-            aria-controls='adminMenu'
-          )
-            i.bi.bi-list
         .tiny.text-uppercase.text-secondary.px-2.mb-2= __('admin.nav.sidebarTag') || 'PANEL ADMINISTRATIVO'
-        #adminMenu.collapse.show.d-lg-block
-          ul.nav.flex-column.gap-1
+        #adminMenu
+          ul.nav.flex-row.flex-lg-column.flex-wrap.gap-1
             li.nav-item
               a.nav-link(href=(locals.withLang ? locals.withLang('/admin') : '/admin') class=(currentPath === '/admin' ? 'active' : ''))
                 i.bi.bi-grid.me-2

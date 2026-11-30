@@ -1,6 +1,7 @@
 'use strict';
 
 const dashboardService = require('../../services/dashboard.service');
+const { formatMoney } = require('../../utils/format');
 
 function decimalToNumber(val) {
   if (val === null || val === undefined) return 0;
@@ -30,11 +31,8 @@ function translateStatus(status, res) {
 }
 
 function formatCurrency(amount, locale) {
-  const lang = (locale || 'es').startsWith('en') ? 'en-US' : 'es-MX';
-  return new Intl.NumberFormat(lang, {
-    style: 'currency',
-    currency: 'MXN'
-  }).format(Number(amount) || 0);
+  const lang = (locale || 'es').startsWith('en') ? 'en' : 'es';
+  return formatMoney(Number(amount) || 0, lang);
 }
 
 async function dashboard(req, res, next) {

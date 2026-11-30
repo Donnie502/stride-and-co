@@ -1,6 +1,7 @@
 'use strict';
 
 const { withLocale, getSeoLinks } = require('../utils/webUrls');
+const format = require('../utils/format');
 
 function viewLocals(req, res, next) {
   res.locals.currentPath = req.originalUrl.split('?')[0];
@@ -14,6 +15,18 @@ function viewLocals(req, res, next) {
   };
   res.locals.locale =
     typeof req.getLocale === 'function' ? req.getLocale() : 'es';
+
+  res.locals.formatMoney = (value) =>
+    format.formatMoney(value, res.locals.locale);
+
+  res.locals.formatCents = (value) =>
+    format.formatCents(value, res.locals.locale);
+
+  res.locals.formatDate = (value) =>
+    format.formatDate(value, res.locals.locale);
+
+  res.locals.formatDateTime = (value) =>
+    format.formatDateTime(value, res.locals.locale);
 
   res.locals.withLang = (url, lang = res.locals.locale) =>
     withLocale(url, lang);

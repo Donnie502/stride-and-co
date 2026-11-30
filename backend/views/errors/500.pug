@@ -7,4 +7,4 @@ block content
         i.bi.bi-bug-fill.text-danger.display-1.mb-3
         h2.fw-bold 500 - #{title || 'Error interno del servidor'}
         p.text-secondary.my-3= message || __('errors.500.message') || 'Ocurrió un inconveniente inesperado en el servidor.'
-        a.btn.btn-dark.mt-2(href='/') ← #{__('common.backToStore') || 'Volver a la tienda'}
+        a.btn.btn-dark.mt-2(href=(locals.withLang ? locals.withLang('/') : '/')) ← #{__('common.backToStore') || 'Volver a la tienda'}
