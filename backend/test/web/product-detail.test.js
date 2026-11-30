@@ -210,11 +210,12 @@ describe('F3 - Detalle de producto SSR', () => {
     expect(productService.getProductDetail).not.toHaveBeenCalled();
   });
 
-  test('oculta el botón si webSections no existe', async () => {
+  test('muestra el carrito habilitado por defecto', async () => {
     const res = await request(app).get('/products/1?lang=es');
 
-    expect(res.text).not.toContain('Agregar a la bolsa');
-    expect(res.text).not.toContain('action="/cart/items"');
+    expect(res.status).toBe(200);
+    expect(res.text).toContain('Agregar a la bolsa');
+    expect(res.text).toContain('action="/cart/items?lang=es"');
 
     // el select se sigue mostrando
     expect(res.text).toContain('name="variantId"');
@@ -226,7 +227,7 @@ describe('F3 - Detalle de producto SSR', () => {
     const res = await request(app).get('/products/1?lang=es');
 
     expect(res.text).not.toContain('Agregar a la bolsa');
-    expect(res.text).not.toContain('action="/cart/items"');
+    expect(res.text).not.toContain('action="/cart/items');
   });
 
   test('muestra el formulario de la bolsa si webSections.cart es verdadero', async () => {
