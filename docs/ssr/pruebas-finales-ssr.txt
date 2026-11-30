@@ -1,0 +1,507 @@
+========== VERSION DEL PROYECTO ==========
+7260db6 Merge pull request #46 from Donnie502/feat/ssr-admin-orders-web
+========== ESLINT ==========
+npm notice run stride-co@0.0.0 lint
+npm notice run eslint .
+Codigo de salida: 0
+========== PRUEBAS JEST ==========
+npm notice run stride-co@0.0.0 test
+npm notice run node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --testPathIgnorePatterns=test/e2e
+GET /cart?lang=es 200 146.633 ms - 3042
+GET /cart?lang=en 200 41.246 ms - 2983
+POST /cart/items?lang=es 302 6.039 ms - 48
+GET /cart?notice=added&lang=es 200 47.594 ms - 4756
+GET /?lang=es 200 24.411 ms - 3220
+POST /cart/items?lang=en 302 0.436 ms - 48
+GET /cart?notice=added&lang=en 200 27.517 ms - 4677
+GET /?lang=en 200 17.807 ms - 3136
+POST /cart/items?lang=es 302 0.598 ms - 48
+POST /cart/items?lang=es 302 0.507 ms - 48
+GET /cart?lang=es 200 27.658 ms - 4640
+POST /cart/items/10?lang=es 302 0.632 ms - 50
+GET /cart?lang=es 200 30.490 ms - 4640
+POST /cart/items/10/delete?lang=es 302 0.570 ms - 50
+GET /cart?lang=es 200 22.842 ms - 3042
+POST /cart/items/10?lang=es 302 0.558 ms - 50
+POST /cart/items?lang=es 400 22.171 ms - 3920
+POST /cart/items?lang=es 400 24.014 ms - 3921
+POST /cart/items?lang=es 400 26.146 ms - 3922
+POST /cart/items?lang=es 400 24.427 ms - 3921
+POST /cart/items?lang=es 400 21.508 ms - 3922
+POST /cart/items/10?lang=en 400 25.154 ms - 4722
+POST /cart/items?lang=es 404 21.025 ms - 2832
+POST /cart/items/10?lang=es 404 15.414 ms - 2838
+POST /cart/items/10/delete?lang=es 404 13.510 ms - 2852
+PASS test/web/cart.test.js
+  ● Console
+
+    console.log
+      app conectada a la base de datos: stride_co_test en el host: 127.0.0.1:5432
+
+      at Object.log (config/sequelize.js:28:9)
+
+GET /cart?lang=es 200 24.980 ms - 4666
+GET /cart?lang=es 200 25.105 ms - 3042
+GET /cart?lang=es 200 28.341 ms - 4842
+GET /cart?lang=en 200 24.092 ms - 3087
+POST /cart/items?lang=es 302 0.452 ms - 48
+GET /?lang=es 200 105.503 ms - 3220
+GET /?lang=en 200 29.856 ms - 3136
+GET /products?q=Runner&category=1&page=2&lang=es 200 37.188 ms - 4495
+GET /login?lang=en 200 13.349 ms - 2642
+POST /login?lang=es 302 4.270 ms - 48
+POST /login?lang=es 302 0.319 ms - 31
+POST /logout?lang=es 302 0.349 ms - 31
+POST /logout?lang=en 302 0.228 ms - 31
+GET /?lang=es 200 22.139 ms - 3220
+GET /?lang=en 200 24.974 ms - 3136
+GET /?lang=es 200 22.665 ms - 3220
+GET /?lang=en 200 25.946 ms - 3136
+GET /products?lang=es 200 29.519 ms - 3885
+GET /products?lang=en 200 25.080 ms - 3790
+GET /login?lang=es 200 9.680 ms - 2720
+GET /login?lang=en 200 8.822 ms - 2642
+POST /login?lang=es 400 11.250 ms - 2855
+POST /login?lang=en 400 8.885 ms - 2770
+GET /?lang=es 200 18.504 ms - 3220
+GET /?lang=en 200 16.440 ms - 3136
+GET /?lang=es 200 18.253 ms - 3396
+GET /?lang=en 200 18.118 ms - 3306
+GET /dev/store?lang=es 404 12.944 ms - 2803
+GET /dev/store?lang=es 404 13.888 ms - 2803
+GET /?lang=es 200 17.789 ms - 3529
+GET /?lang=en 200 14.755 ms - 3445
+GET /products?q=Runner&category=1&page=2&lang=es&utm_source=test 200 28.063 ms - 5032
+GET /login?lang=es 200 10.625 ms - 2720
+GET /no-existe 404 12.046 ms - 2691
+GET /products?page=0 400 12.427 ms - 2795
+GET /?lang=en 200 18.343 ms - 3136
+GET /login?lang=en 200 11.417 ms - 3002
+GET /login?lang=en 200 7.710 ms - 2642
+GET /login?lang=en 200 7.539 ms - 2642
+POST /login?lang=en 400 7.559 ms - 2770
+PASS test/web/seo-resilience.test.js
+  ● Console
+
+    console.log
+      app conectada a la base de datos: stride_co_test en el host: 127.0.0.1:5432
+
+      at Object.log (config/sequelize.js:28:9)
+
+GET /admin?lang=es 302 0.978 ms - 68
+GET /admin?lang=en 302 0.389 ms - 68
+GET /products?page=0&lang=es 400 15.442 ms - 2861
+GET /products?page=0&lang=en 400 11.552 ms - 2795
+GET /pagina-inexistente?lang=es 404 14.832 ms - 2775
+GET /pagina-inexistente?lang=en 404 13.040 ms - 2709
+GET /admin/orders?lang=en 302 2.576 ms - 77
+GET /admin/orders/6749a1000000000000000001?lang=en 302 0.570 ms - 104
+POST /admin/orders/6749a1000000000000000001/status 302 3.605 ms - 93
+GET /admin/orders 403 98.535 ms - 2811
+GET /admin/orders/6749a1000000000000000001 403 20.754 ms - 2861
+GET /admin/orders?lang=es&status=PENDING 200 39.788 ms - 4792
+GET /admin/orders?lang=en&status=PENDING 200 30.286 ms - 4747
+GET /admin/orders?status=LOST 400 14.477 ms - 2881
+GET /admin/orders?status=PAID&status=PENDING 400 13.882 ms - 2919
+GET /admin/orders?status%5B%24ne%5D=PAID 400 14.100 ms - 2903
+GET /admin/orders?lang=es 200 23.242 ms - 4406
+GET /admin/orders/6749a1000000000000000001?lang=es 200 34.799 ms - 6196
+GET /admin/orders/6749a1000000000000000001?lang=en 200 31.701 ms - 6119
+GET /admin/orders/6749a1000000000000000001 200 27.591 ms - 5374
+POST /admin/orders/6749a1000000000000000001/status?lang=es 403 12.795 ms - 2931
+POST /admin/orders/6749a1000000000000000001/status?lang=es 403 14.485 ms - 2931
+POST /admin/orders/6749a1000000000000000001/status?lang=es 302 0.711 ms - 90
+GET /admin/orders/6749a1000000000000000001?success=statusChanged&lang=es 200 37.239 ms - 6345
+POST /admin/orders/6749a1000000000000000001/status?lang=es 400 35.121 ms - 6436
+POST /admin/orders/6749a1000000000000000001/status?lang=es 400 32.360 ms - 6834
+PASS test/web/admin-orders.test.js
+  ● Console
+
+    console.log
+      app conectada a la base de datos: stride_co_test en el host: 127.0.0.1:5432
+
+      at Object.log (config/sequelize.js:28:9)
+
+GET /admin/orders/6749a1000000000000000001 404 13.341 ms - 2854
+POST /admin/orders/6749a1000000000000000001/status?lang=es 404 15.837 ms - 2932
+GET /admin/orders/abc 400 16.434 ms - 2869
+GET /admin 302 2.720 ms - 48
+GET /admin 403 125.195 ms - 2797
+GET /admin?lang=es 200 43.671 ms - 5401
+GET /admin?lang=en 200 27.892 ms - 5335
+GET /admin?lang=es 200 24.997 ms - 4628
+GET /admin?lang=es 403 14.358 ms - 2853
+GET /admin?lang=es 403 14.527 ms - 2853
+GET /admin?lang=es 403 13.649 ms - 2853
+GET /admin?lang=es 200 22.807 ms - 5401
+GET /admin?lang=es 200 21.657 ms - 5401
+GET /admin?lang=en 200 24.004 ms - 5335
+GET /admin?lang=es 200 21.131 ms - 5401
+GET /admin?lang=en 200 22.289 ms - 5335
+GET /admin?lang=es 200 22.330 ms - 5401
+GET /admin?lang=en 200 22.928 ms - 5335
+GET /admin?lang=es 200 21.182 ms - 5401
+GET /admin?lang=en 200 20.770 ms - 5335
+GET /admin?lang=es 200 21.882 ms - 5433
+GET /admin?lang=en 200 23.819 ms - 5361
+GET /admin?lang=es 200 20.559 ms - 5459
+PASS test/web/dashboard.test.js
+  ● Console
+
+    console.log
+      app conectada a la base de datos: stride_co_test en el host: 127.0.0.1:5432
+
+      at Object.log (config/sequelize.js:28:9)
+
+GET /admin/variants 302 2.790 ms - 59
+GET /admin/variants 403 123.880 ms - 2815
+GET /admin/variants?lang=es 200 34.278 ms - 4385
+GET /admin/variants?lang=es 200 26.602 ms - 4376
+GET /admin/variants?lang=en 200 28.705 ms - 4353
+GET /admin/inventory 302 0.619 ms - 60
+GET /admin/inventory 403 16.124 ms - 2817
+GET /admin/inventory?lang=es 200 22.410 ms - 4440
+GET /admin/inventory?lang=es 200 23.953 ms - 4424
+GET /admin/inventory?lang=en 200 19.993 ms - 4397
+GET /admin/customers 302 0.628 ms - 60
+GET /admin/customers 403 12.519 ms - 2817
+GET /admin/customers?lang=es 200 20.244 ms - 4492
+GET /admin/customers?lang=es 200 23.448 ms - 4418
+GET /admin/customers?lang=en 200 20.553 ms - 4473
+GET /admin/users 302 0.434 ms - 56
+GET /admin/users 403 17.928 ms - 2809
+GET /admin/users?lang=es 200 20.699 ms - 4382
+GET /admin/users?lang=es 200 22.642 ms - 4364
+GET /admin/users?lang=en 200 17.014 ms - 4360
+GET /admin/roles 302 0.356 ms - 56
+GET /admin/roles 403 11.414 ms - 2809
+PASS test/web/admin_sections.test.js
+  ● Console
+
+    console.log
+      app conectada a la base de datos: stride_co_test en el host: 127.0.0.1:5432
+
+      at Object.log (config/sequelize.js:28:9)
+
+GET /admin/roles?lang=es 200 19.592 ms - 4415
+GET /admin/roles?lang=es 200 19.636 ms - 4352
+GET /admin/roles?lang=en 200 17.940 ms - 4409
+PASS test/web/catalog.test.js
+PASS test/web/product-detail.test.js
+GET /admin/products 302 2.354 ms - 59
+GET /admin/products?lang=es 200 104.781 ms - 5132
+GET /admin/products?lang=en 200 41.312 ms - 5094
+GET /admin/products?lang=en 200 26.492 ms - 5094
+GET /admin/products/new?lang=es 200 44.223 ms - 5900
+POST /admin/products 400 29.608 ms - 6047
+POST /admin/products?lang=en 302 0.700 ms - 61
+POST /admin/products 302 0.471 ms - 53
+GET /admin/products/new 403 16.335 ms - 2823
+GET /admin/products/999/edit 404 16.090 ms - 2935
+GET /admin/products/1/edit 200 26.678 ms - 5902
+POST /admin/products/1 400 25.384 ms - 6102
+POST /admin/products/1 403 21.990 ms - 4977
+PASS test/web/products.test.js
+  ● Console
+
+    console.log
+      app conectada a la base de datos: stride_co_test en el host: 127.0.0.1:5432
+
+      at Object.log (config/sequelize.js:28:9)
+
+    console.log
+      app conectada a la base de datos: stride_co_test en el host: 127.0.0.1:5432
+
+      at Object.log (config/sequelize.js:28:9)
+
+POST /admin/products/1 302 0.595 ms - 53
+POST /admin/products/1 302 0.420 ms - 53
+POST /admin/products/1 302 0.552 ms - 53
+POST /admin/products/1/delete 302 0.896 ms - 59
+GET /api/orders?lang=en 200 3.185 ms - 268
+GET /api/orders?lang=en 401 1.145 ms - 26
+GET /api/orders?lang=en 403 0.743 ms - 27
+GET /api/orders?lang=en 500 0.645 ms - 35
+GET /api/orders/6b0cf8c87ba6fabf7f34c3a5?lang=en 200 0.703 ms - 150
+GET /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=en 200 0.556 ms - 149
+GET /api/orders/abc?lang=en 400 0.505 ms - 24
+GET /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=en 401 0.308 ms - 26
+GET /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=en 403 0.514 ms - 27
+GET /api/orders/6b0cf8c87ba6fabf7f34c3a5?lang=en 403 0.551 ms - 27
+GET /api/orders/6b0cf8c87ba6fabf7f34c3a6?lang=en 404 0.489 ms - 29
+GET /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=en 500 0.508 ms - 35
+POST /api/orders?lang=en 201 11.099 ms - 494
+POST /api/orders?lang=en 201 2.150 ms - 494
+POST /api/orders?lang=en 201 1.739 ms - 494
+POST /api/orders?lang=en 400 0.392 ms - 58
+POST /api/orders?lang=en 400 1.469 ms - 26
+POST /api/orders?lang=en 400 1.884 ms - 26
+POST /api/orders?lang=en 401 0.279 ms - 26
+POST /api/orders?lang=en 403 0.375 ms - 27
+POST /api/orders?lang=en 500 0.456 ms - 35
+PUT /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=en 200 0.523 ms - 136
+PUT /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=en 200 0.384 ms - 136
+PUT /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=en 200 0.431 ms - 136
+PUT /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=en 200 0.436 ms - 136
+PUT /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=en 200 0.427 ms - 136
+PUT /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=en 400 0.516 ms - 58
+PUT /api/orders/abc?lang=en 400 0.987 ms - 24
+PUT /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=en 400 0.477 ms - 58
+PUT /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=en 400 0.426 ms - 26
+PUT /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=en 401 0.219 ms - 26
+PUT /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=en 403 0.343 ms - 27
+PUT /api/orders/6b0cf8c87ba6fabf7f34c3a5?lang=en 403 0.457 ms - 27
+PUT /api/orders/6b0cf8c87ba6fabf7f34c3a6?lang=en 404 0.343 ms - 29
+PUT /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=en 500 0.339 ms - 35
+DELETE /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=en 200 0.438 ms - 68
+DELETE /api/orders/abc?lang=en 400 0.334 ms - 24
+DELETE /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=en 401 0.164 ms - 26
+DELETE /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=en 403 0.273 ms - 27
+DELETE /api/orders/6b0cf8c87ba6fabf7f34c3a5?lang=en 403 0.299 ms - 27
+DELETE /api/orders/6b0cf8c87ba6fabf7f34c3a6?lang=en 404 0.280 ms - 29
+DELETE /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=en 500 0.279 ms - 35
+GET /api/orders?lang=es 200 0.346 ms - 275
+GET /api/orders?lang=es 401 0.212 ms - 27
+GET /api/orders?lang=es 403 0.368 ms - 29
+PASS test/orders.mock.test.js
+  ● Console
+
+    console.log
+      app conectada a la base de datos: stride_co_test en el host: 127.0.0.1:5432
+
+      at Object.log (config/sequelize.js:28:9)
+
+GET /api/orders?lang=es 500 0.549 ms - 40
+GET /api/orders/6b0cf8c87ba6fabf7f34c3a5?lang=es 200 0.326 ms - 155
+GET /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=es 200 0.730 ms - 154
+GET /api/orders/abc?lang=es 400 0.342 ms - 26
+GET /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=es 401 0.412 ms - 27
+GET /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=es 403 0.462 ms - 29
+GET /api/orders/6b0cf8c87ba6fabf7f34c3a5?lang=es 403 0.398 ms - 29
+GET /api/orders/6b0cf8c87ba6fabf7f34c3a6?lang=es 404 0.424 ms - 33
+GET /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=es 500 0.569 ms - 40
+POST /api/orders?lang=es 201 2.309 ms - 493
+POST /api/orders?lang=es 201 1.585 ms - 493
+POST /api/orders?lang=es 201 1.344 ms - 493
+POST /api/orders?lang=es 400 0.356 ms - 68
+POST /api/orders?lang=es 400 0.980 ms - 30
+POST /api/orders?lang=es 400 1.320 ms - 30
+POST /api/orders?lang=es 401 0.206 ms - 27
+POST /api/orders?lang=es 403 0.293 ms - 29
+POST /api/orders?lang=es 500 0.323 ms - 40
+PUT /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=es 200 0.343 ms - 140
+PUT /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=es 200 0.348 ms - 140
+PUT /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=es 200 0.312 ms - 140
+PUT /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=es 200 0.312 ms - 140
+PUT /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=es 200 0.337 ms - 140
+PUT /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=es 400 0.343 ms - 68
+PUT /api/orders/abc?lang=es 400 0.309 ms - 26
+PUT /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=es 400 0.325 ms - 68
+PUT /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=es 400 0.356 ms - 30
+PUT /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=es 401 0.206 ms - 27
+PUT /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=es 403 0.304 ms - 29
+PUT /api/orders/6b0cf8c87ba6fabf7f34c3a5?lang=es 403 0.314 ms - 29
+PUT /api/orders/6b0cf8c87ba6fabf7f34c3a6?lang=es 404 0.305 ms - 33
+PUT /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=es 500 0.299 ms - 40
+DELETE /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=es 200 0.319 ms - 70
+DELETE /api/orders/abc?lang=es 400 0.312 ms - 26
+DELETE /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=es 401 0.175 ms - 27
+DELETE /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=es 403 0.257 ms - 29
+DELETE /api/orders/6b0cf8c87ba6fabf7f34c3a5?lang=es 403 0.276 ms - 29
+DELETE /api/orders/6b0cf8c87ba6fabf7f34c3a6?lang=es 404 0.269 ms - 33
+DELETE /api/orders/6b0cf8c87ba6fabf7f34c3a4?lang=es 500 0.267 ms - 40
+PASS test/errorHandler.test.js
+  ● Console
+
+    console.log
+      app conectada a la base de datos: stride_co_test en el host: 127.0.0.1:5432
+
+      at Object.log (config/sequelize.js:28:9)
+
+GET /api/customers?lang=en 401 3.680 ms - 26
+GET /api/customers?lang=es 401 0.368 ms - 27
+GET /api/customers 401 0.468 ms - 27
+GET /api/customers 401 0.347 ms - 26
+GET /api/customers?lang=en 401 0.579 ms - 26
+GET /api/customers 401 0.333 ms - 26
+GET /api/customers 401 0.467 ms - 26
+GET /api/customers 401 0.320 ms - 26
+GET /api/customers?lang=fr 401 0.442 ms - 26
+GET /api/customers 401 0.365 ms - 27
+GET /api/customers?lang=es-MX 401 0.291 ms - 27
+GET /api/customers?lang=fr 401 0.271 ms - 26
+GET /api/customers 403 1.173 ms - 27
+GET /api/customers 403 0.464 ms - 29
+GET /no-existe?lang=es 404 88.405 ms - 2757
+PASS test/i18n.test.js
+  ● Console
+
+    console.log
+      app conectada a la base de datos: stride_co_test en el host: 127.0.0.1:5432
+
+      at Object.log (config/sequelize.js:28:9)
+
+GET / 200 25.848 ms - 3220
+GET /api/customers?lang=en 200 3.398 ms - 184
+GET /api/customers?lang=en 401 1.346 ms - 26
+GET /api/customers?lang=en 403 0.706 ms - 27
+GET /api/customers?lang=en 500 0.730 ms - 35
+GET /api/customers/6b0cf8c90f8e23c763644d63?lang=en 200 0.898 ms - 109
+GET /api/customers/6b0cf8c90f8e23c763644d62?lang=en 200 0.984 ms - 109
+GET /api/customers/abc?lang=en 400 0.655 ms - 24
+GET /api/customers/6b0cf8c90f8e23c763644d62?lang=en 401 0.321 ms - 26
+GET /api/customers/6b0cf8c90f8e23c763644d62?lang=en 403 0.765 ms - 27
+GET /api/customers/6b0cf8c90f8e23c763644d63?lang=en 403 0.886 ms - 27
+GET /api/customers/6b0cf8c90f8e23c763644d64?lang=en 404 0.547 ms - 32
+GET /api/customers/6b0cf8c90f8e23c763644d62?lang=en 500 0.842 ms - 35
+POST /api/customers?lang=en 201 6.205 ms - 126
+POST /api/customers?lang=en 400 0.646 ms - 58
+POST /api/customers?lang=en 400 0.371 ms - 58
+POST /api/customers?lang=en 400 1.952 ms - 26
+POST /api/customers?lang=en 201 0.563 ms - 126
+POST /api/customers?lang=en 201 0.539 ms - 124
+POST /api/customers?lang=en 400 0.338 ms - 53
+POST /api/customers?lang=en 401 0.500 ms - 26
+POST /api/customers?lang=en 403 0.677 ms - 27
+POST /api/customers?lang=en 500 0.369 ms - 35
+PUT /api/customers/6b0cf8c90f8e23c763644d62?lang=en 200 0.459 ms - 134
+PUT /api/customers/6b0cf8c90f8e23c763644d62?lang=en 200 0.467 ms - 134
+PUT /api/customers/6b0cf8c90f8e23c763644d62?lang=en 200 0.394 ms - 134
+PUT /api/customers/6b0cf8c90f8e23c763644d62?lang=en 400 0.448 ms - 58
+PUT /api/customers/abc?lang=en 400 0.360 ms - 24
+PUT /api/customers/6b0cf8c90f8e23c763644d62?lang=en 400 0.327 ms - 58
+PUT /api/customers/6b0cf8c90f8e23c763644d62?lang=en 400 0.362 ms - 26
+PUT /api/customers/6b0cf8c90f8e23c763644d62?lang=en 401 0.197 ms - 26
+PUT /api/customers/6b0cf8c90f8e23c763644d62?lang=en 403 0.518 ms - 27
+PUT /api/customers/6b0cf8c90f8e23c763644d63?lang=en 403 0.320 ms - 27
+PUT /api/customers/6b0cf8c90f8e23c763644d64?lang=en 404 0.316 ms - 32
+PUT /api/customers/6b0cf8c90f8e23c763644d62?lang=en 500 0.321 ms - 35
+DELETE /api/customers/6b0cf8c90f8e23c763644d62?lang=en 200 0.591 ms - 71
+DELETE /api/customers/abc?lang=en 400 0.339 ms - 24
+DELETE /api/customers/6b0cf8c90f8e23c763644d62?lang=en 401 0.168 ms - 26
+DELETE /api/customers/6b0cf8c90f8e23c763644d62?lang=en 403 0.344 ms - 27
+DELETE /api/customers/6b0cf8c90f8e23c763644d63?lang=en 403 0.283 ms - 27
+DELETE /api/customers/6b0cf8c90f8e23c763644d64?lang=en 404 0.271 ms - 32
+DELETE /api/customers/6b0cf8c90f8e23c763644d62?lang=en 500 0.260 ms - 35
+GET /api/customers?lang=es 200 0.333 ms - 188
+GET /api/customers?lang=es 401 0.197 ms - 27
+GET /api/customers?lang=es 403 0.335 ms - 29
+GET /api/customers?lang=es 500 0.341 ms - 40
+GET /api/customers/6b0cf8c90f8e23c763644d63?lang=es 200 0.761 ms - 113
+GET /api/customers/6b0cf8c90f8e23c763644d62?lang=es 200 0.376 ms - 113
+GET /api/customers/abc?lang=es 400 0.395 ms - 26
+GET /api/customers/6b0cf8c90f8e23c763644d62?lang=es 401 0.468 ms - 27
+GET /api/customers/6b0cf8c90f8e23c763644d62?lang=es 403 0.378 ms - 29
+GET /api/customers/6b0cf8c90f8e23c763644d63?lang=es 403 4.692 ms - 29
+PASS test/customers.mock.test.js
+  ● Console
+
+    console.log
+      app conectada a la base de datos: stride_co_test en el host: 127.0.0.1:5432
+
+      at Object.log (config/sequelize.js:28:9)
+
+GET /api/customers/6b0cf8c90f8e23c763644d64?lang=es 404 0.452 ms - 35
+GET /api/customers/6b0cf8c90f8e23c763644d62?lang=es 500 0.626 ms - 40
+POST /api/customers?lang=es 201 0.763 ms - 124
+POST /api/customers?lang=es 400 0.488 ms - 68
+POST /api/customers?lang=es 400 0.512 ms - 68
+POST /api/customers?lang=es 400 0.868 ms - 30
+POST /api/customers?lang=es 201 0.783 ms - 124
+POST /api/customers?lang=es 201 0.644 ms - 122
+POST /api/customers?lang=es 400 0.370 ms - 49
+POST /api/customers?lang=es 401 0.214 ms - 27
+POST /api/customers?lang=es 403 0.335 ms - 29
+POST /api/customers?lang=es 500 0.305 ms - 40
+PUT /api/customers/6b0cf8c90f8e23c763644d62?lang=es 200 0.309 ms - 137
+PUT /api/customers/6b0cf8c90f8e23c763644d62?lang=es 200 0.306 ms - 137
+PUT /api/customers/6b0cf8c90f8e23c763644d62?lang=es 200 0.397 ms - 137
+PUT /api/customers/6b0cf8c90f8e23c763644d62?lang=es 400 0.414 ms - 68
+PUT /api/customers/abc?lang=es 400 0.380 ms - 26
+PUT /api/customers/6b0cf8c90f8e23c763644d62?lang=es 400 0.311 ms - 68
+PUT /api/customers/6b0cf8c90f8e23c763644d62?lang=es 400 0.344 ms - 30
+PUT /api/customers/6b0cf8c90f8e23c763644d62?lang=es 401 0.268 ms - 27
+PUT /api/customers/6b0cf8c90f8e23c763644d62?lang=es 403 0.369 ms - 29
+PUT /api/customers/6b0cf8c90f8e23c763644d63?lang=es 403 0.385 ms - 29
+PUT /api/customers/6b0cf8c90f8e23c763644d64?lang=es 404 0.355 ms - 35
+PUT /api/customers/6b0cf8c90f8e23c763644d62?lang=es 500 0.404 ms - 40
+DELETE /api/customers/6b0cf8c90f8e23c763644d62?lang=es 200 0.346 ms - 72
+DELETE /api/customers/abc?lang=es 400 0.667 ms - 26
+DELETE /api/customers/6b0cf8c90f8e23c763644d62?lang=es 401 0.175 ms - 27
+DELETE /api/customers/6b0cf8c90f8e23c763644d62?lang=es 403 0.301 ms - 29
+DELETE /api/customers/6b0cf8c90f8e23c763644d63?lang=es 403 0.312 ms - 29
+DELETE /api/customers/6b0cf8c90f8e23c763644d64?lang=es 404 0.581 ms - 35
+DELETE /api/customers/6b0cf8c90f8e23c763644d62?lang=es 500 0.307 ms - 40
+GET /api/auth/me 401 3.896 ms - 26
+GET /api/auth/me 200 1.318 ms - 70
+GET /api/auth/me 200 0.465 ms - 70
+GET /api/auth/me 200 1.007 ms - 70
+GET /test-protected-route 302 0.529 ms - 63
+POST /login 400 98.470 ms - 2755
+PASS test/web/auth_rbac.test.js
+  ● Console
+
+    console.log
+      app conectada a la base de datos: stride_co_test en el host: 127.0.0.1:5432
+
+      at Object.log (config/sequelize.js:28:9)
+
+GET /test-protected-route 403 30.796 ms - 2781
+PASS test/web/order.service.test.js
+  ● Console
+
+    console.log
+      app conectada a la base de datos: stride_co_test en el host: 127.0.0.1:5432
+
+      at Object.log (config/sequelize.js:28:9)
+
+PASS test/web/format.test.js
+PASS test/order.model.test.js
+PASS test/seed.test.js
+PASS test/products.mock.test.js
+  ● Console
+
+    console.log
+      app conectada a la base de datos: stride_co_test en el host: 127.0.0.1:5432
+
+      at Object.log (config/sequelize.js:28:9)
+
+PASS test/rbac.middleware.test.js
+PASS test/permissions.mock.test.js
+PASS test/roles.mock.test.js
+PASS test/users.mock.test.js
+PASS test/variants.mock.test.js
+PASS test/inventory.mock.test.js
+PASS test/web/admin_i18n.test.js
+PASS test/web/cart.service.test.js
+PASS test/dashboard.service.test.js
+
+Test Suites: 27 passed, 27 total
+Tests:       681 passed, 681 total
+Snapshots:   0 total
+Time:        11.084 s
+Ran all test suites.
+Codigo de salida: 0
+========== PRUEBAS E2E ==========
+npm notice run stride-co@0.0.0 test:e2e
+npm notice run node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --testPathPatterns=test/e2e
+PASS test/e2e/rbac.e2e.test.js
+PASS test/e2e/orders.e2e.test.js
+PASS test/e2e/customers.e2e.test.js
+PASS test/e2e/products.e2e.test.js
+PASS test/e2e/inventory.e2e.test.js
+PASS test/e2e/users.e2e.test.js
+PASS test/e2e/variants.e2e.test.js
+PASS test/e2e/roles.e2e.test.js
+PASS test/e2e/permissions.e2e.test.js
+PASS test/e2e/i18n.e2e.test.js
+PASS test/e2e/auth.e2e.test.js
+PASS test/e2e/health.e2e.test.js
+PASS test/e2e/web.e2e.test.js
+
+Test Suites: 13 passed, 13 total
+Tests:       113 passed, 113 total
+Snapshots:   0 total
+Time:        4.92 s
+Ran all test suites matching test/e2e.
+Codigo de salida: 0
