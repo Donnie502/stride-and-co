@@ -103,4 +103,47 @@ async function catalog(req, res, next) {
   }
 }
 
-module.exports = { home, catalog };
+// Detalle de producto.
+async function detail(req, res, next) {
+  try {
+    const { id } = req.params;
+
+    // Un id invalido se trata como producto inexistente
+    if (!/^[1-9]\d*$/.test(id) || Number(id) > 2147483647) {
+      throw createError(404);
+    }
+
+    const product = await productService.getProductDetail(Number(id));
+
+    if (!product || !product.active) {
+      throw createError(404);
+    }
+
+    // Solo variantes activas y piezas disponibles (nunca menos de 0)
+    const variants = (product.variants || [])
+      .filter(variant => variant.active)
+      .map(variant => {
+        const stock = variant.inventory ? Number(variant.inventory.stock) || 0 : 0;
+        const reserved = variant.inventory ? Number(variant.inventory.reserved) || 0 : 0;
+
+        return {
+          id: variant.id,
+          size: variant.size,
+          color: variant.color,
+          available: Math.max(stock - reserved, 0)
+        };
+      });
+
+    res.render('store/detail', {
+      title: product.name,
+      metaDescription: product.description,
+      product,
+      variants,
+      hasStock: variants.some(variant => variant.available > 0)
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
+module.exports = { home, catalog, detail };

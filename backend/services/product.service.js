@@ -111,6 +111,26 @@ async function listCategories() {
   return categories.map(item => item.category_id);
 }
 
+// Detalle público de un producto activo con sus variantes activas e inventario
+async function getProductDetail(id) {
+  return Product.findOne({
+    where: {
+      id,
+      active: true
+    },
+    include: {
+      association: 'variants',
+      where: { active: true },
+      // si no tiene variantes activas igual se regresa el producto
+      required: false,
+      include: {
+        association: 'inventory'
+      }
+    },
+    order: [['variants', 'id', 'ASC']]
+  });
+}
+
 // ==========================================
 // Métodos para Administración / Panel (F8) y API
 // ==========================================
@@ -225,6 +245,7 @@ module.exports = {
   listActive,
   listFeatured,
   listCategories,
+  getProductDetail,
   findAll,
   findById,
   create,

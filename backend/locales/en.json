@@ -369,6 +369,14 @@
       "viewDetail": "View details",
       "running": "Running",
       "urban": "Urban"
+    },
+    "detail": {
+      "back": "Back to catalog",
+      "variant": "Select variant (size and color)",
+      "variantOption": "Size {{{size}}} · {{{color}}} — {{{count}}} available",
+      "noVariants": "This product has no variants available right now.",
+      "addToCart": "Add to bag",
+      "shipping": "Nationwide shipping · Demo purchase"
     }
   },
   "nav": {

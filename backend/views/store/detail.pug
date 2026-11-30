@@ -1,0 +1,70 @@
+
+extends ../layouts/store
+include ../mixins/productCard
+
+//- Select de talla y color, se usa dentro y fuera del formulario
+mixin variantSelect()
+  if variants.length === 0
+    p.text-secondary= __('store.detail.noVariants')
+  else
+    label.form-label.fw-semibold(for='variantId')
+      = __('store.detail.variant')
+
+    select#variantId.form-select.mb-3(name='variantId')
+      each variant in variants
+        option(
+          value=variant.id
+          disabled=variant.available <= 0
+        )
+          = __('store.detail.variantOption', { size: variant.size, color: variant.color, count: variant.available })
+
+block content
+  //- La bolsa todavia puede no estar lista
+  - var cartEnabled = typeof webSections !== 'undefined' && webSections && webSections.cart
+
+  .container.py-5
+    a.btn.btn-link.text-dark.ps-0.mb-3(href='/products?lang=' + locale)
+      i.bi.bi-arrow-left.me-1
+      = __('store.detail.back')
+
+    .row.g-4
+      .col-md-6
+        .shoe-art.rounded-4(style='height: 420px')
+          if product.imageUrl
+            img.img-fluid(src=product.imageUrl, alt=product.name)
+          else
+            span.shoe(aria-hidden='true', style='font-size: 11rem') 👟
+
+      .col-md-6
+        if product.category_id || product.brand
+          span.tiny.text-uppercase
+            if product.category_id
+              +categoryLabel(product.category_id)
+            if product.category_id && product.brand
+              = ' / '
+            if product.brand
+              = product.brand
+
+        h1.fw-bold.mt-2= product.name
+
+        h3.fw-bold
+          = new Intl.NumberFormat(locale === 'es' ? 'es-MX' : 'en-US', { style: 'currency', currency: 'MXN' }).format(Number(product.price))
+
+        if product.description
+          p.text-secondary.py-3= product.description
+
+        if cartEnabled
+          form(method='post', action='/cart/items')
+            +variantSelect()
+
+            input(type='hidden', name='quantity', value='1')
+
+            button.btn.btn-dark.btn-lg.w-100(type='submit', disabled=!hasStock)
+              i.bi.bi-bag-plus.me-2
+              = __('store.detail.addToCart')
+        else
+          +variantSelect()
+
+        p.tiny.mt-3
+          i.bi.bi-truck.me-1
+          = __('store.detail.shipping')

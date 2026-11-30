@@ -369,6 +369,14 @@
       "viewDetail": "Ver detalle",
       "running": "Running",
       "urban": "Urbano"
+    },
+    "detail": {
+      "back": "Volver al catálogo",
+      "variant": "Seleccionar variante (talla y color)",
+      "variantOption": "Talla {{{size}}} · {{{color}}} — {{{count}}} disponibles",
+      "noVariants": "Este producto no tiene variantes disponibles por ahora.",
+      "addToCart": "Agregar a la bolsa",
+      "shipping": "Envío nacional · Compra de demostración"
     }
   },
   "nav": {
