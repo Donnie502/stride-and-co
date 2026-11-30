@@ -1,0 +1,83 @@
+extends ../../layouts/admin
+include ../../mixins/formField
+
+block content
+  - const canToggleActive = can && can('products', 'delete', 'any')
+
+  .container.py-3(style='max-width: 700px;')
+    .card.shadow-sm.border-0
+      .card-header.bg-dark.text-white.py-3
+        h5.card-title.mb-0.fw-bold= title
+      .card-body.p-4
+        form(method='POST', action=(locals.withLang ? locals.withLang(isNew ? '/admin/products' : `/admin/products/${product.id}`) : (isNew ? '/admin/products' : `/admin/products/${product.id}`)))
+          +formField({
+            name: 'name',
+            label: __('admin.products.fields.name') || 'Nombre del producto',
+            value: product.name || '',
+            placeholder: 'ej. Stride Runner X',
+            errors: errors
+          })
+
+          .row
+            .col-md-4
+              +formField({
+                name: 'brand',
+                label: __('admin.products.fields.brand') || 'Marca',
+                value: product.brand || 'Stride-Co',
+                errors: errors
+              })
+            .col-md-4
+              +formField({
+                name: 'category_id',
+                label: __('admin.products.fields.category') || 'Categoría',
+                type: 'select',
+                value: (product.category_id !== null && product.category_id !== undefined) ? product.category_id : '',
+                options: [
+                  { value: '', label: __('admin.products.categories.none') || 'Sin categoría' },
+                  { value: 1, label: __('admin.products.categories.1') || 'Running' },
+                  { value: 2, label: __('admin.products.categories.2') || 'Urbanos' },
+                  { value: 3, label: __('admin.products.categories.3') || 'Training' }
+                ],
+                errors: errors
+              })
+            .col-md-4
+              +formField({
+                name: 'price',
+                label: __('admin.products.fields.price') || 'Precio (MXN)',
+                type: 'number',
+                step: '0.01',
+                value: (product.price !== undefined && product.price !== null) ? product.price : '',
+                placeholder: '1899.00',
+                errors: errors
+              })
+
+          +formField({
+            name: 'description',
+            label: __('admin.products.fields.description') || 'Descripción',
+            type: 'textarea',
+            value: product.description || '',
+            rows: 3,
+            errors: errors
+          })
+
+          if canToggleActive
+            .form-check.mb-4
+              input#active.form-check-input(
+                type='checkbox',
+                name='active',
+                checked=(product.active === true || product.active === 'on' || product.active === 'true')
+              )
+              label.form-check-label.fw-semibold(for='active')
+                = __('admin.products.fields.active') || 'Producto activo en catálogo'
+              if errors && errors.active
+                .text-danger.small.mt-1= errors.active
+          else if errors && errors.active
+            .mb-4.text-danger.small= errors.active
+
+          .d-flex.justify-content-between.align-items-center.pt-2
+            a.btn.btn-outline-secondary(href=(locals.withLang ? locals.withLang('/admin/products') : '/admin/products'))
+              i.bi.bi-arrow-left.me-1
+              = __('common.cancel') || 'Cancelar'
+            button.btn.btn-dark.px-4(type='submit')
+              i.bi.bi-check-lg.me-1
+              = isNew ? (__('common.save') || 'Guardar producto') : (__('common.update') || 'Actualizar producto')

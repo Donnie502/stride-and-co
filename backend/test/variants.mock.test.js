@@ -32,7 +32,7 @@ describe('Variants Controller - Unit Tests (Mocks)', () => {
     expect(ProductVariant.findAll).toHaveBeenCalledTimes(1);
     expect(res.status).toHaveBeenCalledWith(200);
     expect(res.json).toHaveBeenCalledWith({
-      message: 'Variants list',
+      message: 'Variant list',
       data: mockVariants
     });
   });
@@ -56,7 +56,7 @@ describe('Variants Controller - Unit Tests (Mocks)', () => {
 
     expect(res.status).toHaveBeenCalledWith(200);
     expect(res.json).toHaveBeenCalledWith({
-      message: 'Variant found by Id',
+      message: 'Variant found by ID',
       data: mockVariant
     });
   });
@@ -68,7 +68,7 @@ describe('Variants Controller - Unit Tests (Mocks)', () => {
 
     expect(ProductVariant.create).not.toHaveBeenCalled();
     expect(res.status).toHaveBeenCalledWith(400);
-    expect(res.json).toHaveBeenCalledWith({ message: 'The product ID is required and must be a number' });
+    expect(res.json).toHaveBeenCalledWith({ message: 'Product ID is required and must be a number' });
   });
 
   test('createVariant() - responde 400 si falta sku', async () => {
@@ -77,7 +77,7 @@ describe('Variants Controller - Unit Tests (Mocks)', () => {
     await createVariant(req, res, next);
 
     expect(res.status).toHaveBeenCalledWith(400);
-    expect(res.json).toHaveBeenCalledWith({ message: 'The SKU is required' });
+    expect(res.json).toHaveBeenCalledWith({ message: 'SKU is required' });
   });
 
   test('createVariant() - responde 201 y crea la variante con datos correctos', async () => {
@@ -119,7 +119,7 @@ describe('Variants Controller - Unit Tests (Mocks)', () => {
     await putVariant(req, res, next);
 
     expect(res.status).toHaveBeenCalledWith(400);
-    expect(res.json).toHaveBeenCalledWith({ message: 'The SKU is invalid' });
+    expect(res.json).toHaveBeenCalledWith({ message: 'SKU is invalid' });
   });
 
   test('putVariant() - actualiza los datos y responde 200', async () => {

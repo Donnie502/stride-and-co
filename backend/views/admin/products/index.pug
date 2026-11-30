@@ -1,0 +1,62 @@
+extends ../../layouts/admin
+
+block content
+  if success === 'created'
+    .alert.alert-success.alert-dismissible.fade.show(role='alert')
+      i.bi.bi-check-circle-fill.me-2
+      = __('admin.products.flash.created') || 'Producto creado exitosamente.'
+      button.btn-close(type='button', data-bs-dismiss='alert')
+  else if success === 'updated'
+    .alert.alert-success.alert-dismissible.fade.show(role='alert')
+      i.bi.bi-check-circle-fill.me-2
+      = __('admin.products.flash.updated') || 'Producto actualizado exitosamente.'
+      button.btn-close(type='button', data-bs-dismiss='alert')
+  else if success === 'statusChanged'
+    .alert.alert-info.alert-dismissible.fade.show(role='alert')
+      i.bi.bi-info-circle-fill.me-2
+      = __('admin.products.flash.statusChanged') || 'Estado del producto actualizado.'
+      button.btn-close(type='button', data-bs-dismiss='alert')
+
+  .d-flex.justify-content-between.align-items-center.mb-3.flex-wrap.gap-2
+    div
+      p.tiny.text-secondary.mb-0= __('admin.products.subtitle') || 'SQL · Product — nombre, marca, categoría, precio y estado.'
+    if can && can('products', 'create', 'any')
+      a.btn.btn-dark(href=(locals.withLang ? locals.withLang('/admin/products/new') : '/admin/products/new'))
+        i.bi.bi-plus.me-1
+        = __('admin.products.newButton') || '+ Nuevo producto'
+
+  .card.shadow-sm.border-0
+    .card-body.p-0
+      if !products || products.length === 0
+        p.text-secondary.text-center.py-4.mb-0= __('admin.products.empty') || 'No hay productos registrados.'
+      else
+        .table-responsive
+          table.table.table-hover.align-middle.mb-0
+            thead.table-light
+              tr
+                th(scope='col') ID
+                th(scope='col')= __('admin.products.table.product') || 'Producto'
+                th(scope='col')= __('admin.products.table.category') || 'Categoría'
+                th(scope='col')= __('admin.products.table.price') || 'Precio'
+                th(scope='col')= __('admin.products.table.status') || 'Estado'
+                th(scope='col')= __('admin.products.table.actions') || 'Acción'
+            tbody
+              each p in products
+                tr
+                  td= p.id
+                  td
+                    strong= p.name
+                    if p.brand
+                      .tiny.text-secondary= p.brand
+                  td= p.category_id ? (__('admin.products.categories.' + p.category_id) || p.category) : __('admin.products.categories.none')
+                  td= new Intl.NumberFormat(locale === 'en' ? 'en-US' : 'es-MX', { style: 'currency', currency: 'MXN' }).format(p.price)
+                  td= p.active ? (__('admin.products.status.active') || 'Activo') : (__('admin.products.status.inactive') || 'Inactivo')
+                  td
+                    .d-flex.gap-2
+                      if can && can('products', 'update', 'any')
+                        a.btn.btn-sm.btn-outline-primary(href=(locals.withLang ? locals.withLang(`/admin/products/${p.id}/edit`) : `/admin/products/${p.id}/edit`))
+                          = __('common.edit') || 'Editar'
+                      if can && can('products', 'delete', 'any')
+                        form.d-inline(method='POST', action=(locals.withLang ? locals.withLang(`/admin/products/${p.id}/delete`) : `/admin/products/${p.id}/delete`))
+                          button.btn.btn-sm(class=p.active ? 'btn-outline-danger' : 'btn-outline-success', type='submit')
+                            = p.active ? (__('common.deactivate') || 'Desactivar') : (__('common.activate') || 'Activar')

@@ -1,5 +1,9 @@
-const { checkPermission, VALID_ACTIONS, VALID_POSSESSIONS } = require('../services/accessControl');
+const accessControl = require('../services/accessControl');
 const createError = require('http-errors');
+
+const checkPermission = accessControl.checkPermission;
+const VALID_ACTIONS = accessControl.VALID_ACTIONS || ['create', 'read', 'update', 'delete'];
+const VALID_POSSESSIONS = accessControl.VALID_POSSESSIONS || ['own', 'any'];
 
 function authorize(resource, action, possession = 'any', options = {}) {
   if (typeof resource !== 'string' || resource.trim() === '') {

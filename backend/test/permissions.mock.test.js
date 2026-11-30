@@ -29,7 +29,7 @@ describe('Permissions Controller - Unit Tests (Mocks)', () => {
 
     expect(Permission.findAll).toHaveBeenCalledTimes(1);
     expect(res.json).toHaveBeenCalledWith({
-      message: 'Permissions list',
+      message: 'Permission list',
       data: mockPermissions
     });
   });
@@ -52,7 +52,7 @@ describe('Permissions Controller - Unit Tests (Mocks)', () => {
     await find(req, res, next);
 
     expect(res.json).toHaveBeenCalledWith({
-      message: 'Permission by id',
+      message: 'Permission by ID',
       data: mockPermission
     });
   });
@@ -64,7 +64,7 @@ describe('Permissions Controller - Unit Tests (Mocks)', () => {
 
     expect(Permission.create).not.toHaveBeenCalled();
     expect(res.status).toHaveBeenCalledWith(400);
-    expect(res.json).toHaveBeenCalledWith({ message: 'key is required and must be a non-empty string' });
+    expect(res.json).toHaveBeenCalledWith({ message: 'key is required and must be a non-empty text' });
   });
 
   test('create() - responde 400 si el key esta vacio', async () => {
@@ -73,7 +73,7 @@ describe('Permissions Controller - Unit Tests (Mocks)', () => {
     await create(req, res, next);
 
     expect(res.status).toHaveBeenCalledWith(400);
-    expect(res.json).toHaveBeenCalledWith({ message: 'key is required and must be a non-empty string' });
+    expect(res.json).toHaveBeenCalledWith({ message: 'key is required and must be a non-empty text' });
   });
 
   test('create() - responde 201 y crea el permiso con datos correctos', async () => {
@@ -112,7 +112,7 @@ describe('Permissions Controller - Unit Tests (Mocks)', () => {
     await update(req, res, next);
 
     expect(res.status).toHaveBeenCalledWith(400);
-    expect(res.json).toHaveBeenCalledWith({ message: 'The key is invalid' });
+    expect(res.json).toHaveBeenCalledWith({ message: 'Key is invalid' });
   });
 
   test('update() - actualiza los datos y responde 200', async () => {
