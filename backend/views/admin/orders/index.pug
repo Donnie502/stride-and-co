@@ -1,0 +1,37 @@
+extends ../../layouts/admin
+include ../../mixins/table
+
+block content
+  p.text-secondary= __('admin.orders.subtitle')
+  form.card.card-body.mb-3(method='get', action='/admin/orders')
+    input(type='hidden', name='lang', value=locale)
+    .row.g-2.align-items-end
+      .col-12.col-md-6
+        label.form-label(for='status')= __('admin.orders.status')
+        select#status.form-select(name='status')
+          option(value='', selected=selectedStatus === '')= __('admin.orders.allStatuses')
+          each state in statuses
+            option(value=state, selected=selectedStatus === state)= __('admin.dashboard.status.' + state)
+      .col-12.col-md-auto
+        button.btn.btn-dark(type='submit')= __('admin.orders.filter')
+        a.btn.btn-outline-secondary.ms-2(href=withLang('/admin/orders'))= __('admin.orders.clear')
+  .card.shadow-sm.border-0
+    - const headers = ['number', 'customer', 'date', 'total', 'status', 'actions'].map(key => __('admin.orders.' + key))
+    +tableShell(headers, orders.length > 0, __('admin.orders.empty'))
+      each row in orders
+        - const id = String(row.order._id)
+        tr
+          td
+            a(href=withLang('/admin/orders/' + id))= row.order.code || '#' + id.slice(-6).toUpperCase()
+          td
+            if row.customer
+              strong= [row.customer.first_name, row.customer.last_name].filter(Boolean).join(' ')
+              .small.text-secondary= row.customer.email
+            else
+              = __('admin.orders.unknownCustomer')
+          td.text-nowrap= formatDateTime(row.order.createdAt) || '—'
+          td.text-nowrap= formatMoney(row.order.totals && row.order.totals.total) || '—'
+          td
+            span.badge.text-bg-light.border= row.status ? __('admin.dashboard.status.' + row.status) : '—'
+          td
+            a.btn.btn-sm.btn-outline-dark(href=withLang('/admin/orders/' + id))= __('admin.orders.viewDetail')

@@ -59,6 +59,5 @@ block content
           a.btn.btn-outline-dark.mb-2(href=withLang('/admin/products'))= __('admin.dashboard.manage_products')
         if can && can('inventory', 'read', 'any')
           a.btn.btn-outline-dark.mb-2(href=withLang('/admin/inventory'))= __('admin.dashboard.check_inventory')
-        //- Oculto hasta integrar F11
-        //- if can && can('orders', 'read', 'any')
-        //-   a.btn.btn-outline-dark(href='/admin/orders')= __('admin.dashboard.manage_orders')
+        if can && can('orders', 'read', 'any')
+          a.btn.btn-outline-dark(href=withLang('/admin/orders'))= __('admin.dashboard.manage_orders')

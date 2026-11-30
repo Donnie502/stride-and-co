@@ -73,12 +73,11 @@ html(lang=locale || 'es')
                 a.nav-link(href=(locals.withLang ? locals.withLang('/admin/inventory') : '/admin/inventory') class=(currentPath && currentPath.startsWith('/admin/inventory') ? 'active' : ''))
                   i.bi.bi-stack.me-2
                   span= __('admin.nav.inventory') || 'Inventario'
-            //- Oculto hasta integrar F11
-            //- if can && can('orders', 'read', 'any')
-            //-   li.nav-item
-            //-     a.nav-link(href=(locals.withLang ? locals.withLang('/admin/orders') : '/admin/orders') class=(currentPath && currentPath.startsWith('/admin/orders') ? 'active' : ''))
-            //-       i.bi.bi-receipt.me-2
-            //-       span= __('admin.nav.orders') || 'Pedidos'
+            if can && can('orders', 'read', 'any')
+              li.nav-item
+                a.nav-link(href=(locals.withLang ? locals.withLang('/admin/orders') : '/admin/orders') class=(currentPath && currentPath.startsWith('/admin/orders') ? 'active' : ''))
+                  i.bi.bi-receipt.me-2
+                  span= __('admin.nav.orders') || 'Pedidos'
             if can && can('customers', 'read', 'any')
               li.nav-item
                 a.nav-link(href=(locals.withLang ? locals.withLang('/admin/customers') : '/admin/customers') class=(currentPath && currentPath.startsWith('/admin/customers') ? 'active' : ''))
@@ -105,15 +104,15 @@ html(lang=locale || 'es')
           div
             .tiny.text-secondary Stride-Co / #{__('admin.breadcrumb') || 'Administración'}
             h2.fw-bold.mb-0= title || __('admin.nav.dashboard') || 'Dashboard'
-          .d-flex.align-items-center.gap-2
+          .d-flex.flex-wrap.align-items-center.gap-2
             a.btn.btn-sm(class=(locale === 'es' ? 'btn-dark' : 'btn-outline-secondary') href=(locals.switchLang ? locals.switchLang('es') : '?lang=es')) ES
             a.btn.btn-sm(class=(locale === 'en' ? 'btn-dark' : 'btn-outline-secondary') href=(locals.switchLang ? locals.switchLang('en') : '?lang=en')) EN
             if currentUser
-              span.badge.text-bg-light.border.py-2.px-3
+              span.badge.text-bg-light.border.py-2.px-3.text-wrap.text-break
                 i.bi.bi-person-circle.me-1
                 = currentUser.name || currentUser.email
             form.d-inline(method='post', action=(locals.withLang ? locals.withLang('/logout') : '/logout'))
-              button.btn.btn-sm.btn-outline-secondary(type='submit')
+              button.btn.btn-sm.btn-outline-secondary.text-nowrap(type='submit')
                 = __('auth.logout') || 'Cerrar sesión'
                 i.bi.bi-box-arrow-right.ms-1
 
