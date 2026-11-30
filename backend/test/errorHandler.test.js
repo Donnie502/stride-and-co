@@ -1,8 +1,11 @@
 const express = require('express');
+const path = require('path');
+const createError = require('http-errors');
 const request = require('supertest');
 const { DatabaseError, UniqueConstraintError } = require('sequelize');
 const User = require('../models/sql/User');
 const i18n = require('../config/i18n');
+const viewLocals = require('../middlewares/viewLocals');
 const { errorHandler, resolveError } = require('../middlewares/errorHandler');
 const es = require('../locales/es.json');
 const en = require('../locales/en.json');
@@ -99,5 +102,55 @@ describe('email único en User', () => {
     const res = await request(app).post(`/api/users?lang=${lang}`);
     expect(res.statusCode).toBe(400);
     expect(res.body).toEqual({ message: expected });
+  });
+});
+
+// app con vistas pug: la ruta (no /api) manda al errorHandler el error que le pasemos
+function buildSsrApp(err) {
+  const app = express();
+  app.set('views', path.join(__dirname, '..', 'views'));
+  app.set('view engine', 'pug');
+  app.use(i18n.init);
+  app.use(viewLocals);
+  app.get('/falla', (req, res, next) => next(err));
+  app.use(errorHandler);
+  return app;
+}
+
+describe('errorHandler: vista SSR errors/400 muestra el código HTTP', () => {
+  test.each([400, 409, 422])('%i devuelve el código y lo muestra en el encabezado', async (status) => {
+    const res = await request(buildSsrApp(createError(status))).get('/falla?lang=es');
+    expect(res.statusCode).toBe(status);
+    expect(res.headers['content-type']).toMatch(/text\/html/);
+    expect(res.text).toMatch(new RegExp(`<h2 class="fw-bold">${status} - `));
+  });
+
+  test('el encabezado incluye el título traducido junto al código (es y en)', async () => {
+    const [esRes, enRes] = await Promise.all([
+      request(buildSsrApp(createError(409))).get('/falla?lang=es'),
+      request(buildSsrApp(createError(409))).get('/falla?lang=en')
+    ]);
+    expect(esRes.text).toContain(`409 - ${es.common.badRequest}`);
+    expect(enRes.text).toContain(`409 - ${en.common.badRequest}`);
+  });
+
+  test('un error con messageKey propio usa su traducción y conserva el código', async () => {
+    const err = createError(422);
+    err.messageKey = 'common.validation';
+    const res = await request(buildSsrApp(err)).get('/falla?lang=es');
+    expect(res.statusCode).toBe(422);
+    expect(res.text).toContain(`422 - ${es.common.validation}`);
+  });
+
+  test('el status dinámico no se queda fijo en 400', async () => {
+    const res = await request(buildSsrApp(createError(422))).get('/falla?lang=es');
+    expect(res.text).not.toMatch(/<h2 class="fw-bold">400 - /);
+  });
+
+  test('403 y 404 siguen usando sus propias vistas con su código', async () => {
+    const forbidden = await request(buildSsrApp(createError(403))).get('/falla?lang=es');
+    const notFound = await request(buildSsrApp(createError(404))).get('/falla?lang=es');
+    expect(forbidden.text).toMatch(/<h2 class="fw-bold">403 - /);
+    expect(notFound.text).toMatch(/<h2 class="fw-bold">404 - /);
   });
 });

@@ -6,5 +6,5 @@ block content
       .card-body
         i.bi.bi-shield-slash-fill.text-danger.display-1.mb-3
         h2.fw-bold 403 - #{title || 'Acceso Denegado'}
-        p.text-secondary.my-3= message || 'No tienes los permisos necesarios para realizar esta acción o ver esta página.'
-        a.btn.btn-dark.mt-2(href='/') ← Volver a la tienda
+        p.text-secondary.my-3= message || __('errors.403.message') || 'No tienes los permisos necesarios para realizar esta acción o ver esta página.'
+        a.btn.btn-dark.mt-2(href='/') ← #{__('common.backToStore') || 'Volver a la tienda'}

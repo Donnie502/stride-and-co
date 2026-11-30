@@ -7,6 +7,12 @@
     "notFound": "No encontrado",
     "internal": "Error interno del servidor",
     "invalidBody": "El cuerpo de la petición debe ser un objeto con datos",
+    "edit": "Editar",
+    "deactivate": "Desactivar",
+    "activate": "Activar",
+    "cancel": "Cancelar",
+    "save": "Guardar producto",
+    "update": "Actualizar producto",
     "backToStore": "Volver a la tienda"
   },
   "auth": {
@@ -83,6 +89,11 @@
   },
   "products": {
     "list": "Lista de productos",
+    "listSuccess": "Lista de productos",
+    "detailSuccess": "Detalle de producto",
+    "createSuccess": "Producto creado",
+    "updateSuccess": "Producto actualizado",
+    "deleteSuccess": "Producto eliminado",
     "notFound": "Producto no encontrado",
     "found": "Producto encontrado {{{id}}}",
     "nameRequired": "El nombre del producto es obligatorio y debe ser texto",
@@ -92,7 +103,14 @@
     "priceInvalid": "El precio no es válido",
     "updated": "Producto actualizado {{{id}}}",
     "deleted": "Producto eliminado {{{id}}}",
-    "name": "Nombre"
+    "name": "Nombre",
+    "errors": {
+      "nameRequired": "El nombre del producto es obligatorio y debe ser texto",
+      "priceInvalid": "El precio debe ser un número mayor o igual a 0",
+      "brandInvalid": "La marca debe ser un texto válido",
+      "descriptionInvalid": "La descripción debe ser un texto válido",
+      "activeInvalid": "El campo active debe ser un valor booleano"
+    }
   },
   "variants": {
     "productIdRequired": "El ID del producto es obligatorio y debe ser un número",
@@ -123,80 +141,69 @@
     "updated": "Inventario actualizado",
     "deleted": "Inventario eliminado"
   },
-  "layout": {
-    "meta": {
-      "default_description": "Stride-Co: tenis urbanos, deportivos y esenciales para moverte a tu ritmo."
-    },
-    "store": {
-      "nav_label": "Navegación de la tienda",
-      "toggle": "Mostrar u ocultar menú",
-      "home": "Inicio",
-      "products": "Productos",
-      "cart": "Bolsa",
-      "login": "Iniciar sesión",
-      "logout": "Cerrar sesión",
-      "admin_panel": "Administrador",
-      "footer_links": "Catálogo · Pedidos · Soporte",
-      "rights": "© 2026 Stride-Co. Todos los derechos reservados."
-    },
-    "admin": {
-      "panel": "Panel administrativo",
-      "nav_label": "Navegación del panel",
-      "breadcrumb": "Stride-Co / Administración",
+  "admin": {
+    "breadcrumb": "Administración",
+    "nav": {
       "dashboard": "Dashboard",
       "products": "Productos",
+      "variants": "Variantes",
+      "inventory": "Inventario",
       "orders": "Pedidos",
-      "view_store": "Ver tienda",
-      "logout": "Cerrar sesión",
       "customers": "Clientes",
       "users": "Usuarios",
       "roles": "Roles y permisos",
-      "variants": "Variantes",
-      "inventory": "Inventario"
+      "backToStore": "Ver tienda",
+      "sidebarTag": "PANEL ADMINISTRATIVO"
     },
-    "flash": {
-      "close": "Cerrar"
+    "products": {
+      "title": "Administración de productos",
+      "subtitle": "SQL · Product — nombre, marca, categoría, precio y estado.",
+      "newButton": "+ Nuevo producto",
+      "newTitle": "Nuevo producto",
+      "newMeta": "Crear un nuevo producto",
+      "editTitle": "Editar producto",
+      "notFound": "Producto no encontrado",
+      "empty": "No hay productos registrados.",
+      "table": {
+        "product": "Producto",
+        "category": "Categoría",
+        "price": "Precio",
+        "status": "Estado",
+        "actions": "Acción"
+      },
+      "status": {
+        "active": "Activo",
+        "inactive": "Inactivo"
+      },
+      "categories": {
+        "none": "Sin categoría",
+        "1": "Running",
+        "2": "Urbanos",
+        "3": "Training",
+        "urbanos": "Urbanos"
+      },
+      "fields": {
+        "name": "Nombre del producto",
+        "brand": "Marca",
+        "category": "Categoría",
+        "price": "Precio (MXN)",
+        "description": "Descripción",
+        "active": "Producto activo en catálogo"
+      },
+      "errors": {
+        "nameRequired": "El nombre del producto es obligatorio y debe ser texto",
+        "brandInvalid": "La marca debe ser un texto válido.",
+        "priceInvalid": "El precio debe ser un número válido mayor o igual a 0.",
+        "descriptionInvalid": "La descripción debe ser un texto válido.",
+        "categoryInvalid": "La categoría seleccionada no es válida.",
+        "forbiddenStatusChange": "No tienes permiso para cambiar el estado de activación del producto."
+      },
+      "flash": {
+        "created": "Producto registrado correctamente.",
+        "updated": "Producto actualizado correctamente.",
+        "statusChanged": "El estado del producto ha sido cambiado."
+      }
     },
-    "pagination": {
-      "label": "Paginación",
-      "previous": "Anterior",
-      "next": "Siguiente"
-    },
-    "table": {
-      "empty": "Sin registros"
-    }
-  },
-  "store": {
-    "home": {
-      "title": "Inicio",
-      "metaDescription": "Descubre los tenis destacados de Stride-Co y encuentra tu próximo par.",
-      "eyebrow": "Nueva colección",
-      "heading": "Muévete a tu manera.",
-      "description": "Encuentra el par ideal para cada paso.",
-      "explore": "Ver catálogo",
-      "featured": "Productos destacados",
-      "viewAll": "Ver todos"
-    },
-    "catalog": {
-      "title": "Catálogo",
-      "metaDescription": "Explora el catálogo de Stride-Co y busca productos por nombre, marca o categoría.",
-      "description": "Encuentra tu próximo par de tenis.",
-      "filters": "Filtros",
-      "search": "Buscar",
-      "searchPlaceholder": "Nombre o marca...",
-      "category": "Categoría",
-      "allCategories": "Todas las categorías",
-      "apply": "Aplicar filtros",
-      "clear": "Limpiar filtros",
-      "results": "Resultados",
-      "empty": "No se encontraron productos",
-      "emptyDescription": "Intenta cambiar los filtros o realizar otra búsqueda.",
-      "viewDetail": "Ver detalle",
-      "running": "Running",
-      "urban": "Urbano"
-    }
-  },
-  "admin": {
     "dashboard": {
       "status": {
         "PENDING": "Pendiente",
@@ -287,8 +294,93 @@
       }
     }
   },
+  "layout": {
+    "meta": {
+      "default_description": "Stride-Co: tenis urbanos, deportivos y esenciales para moverte a tu ritmo."
+    },
+    "store": {
+      "nav_label": "Navegación de la tienda",
+      "toggle": "Mostrar u ocultar menú",
+      "home": "Inicio",
+      "products": "Productos",
+      "cart": "Bolsa",
+      "login": "Iniciar sesión",
+      "logout": "Cerrar sesión",
+      "admin_panel": "Administrador",
+      "footer_links": "Catálogo · Pedidos · Soporte",
+      "rights": "© 2026 Stride-Co. Todos los derechos reservados.",
+      "myOrders": "Mis pedidos"
+    },
+    "admin": {
+      "panel": "Panel administrativo",
+      "nav_label": "Navegación del panel",
+      "breadcrumb": "Stride-Co / Administración",
+      "dashboard": "Dashboard",
+      "products": "Productos",
+      "orders": "Pedidos",
+      "view_store": "Ver tienda",
+      "logout": "Cerrar sesión",
+      "customers": "Clientes",
+      "users": "Usuarios",
+      "roles": "Roles y permisos",
+      "variants": "Variantes",
+      "inventory": "Inventario"
+    },
+    "flash": {
+      "close": "Cerrar"
+    },
+    "pagination": {
+      "label": "Paginación",
+      "previous": "Anterior",
+      "next": "Siguiente"
+    },
+    "table": {
+      "empty": "Sin registros"
+    }
+  },
+  "store": {
+    "home": {
+      "title": "Inicio",
+      "metaDescription": "Descubre los tenis destacados de Stride-Co y encuentra tu próximo par.",
+      "eyebrow": "Nueva colección",
+      "heading": "Muévete a tu manera.",
+      "description": "Encuentra el par ideal para cada paso.",
+      "explore": "Ver catálogo",
+      "featured": "Productos destacados",
+      "viewAll": "Ver todos"
+    },
+    "catalog": {
+      "title": "Catálogo",
+      "metaDescription": "Explora el catálogo de Stride-Co y busca productos por nombre, marca o categoría.",
+      "description": "Encuentra tu próximo par de tenis.",
+      "filters": "Filtros",
+      "search": "Buscar",
+      "searchPlaceholder": "Nombre o marca...",
+      "category": "Categoría",
+      "allCategories": "Todas las categorías",
+      "apply": "Aplicar filtros",
+      "clear": "Limpiar filtros",
+      "results": "Resultados",
+      "empty": "No se encontraron productos",
+      "emptyDescription": "Intenta cambiar los filtros o realizar otra búsqueda.",
+      "viewDetail": "Ver detalle",
+      "running": "Running",
+      "urban": "Urbano"
+    }
+  },
   "nav": {
     "myOrders": "Mis pedidos",
     "admin": "Administrador"
+  },
+  "errors": {
+    "400": {
+      "message": "La solicitud no se pudo procesar debido a datos inválidos."
+    },
+    "403": {
+      "message": "No tienes los permisos necesarios para realizar esta acción o ver esta página."
+    },
+    "500": {
+      "message": "Ocurrió un inconveniente inesperado en el servidor."
+    }
   }
 }
